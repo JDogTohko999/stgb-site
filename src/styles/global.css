@@ -1,0 +1,91 @@
+/* All colors, fonts and spacing live here. Change tokens, not individual rules. */
+:root {
+  --bg: #fbfaf7;
+  --text: #1c1b19;
+  --muted: #6b675f;
+  --line: #e4e0d8;
+  --card: #ffffff;
+  --accent: #1f4d3a;
+  --accent-text: #ffffff;
+  --todo: #fff1a8;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --max: 46rem;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 var(--sans);
+}
+a { color: var(--accent); }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0.3rem 0 1rem; }
+h2 { font-size: 1.8rem; margin: 0 0 1.2rem; }
+h3 { font-size: 1.3rem; margin: 0.2rem 0 0.5rem; }
+h4 { font-size: 1.1rem; margin: 0 0 0.3rem; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.8rem 1.5rem;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--text); }
+.nav nav { display: flex; gap: 1.2rem; align-items: center; }
+.nav nav a:not(.btn) { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+@media (max-width: 640px) { .nav nav a:not(.btn) { display: none; } }
+
+main > section { max-width: var(--max); margin: 0 auto; padding: 3.5rem 1.5rem; border-bottom: 1px solid var(--line); }
+main > section:last-child { border-bottom: 0; }
+
+.hero { padding-top: 5rem !important; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--muted); margin: 0; }
+.lede { font-size: 1.25rem; color: var(--muted); max-width: 38rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.8rem; }
+.muted { color: var(--muted); font-size: 0.95rem; }
+
+.btn {
+  display: inline-block; background: var(--accent); color: var(--accent-text);
+  padding: 0.75rem 1.4rem; border-radius: 999px; text-decoration: none; font-weight: 600;
+}
+.btn:hover { opacity: 0.9; }
+.btn-small { padding: 0.45rem 1rem; font-size: 0.9rem; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; }
+.facts div { display: flex; flex-direction: column; }
+.label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+.prose p { margin: 0 0 1rem; }
+.checks { padding-left: 1.2rem; }
+.checks li { margin-bottom: 0.4rem; }
+
+.weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.card, .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+.card ul { padding-left: 1.1rem; margin: 0; color: var(--muted); font-size: 0.95rem; }
+.sub { margin-top: 2.5rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.tile p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.tile img { border-radius: 50%; object-fit: cover; margin-bottom: 0.6rem; }
+
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.timeline .date { font-weight: 600; }
+@media (max-width: 520px) { .timeline li { grid-template-columns: 1fr; gap: 0.1rem; } }
+
+details { border-top: 1px solid var(--line); padding: 0.9rem 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 0.6rem 0 0; color: var(--muted); }
+
+.closing { text-align: center; }
+.footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 2rem 1.5rem 3rem; }
+.footer p { margin: 0.3rem 0; }
+
+mark.todo { background: var(--todo); color: var(--text); padding: 0 0.25rem; border-radius: 4px; }

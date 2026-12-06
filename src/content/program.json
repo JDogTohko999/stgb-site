@@ -1,0 +1,31 @@
+{
+  "weeks": [
+    {
+      "label": "Week 1",
+      "title": "Context",
+      "dates": "January 4 to 10",
+      "summary": "An intensive strategy week covering where AI is going and what people are doing about it.",
+      "days": [
+        "Technical basics (optional): neural networks, transformers, training",
+        "Futurism and forecasting: compute, trend lines, intelligence explosions",
+        "Model motivations, scheming, and how to catch it",
+        "Big-picture strategies and how hard alignment is",
+        "Who is doing what, and how political strategy works",
+        "How government works and what it can do on AI",
+        "Useful facts about the world: cyber, bio, robotics"
+      ]
+    },
+    {
+      "label": "Week 2",
+      "title": "Scoping",
+      "dates": "January 11 to 15",
+      "summary": "Pick a direct-impact project, test its theory of change, and get it ready to run through your university group.",
+      "days": [
+        "Review the project list and examine theories of change",
+        "Write a one-pager and book feedback calls",
+        "Start early infrastructure and keep getting feedback",
+        "Wrap up and head back to campus with a project ready"
+      ]
+    }
+  ]
+}

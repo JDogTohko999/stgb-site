@@ -1,2 +1,34 @@
-# stgb-site
-website for the short timelines generalist bootcamp
+# STGB website
+
+One-page site for the Short-Timelines Generalist Bootcamp. Built with [Astro](https://astro.build).
+
+## Run it locally
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # production build into dist/
+```
+
+## Edit content
+
+All copy and facts are in `src/content/`. Anything still undecided is a `TODO:` string and shows highlighted on the page.
+
+| File | What it holds |
+| --- | --- |
+| `site.json` | Name, tagline, dates, location, cost, apply URL, deadline, contact, host |
+| `about.md` | "Why this program" paragraphs |
+| `who.json` | "Who should apply" bullets |
+| `program.json` | Week 1 and Week 2 summaries and day topics |
+| `projects.json` | Example project areas |
+| `timeline.json` | Application and program dates |
+| `faq.json` | FAQ questions and answers |
+| `people.json` | Team and speakers (shown only when `confirmed` is true) |
+
+To open applications: set `applyUrl` to the form link and `applyOpen` to `true` in `site.json`.
+
+See `CLAUDE.md` for the rules both Claudes follow.
+
+## Deploy
+
+Import this repo in Vercel (framework preset: Astro). Note: Vercel's free Hobby plan does not deploy commits from more than one person on a private repo. Either make the repo public, use Vercel Pro, or use another host.

@@ -1,0 +1,6 @@
+---
+// Renders text; anything starting with "TODO" is highlighted so gaps are visible on previews.
+const { text } = Astro.props;
+const isTodo = typeof text === 'string' && text.includes('TODO');
+---
+{isTodo ? <mark class="todo">{text}</mark> : <>{text}</>}

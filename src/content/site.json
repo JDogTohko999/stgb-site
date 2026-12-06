@@ -1,0 +1,18 @@
+{
+  "name": "Short-Timelines Generalist Bootcamp",
+  "shortName": "STGB",
+  "tagline": "A two-week intensive for university AI safety organizers who want to work on what matters if AI timelines are short.",
+  "dates": "January 4 to 15, 2027",
+  "arrival": "Sunday, January 3, 2027",
+  "location": "TODO: venue and city",
+  "cohortSize": "15 to 20 participants",
+  "length": "2 weeks",
+  "cost": "TODO: cost, travel and housing",
+  "applyUrl": "#",
+  "applyOpen": false,
+  "deadline": "TODO: confirm deadline (Dec 18 in proposal, about Dec 12 in Dec 4 notes)",
+  "contactEmail": "TODO@example.com",
+  "hostName": "TODO: CBAI or Kairos",
+  "hostUrl": "#",
+  "referUrl": ""
+}

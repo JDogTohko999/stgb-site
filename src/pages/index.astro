@@ -1,0 +1,125 @@
+---
+import Layout from '../components/Layout.astro';
+import T from '../components/Todo.astro';
+import site from '../content/site.json';
+import who from '../content/who.json';
+import program from '../content/program.json';
+import projects from '../content/projects.json';
+import timeline from '../content/timeline.json';
+import faq from '../content/faq.json';
+import people from '../content/people.json';
+import { Content as About } from '../content/about.md';
+
+const shownPeople = people.filter((p) => p.confirmed);
+const applyLabel = site.applyOpen ? 'Apply' : 'Applications open soon';
+---
+<Layout>
+  <header class="nav">
+    <a class="brand" href="#top">{site.shortName}</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#program">Program</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-small" href={site.applyUrl}>{applyLabel}</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow"><T text={site.dates} /> · <T text={site.location} /></p>
+      <h1>{site.name}</h1>
+      <p class="lede">{site.tagline}</p>
+      <div class="cta">
+        <a class="btn" href={site.applyUrl}>{applyLabel}</a>
+        <span class="muted">Deadline: <T text={site.deadline} /></span>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Key facts">
+      <div><span class="label">Length</span><span>{site.length}</span></div>
+      <div><span class="label">Dates</span><span>{site.dates}</span></div>
+      <div><span class="label">Cohort</span><span>{site.cohortSize}</span></div>
+      <div><span class="label">Cost</span><span><T text={site.cost} /></span></div>
+    </section>
+
+    <section id="about">
+      <h2>Why this program</h2>
+      <div class="prose"><About /></div>
+    </section>
+
+    <section id="who">
+      <h2>Who should apply</h2>
+      <ul class="checks">
+        {who.map((item) => <li><T text={item} /></li>)}
+      </ul>
+    </section>
+
+    <section id="program">
+      <h2>Program</h2>
+      <div class="weeks">
+        {program.weeks.map((w) => (
+          <article class="card">
+            <p class="eyebrow">{w.label} · {w.dates}</p>
+            <h3>{w.title}</h3>
+            <p>{w.summary}</p>
+            <ul>{w.days.map((d) => <li>{d}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <h3 class="sub">Example project areas</h3>
+      <div class="grid">
+        {projects.map((p) => (
+          <article class="tile">
+            <h4>{p.title}</h4>
+            <p>{p.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2>Timeline</h2>
+      <ol class="timeline">
+        {timeline.map((t) => (
+          <li><span class="date"><T text={t.date} /></span><span>{t.event}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    {shownPeople.length > 0 && (
+      <section id="team">
+        <h2>Team</h2>
+        <div class="grid">
+          {shownPeople.map((p) => (
+            <article class="tile">
+              {p.photo && <img src={p.photo} alt="" width="96" height="96" />}
+              <h4>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h4>
+              <p>{p.role}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p><T text={f.a} /></p>
+        </details>
+      ))}
+    </section>
+
+    <section class="closing">
+      <h2>Ready to apply?</h2>
+      <a class="btn" href={site.applyUrl}>{applyLabel}</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>{site.name} · A program by <a href={site.hostUrl}><T text={site.hostName} /></a></p>
+    <p>Questions: <a href={`mailto:${site.contactEmail}`}><T text={site.contactEmail} /></a></p>
+  </footer>
+</Layout>

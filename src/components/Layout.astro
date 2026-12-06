@@ -1,0 +1,20 @@
+---
+import '../styles/global.css';
+import site from '../content/site.json';
+const title = `${site.name} (${site.shortName})`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={site.tagline} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.tagline} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
