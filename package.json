@@ -11,5 +11,8 @@
     "astro": "^7.4.14"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  }
 }
