@@ -14,5 +14,8 @@
   "contactEmail": "TODO@example.com",
   "hostName": "TODO: CBAI or Kairos",
   "hostUrl": "#",
-  "referUrl": ""
+  "referUrl": "",
+  "closingTitle": "Two weeks in January.",
+  "closingText": "Come back to campus with a project ready to run.",
+  "audience": "University group organizers"
 }

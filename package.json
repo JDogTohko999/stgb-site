@@ -8,6 +8,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
     "astro": "^7.4.14"
   },
   "private": true,

@@ -5,12 +5,14 @@ This is the one-page site for the Short-Timelines Generalist Bootcamp (STGB). Tw
 ## Stack
 - Astro, static output, no UI framework, no CSS framework.
 - All styling lives in `src/styles/global.css`. Change the tokens in `:root` before adding new colors, fonts or sizes.
+- Type: Newsreader (variable serif, self-hosted via `@fontsource-variable/newsreader`) for everything.
+- Visual direction: a painted dusk horizon (`src/components/Horizon.astro`, pure SVG) with quiet serif type, in the family of lateralworkshop.org and generatorresidency.org. Keep the boldness in the hero; keep the rest calm (tinted bands, hairline rules, no cards, no shadows, no all-caps labels).
 - Deploys on Vercel from `main`. Every pull request gets a preview URL.
 
 ## Where things live
 - `src/content/*.json` and `src/content/*.md`: every fact and every piece of copy.
 - `src/pages/index.astro`: page layout only. It reads from the content files.
-- `src/components/`: shared pieces (`Layout.astro`, `Todo.astro`).
+- `src/components/`: shared pieces (`Layout.astro`, `Horizon.astro`, `Todo.astro`).
 - For a copy change, edit only the content files. Touch components or the page only for layout changes.
 
 ## Facts
