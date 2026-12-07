@@ -36,3 +36,4 @@ This is the one-page site for T-Minus: Generalist Bootcamp (called the Short-Tim
 - Run `npm run build` and make sure it passes before opening a PR.
 - Open a PR; the other person checks the Vercel preview link, then merges.
 - If two branches touch the same content file, merge the first one and rebase the second.
+- Design exploration: see `design/PROCESS.md`. Variant branches are named `design/<round>/<variant>`, are never merged directly, and are deleted once the chosen design lands through a normal `<person>/<topic>` PR.
