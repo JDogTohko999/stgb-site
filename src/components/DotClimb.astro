@@ -1,12 +1,14 @@
 ---
-// Artwork behind the hero and the key facts: a field of small hexagons that
-// fills in under an accelerating curve, dark in the bulk with a lighter
-// outside layer, then starts again. The hexagons carry on below the hero at
-// one even dark shade behind the key facts. Under those, a veil of the page
-// color, clear at first and slowly more opaque, fades them out.
+// Artwork behind the hero and the key facts: a field of dots that fills in
+// under an accelerating curve, then starts again. The dots are not one even
+// grid: going left to right they get bigger and further apart, the same way
+// the curve gets steeper, so the size of the dots tells the same story as
+// the curve. Dots near the curve are a lighter pink layer; the bulk is dark.
+// Below the hero the dots carry on behind the key facts, and a veil of the
+// page color fades them out under those.
 // It plays on its own and does not follow the cursor.
-// The grid is drawn by the script below so it fits any screen size.
-// HexField.astro continues the same grid down the rest of the page.
+// The field is drawn by the script below so it fits any screen size.
+// DotField.astro brings dots back at the foot of the page.
 ---
 <div class="climb" aria-hidden="true">
   <svg class="climb-grid"></svg>
@@ -26,7 +28,7 @@
     const LO = [49, 0, 29];
     const HI = [123, 43, 86];
     const EDGE = '#c0649a';
-    const LINE = 'rgba(49,0,29,.13)';
+    const LINE = 'rgba(49,0,29,.16)';
 
     const K = 3.4; // how sharply the curve bends
     const E = Math.exp(K) - 1;
@@ -35,35 +37,19 @@
     const VEIL = 200; // how far the fade runs, in px. Matches .climb-veil in global.css
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; s: number };
-    let live: Cell[] = [];
-    let W = 0, H = 0, heroH = 0, R = 13, w = 0;
+    type Dot = { x: number; el: SVGCircleElement; rim: boolean; shade: string; s: number; r: number; ro: number };
+    let live: Dot[] = [];
+    let W = 0, H = 0, heroH = 0, S = 22;
     let base = 0, amp = 0, solidEnd = 0, narrow = false;
     let t = 0.66, last = 0, onScreen = true;
 
     const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
     const rise = (u: number) => (Math.exp(K * u) - 1) / E;
     const curve = (x: number) => base - amp * rise(x / W);
-    const hex = (cx: number, cy: number, r: number) => {
-      let s = '';
-      for (let i = 0; i < 6; i++) {
-        const a = ((-90 + 60 * i) * Math.PI) / 180;
-        s += (cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1) + ' ';
-      }
-      return s;
-    };
-    const px = (i: number, j: number) => i * w + (j & 1 ? w / 2 : 0);
-    const py = (j: number) => j * 1.5 * R;
-
-    const present = (i: number, j: number) => py(j) >= curve(px(i, j)) - R * 0.4;
-    function touchesEmpty(i: number, j: number) {
-      const o = j & 1 ? 0 : -1;
-      return !(
-        present(i - 1, j) && present(i + 1, j) &&
-        present(i + o, j - 1) && present(i + o + 1, j - 1) &&
-        present(i + o, j + 1) && present(i + o + 1, j + 1)
-      );
-    }
+    // Spacing at a point across the page: tight on the left, wide on the right.
+    const step = (x: number) => S * (0.62 + 0.95 * Math.pow(clamp(x / W, 0, 1), 1.6));
+    // How much of its space a dot fills: small and loose on the left, nearly touching on the right.
+    const fill = (x: number) => 0.26 + 0.17 * clamp(x / W, 0, 1);
 
     function build() {
       const b = box!.getBoundingClientRect();
@@ -72,8 +58,7 @@
       heroH = Math.round(hero!.getBoundingClientRect().height);
       if (!W || !H) return;
       narrow = W < 760;
-      R = narrow ? 10 : 13;
-      w = Math.sqrt(3) * R;
+      S = narrow ? 17 : 24;
 
       base = heroH - 70; // where the curve starts, at the left
       // The field stays solid behind the key facts and fades out below them.
@@ -96,39 +81,43 @@
       }
       amp = Math.max(amp, 60);
 
-      const spots: { i: number; j: number }[] = [];
+      // Columns of dots, each as far from the last as the local spacing says.
+      // Every second column is set half a step down, so the dots nest.
+      const spots: { x: number; y: number; s: number }[] = [];
       let html = '';
-      const bottom = Math.min(H, solidEnd + VEIL) + R;
-      for (let j = -1; py(j) < bottom; j++) {
-        for (let i = -1; i * w < W + w; i++) {
-          const x = px(i, j);
-          const y = py(j);
+      const bottom = Math.min(H, solidEnd + VEIL) + S;
+      let col = 0;
+      for (let x = -S * 0.3; x < W + S * 2; col++) {
+        const s = step(x);
+        const r = s * fill(x);
+        for (let y = col & 1 ? s / 2 : 0; y < bottom; y += s) {
           // The empty outlines fade out behind the text.
           const fade = narrow
             ? clamp((y - textBottom - 10) / 90, 0, 1)
             : clamp((x - 0.29 * W) / (0.29 * W), 0, 1) * clamp((y - 90) / 120, 0, 1);
-          html += `<polygon points="${hex(x, y, R - 0.9)}" fill="none" stroke="${LINE}" stroke-opacity="${fade.toFixed(2)}"/>`;
-          spots.push({ i, j });
+          html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 0.55).toFixed(1)}" fill="none" stroke="${LINE}" stroke-opacity="${fade.toFixed(2)}"/>`;
+          spots.push({ x, y, s });
         }
+        x += s * 0.87;
       }
       svg.setAttribute('width', String(W));
       svg.setAttribute('height', String(H));
       svg.innerHTML = html;
 
-      const polys = Array.from(svg.children) as SVGPolygonElement[];
+      const circles = Array.from(svg.children) as SVGCircleElement[];
       live = [];
       spots.forEach((p, n) => {
-        if (!present(p.i, p.j)) return;
-        const x = px(p.i, p.j);
-        const y = py(p.j);
-        const tp = curve(x);
+        const tp = curve(p.x);
+        if (p.y < tp - p.s * 0.2) return;
         // Lighter near the curve, one even dark shade from the foot of the hero down.
-        const dn = clamp((y - tp) / (heroH - tp + 1), 0, 1);
+        const dn = clamp((p.y - tp) / (heroH - tp + 1), 0, 1);
         const shade = 'rgb(' + LO.map((v, k) => Math.round(v + (HI[k] - v) * (1 - dn))).join(',') + ')';
-        // A hexagon is in the lighter outside layer when it is near the top of
-        // the curve or touches an empty one.
-        const rim = y - tp < R * 1.9 || touchesEmpty(p.i, p.j);
-        live.push({ x, el: polys[n], rim, shade, s: 0 });
+        // The lighter outside layer: the dots just under the curve.
+        const rim = p.y - tp < p.s * 1.5;
+        const r = p.s * fill(p.x);
+        // Dots right at the curve are a touch bigger, so the edge reads clearly.
+        const big = rim ? r * 1.12 : r;
+        live.push({ x: p.x, el: circles[n], rim, shade, s: 0, r: big, ro: r * 0.55 });
       });
       draw();
     }
@@ -136,15 +125,17 @@
     function draw() {
       const X = W * t;
       for (const c of live) {
-        const s = c.x > X ? 0 : c.rim || X - c.x < w * 1.3 ? 2 : 1;
+        const s = c.x > X ? 0 : c.rim || X - c.x < S * 1.6 ? 2 : 1;
         if (s === c.s) continue;
         c.s = s;
         if (!s) {
           c.el.setAttribute('fill', 'none');
           c.el.setAttribute('stroke', LINE);
+          c.el.setAttribute('r', c.ro.toFixed(1));
         } else {
           c.el.setAttribute('fill', s === 2 ? EDGE : c.shade);
           c.el.setAttribute('stroke', 'none');
+          c.el.setAttribute('r', c.r.toFixed(1));
         }
       }
     }
