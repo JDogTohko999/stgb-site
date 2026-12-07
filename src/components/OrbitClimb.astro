@@ -1,0 +1,209 @@
+---
+// Artwork behind the hero: a sparse run of circles along an accelerating curve.
+// The first circles are tiny, pale outlines far apart; each next one is bigger
+// and darker, and the gaps between them close up, like time compressing. The
+// last and biggest one sits near the top right with two faint rings around it.
+// A hairline traces the curve underneath.
+// It plays on its own (the circles arrive faster and faster, rest, then fade and
+// start again) and does not follow the cursor. With reduced motion it is still.
+// The script draws it so it fits any screen and keeps clear of the hero text.
+---
+<div class="climb" aria-hidden="true">
+  <svg class="climb-art"></svg>
+</div>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const box = document.querySelector<HTMLElement>('.climb');
+
+  if (hero && box) {
+    const svg = box.querySelector('svg')!;
+    const text = hero.querySelector<HTMLElement>('.hero-text');
+    const NS = 'http://www.w3.org/2000/svg';
+
+    // Colors match the tokens in global.css (pink, berry, plum).
+    const PINK = [192, 100, 154];
+    const BERRY = [123, 43, 86];
+    const PLUM = [49, 0, 29];
+
+    const K = 3.4; // how sharply the curve bends
+    const E = Math.exp(K) - 1;
+    const SWEEP_MS = 7000; // the time it takes all the circles to arrive
+    const HOLD = 1.5; // rest at the end, as a share of the sweep
+    const FADE = 0.18; // how long they take to fade before starting again
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    type Dot = { x: number; y: number; r: number; at: number; el: SVGCircleElement; ring: boolean };
+    let dots: Dot[] = [];
+    let rings: SVGCircleElement[] = [];
+    let W = 0, H = 0, heroH = 0, narrow = false;
+    let base = 0, amp = 0;
+    let t = 0, last = 0, onScreen = true;
+
+    const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+    const rise = (u: number) => (Math.exp(K * u) - 1) / E;
+    const curve = (x: number) => base - amp * rise(x / W);
+    const mix = (a: number[], b: number[], u: number) =>
+      'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * u)).join(',') + ')';
+
+    // Places the circles along the curve: radii grow geometrically, and the gaps
+    // between neighbouring edges shrink geometrically, so the run tightens as it climbs.
+    function place() {
+      const n = narrow ? 8 : 12;
+      const rMin = narrow ? 2.5 : 3;
+      const rMax = narrow ? 22 : clamp(W * 0.042, 36, 64);
+      const x0 = W * (narrow ? 0.07 : 0.05);
+      const x1 = W - rMax * (narrow ? 1.25 : 1.6);
+
+      // Arc length along the curve, sampled.
+      const S = 240;
+      const pts: { x: number; y: number; s: number }[] = [];
+      let s = 0;
+      for (let i = 0; i <= S; i++) {
+        const x = x0 + ((x1 - x0) * i) / S;
+        const y = curve(x);
+        if (i) s += Math.hypot(x - pts[i - 1].x, y - pts[i - 1].y);
+        pts.push({ x, y, s });
+      }
+      const L = s;
+      const at = (d: number) => {
+        let i = 1;
+        while (i < S && pts[i].s < d) i++;
+        const a = pts[i - 1], b = pts[i];
+        const u = b.s > a.s ? clamp((d - a.s) / (b.s - a.s), 0, 1) : 0;
+        return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
+      };
+
+      const r: number[] = [];
+      for (let k = 0; k < n; k++) r.push(rMin * Math.pow(rMax / rMin, Math.pow(k / (n - 1), 0.85)));
+      const DECAY = 0.72;
+      let pairs = 0, decay = 0;
+      for (let k = 0; k < n - 1; k++) { pairs += r[k] + r[k + 1]; decay += Math.pow(DECAY, k); }
+      const g0 = Math.max(4, (L - r[0] - pairs) / decay);
+
+      const out: { x: number; y: number; r: number }[] = [];
+      let d = r[0];
+      for (let k = 0; k < n; k++) {
+        const p = at(Math.min(d, L));
+        out.push({ x: p.x, y: p.y, r: r[k] });
+        if (k < n - 1) d += r[k] + r[k + 1] + Math.max(3, g0 * Math.pow(DECAY, k));
+      }
+      return out;
+    }
+
+    // True when a circle comes too close to any line of the hero text.
+    function hitsText(list: { x: number; y: number; r: number }[], rects: DOMRect[], b: DOMRect) {
+      const pad = narrow ? 18 : 28;
+      return list.some((c) => rects.some((q) => {
+        const l = q.left - b.left - pad, r = q.right - b.left + pad;
+        const tp = q.top - b.top - pad, bt = q.bottom - b.top + pad;
+        const nx = clamp(c.x, l, r), ny = clamp(c.y, tp, bt);
+        return Math.hypot(c.x - nx, c.y - ny) < c.r * 2.7; // leaves room for the rings
+      }));
+    }
+
+    function build() {
+      const b = box!.getBoundingClientRect();
+      W = Math.round(b.width);
+      H = Math.round(b.height);
+      heroH = Math.round(hero!.getBoundingClientRect().height);
+      if (!W || !H) return;
+      narrow = W < 760;
+
+      base = heroH - (narrow ? 50 : 80); // where the curve starts, at the left
+      amp = base - Math.max(narrow ? 120 : 150, heroH * 0.2);
+      const rects: DOMRect[] = text
+        ? (Array.from(text.children) as HTMLElement[]).map((c) => c.getBoundingClientRect())
+        : [];
+      let list = place();
+      for (let i = 0; i < 40 && hitsText(list, rects, b); i++) {
+        amp *= 0.93;
+        list = place();
+      }
+
+      svg.setAttribute('width', String(W));
+      svg.setAttribute('height', String(H));
+      svg.innerHTML = '';
+
+      // The hairline that traces the curve, from edge to edge.
+      let path = '';
+      for (let x = 0; x <= W; x += 6) path += (x ? 'L' : 'M') + x + ',' + curve(x).toFixed(1);
+      const line = document.createElementNS(NS, 'path');
+      line.setAttribute('d', path);
+      line.setAttribute('class', 'climb-line');
+      svg.appendChild(line);
+
+      const n = list.length;
+      const lastDot = list[n - 1];
+      rings = [1.75, 2.6].map((m) => {
+        const c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', lastDot.x.toFixed(1));
+        c.setAttribute('cy', lastDot.y.toFixed(1));
+        c.setAttribute('r', (lastDot.r * m).toFixed(1));
+        c.setAttribute('class', 'climb-ring');
+        svg.appendChild(c);
+        return c;
+      });
+
+      dots = list.map((c, k) => {
+        const u = k / (n - 1);
+        const el = document.createElementNS(NS, 'circle');
+        el.setAttribute('cx', c.x.toFixed(1));
+        el.setAttribute('cy', c.y.toFixed(1));
+        const ring = k < 3;
+        if (ring) {
+          el.setAttribute('fill', 'none');
+          el.setAttribute('stroke', mix(PINK, PINK, 0));
+          el.setAttribute('stroke-width', '1.2');
+        } else {
+          const v = (u - 0.25) / 0.75;
+          el.setAttribute('fill', v < 0.5 ? mix(PINK, BERRY, v * 2) : mix(BERRY, PLUM, (v - 0.5) * 2));
+        }
+        svg.appendChild(el);
+        // Arrival times bunch up towards the end: the clock speeds up.
+        return { ...c, el, ring, at: 1 - Math.pow(1 - u, 0.62) };
+      });
+      draw();
+    }
+
+    function draw() {
+      const out = t > 1 + HOLD ? clamp((t - 1 - HOLD) / FADE, 0, 1) : 0;
+      for (const d of dots) {
+        const p = clamp((t - d.at) / 0.07, 0, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        d.el.setAttribute('r', Math.max(0, d.r * (0.55 + 0.45 * e)).toFixed(1));
+        d.el.setAttribute('opacity', (e * (1 - out)).toFixed(3));
+      }
+      const pr = clamp((t - 1.02) / 0.25, 0, 1) * (1 - out);
+      rings.forEach((c, i) => c.setAttribute('opacity', (pr * (i ? 0.6 : 1)).toFixed(3)));
+    }
+
+    function loop(ts: number) {
+      if (onScreen) {
+        t += Math.min(60, ts - last) / SWEEP_MS;
+        if (t > 1 + HOLD + FADE + 0.08) t = 0;
+        draw();
+      }
+      last = ts;
+      requestAnimationFrame(loop);
+    }
+
+    let timer = 0;
+    let seenW = 0, seenH = 0;
+    new ResizeObserver(() => {
+      const b = box.getBoundingClientRect();
+      if (Math.round(b.width) === seenW && Math.round(b.height) === seenH) return;
+      seenW = Math.round(b.width);
+      seenH = Math.round(b.height);
+      clearTimeout(timer);
+      timer = window.setTimeout(build, 120);
+    }).observe(box);
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; }).observe(box);
+    document.fonts?.ready.then(build);
+
+    // Start a little way in, so the first view already shows most of the run.
+    t = still ? 1.3 : 0.7;
+    build();
+    if (!still) requestAnimationFrame((ts) => { last = ts; loop(ts); });
+  }
+</script>

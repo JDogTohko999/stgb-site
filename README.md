@@ -22,7 +22,7 @@ All copy and facts are in `src/content/`. Anything still undecided is a `TODO:` 
 | `program.json` | Week 1 and Week 2 summaries and day topics |
 | `projects.json` | Example project areas |
 | `timeline.json` | Application and program dates |
-| `faq.json` | FAQ: the question on each hexagon and the answer on its back |
+| `faq.json` | FAQ: the question on each circle and the answer on its back |
 | `people.json` | People (shown only when `confirmed` is true), each with a `group` |
 | `people-groups.json` | The People groups: teachers and advisors, speakers, organizers and TAs |
 
