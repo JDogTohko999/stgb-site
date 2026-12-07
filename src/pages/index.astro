@@ -1,125 +1,156 @@
 ---
 import Layout from '../components/Layout.astro';
+import HexClimb from '../components/HexClimb.astro';
+import HexField from '../components/HexField.astro';
+import PeopleGroup from '../components/PeopleGroup.astro';
 import T from '../components/Todo.astro';
 import site from '../content/site.json';
 import who from '../content/who.json';
 import program from '../content/program.json';
-import projects from '../content/projects.json';
-import timeline from '../content/timeline.json';
 import faq from '../content/faq.json';
 import people from '../content/people.json';
+import groups from '../content/people-groups.json';
 import { Content as About } from '../content/about.md';
 
-const shownPeople = people.filter((p) => p.confirmed);
-const applyLabel = site.applyOpen ? 'Apply' : 'Applications open soon';
+// People are sorted into their groups. Groups marked "side" sit beside the big
+// hexagons; groups marked "wide" get a full-width row underneath.
+const peopleGroups = groups.map((g) => ({
+  ...g,
+  members: people.filter((p) => p.confirmed && p.group === g.id),
+}));
+const sideGroups = peopleGroups.filter((g) => g.place === 'side');
+const wideGroups = peopleGroups.filter((g) => g.place !== 'side');
+const applyLabel = site.applyOpen ? 'Apply for January' : 'Applications open soon';
+const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 ---
 <Layout>
   <header class="nav">
-    <a class="brand" href="#top">{site.shortName}</a>
-    <nav>
+    <a class="brand" href="#top">
+      <span class="brand-full">{site.name}</span>
+      <span class="brand-short">{site.shortName}</span>
+    </a>
+    <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#program">Program</a>
-      <a href="#timeline">Timeline</a>
+      <a href="#people">People</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-small" href={site.applyUrl}>{applyLabel}</a>
+      <a class="nav-apply" href={site.applyUrl}>{navApplyLabel}</a>
     </nav>
   </header>
 
+  <div class="page">
+  <HexField />
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow"><T text={site.dates} /> · <T text={site.location} /></p>
-      <h1>{site.name}</h1>
-      <p class="lede">{site.tagline}</p>
-      <div class="cta">
-        <a class="btn" href={site.applyUrl}>{applyLabel}</a>
-        <span class="muted">Deadline: <T text={site.deadline} /></span>
-      </div>
-    </section>
+    <div class="top">
+      <HexClimb />
+      <section class="hero">
+        <div class="hero-text">
+          <h1>{site.headline} <em>{site.headlineAccent}</em></h1>
+          <p class="hero-sub">{site.tagline} {site.dates}.</p>
+          <a class="btn" href={site.applyUrl}>{applyLabel}</a>
+          <p class="hero-deadline">Deadline to apply: <T text={site.deadline} /></p>
+        </div>
+      </section>
 
-    <section class="facts" aria-label="Key facts">
-      <div><span class="label">Length</span><span>{site.length}</span></div>
-      <div><span class="label">Dates</span><span>{site.dates}</span></div>
-      <div><span class="label">Cohort</span><span>{site.cohortSize}</span></div>
-      <div><span class="label">Cost</span><span><T text={site.cost} /></span></div>
-    </section>
+      <section class="facts" aria-label="Key facts">
+        <ul>
+          <li><span><T text={site.length} /></span></li>
+          <li><span><T text={site.cohortSize} /></span></li>
+          <li><span><T text={site.location} /></span></li>
+          <li><span><T text={site.cost} /></span></li>
+        </ul>
+      </section>
+    </div>
 
-    <section id="about">
-      <h2>Why this program</h2>
-      <div class="prose"><About /></div>
-    </section>
+    <div class="hive">
+      <section id="about" class="cell cell-left panel panel-lilac c1">
+        <h2>Why this program</h2>
+        <div class="prose"><About /></div>
+      </section>
 
-    <section id="who">
-      <h2>Who should apply</h2>
-      <ul class="checks">
-        {who.map((item) => <li><T text={item} /></li>)}
-      </ul>
-    </section>
+      <section id="who" class="cell cell-right panel panel-blush c2">
+        <h2>Who should apply</h2>
+        <ul class="hexed fit">
+          {who.map((item) => <li><T text={item} /></li>)}
+        </ul>
+      </section>
 
-    <section id="program">
-      <h2>Program</h2>
-      <div class="weeks">
+      <section id="program" class="cell cell-left panel panel-plum c3">
+        <h2>Program</h2>
         {program.weeks.map((w) => (
-          <article class="card">
-            <p class="eyebrow">{w.label} · {w.dates}</p>
+          <article class="week">
+            <p class="week-dates">{w.label}, {w.dates}</p>
             <h3>{w.title}</h3>
             <p>{w.summary}</p>
-            <ul>{w.days.map((d) => <li>{d}</li>)}</ul>
           </article>
         ))}
-      </div>
-      <h3 class="sub">Example project areas</h3>
-      <div class="grid">
-        {projects.map((p) => (
-          <article class="tile">
-            <h4>{p.title}</h4>
-            <p>{p.summary}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+      </section>
 
-    <section id="timeline">
-      <h2>Timeline</h2>
-      <ol class="timeline">
-        {timeline.map((t) => (
-          <li><span class="date"><T text={t.date} /></span><span>{t.event}</span></li>
-        ))}
-      </ol>
-    </section>
+      <section id="people" class="people people-side">
+        <h2>People</h2>
+        {sideGroups.map((g) => <PeopleGroup group={g} />)}
+      </section>
+    </div>
 
-    {shownPeople.length > 0 && (
-      <section id="team">
-        <h2>Team</h2>
-        <div class="grid">
-          {shownPeople.map((p) => (
-            <article class="tile">
-              {p.photo && <img src={p.photo} alt="" width="96" height="96" />}
-              <h4>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h4>
-              <p>{p.role}</p>
-            </article>
-          ))}
-        </div>
+    {wideGroups.length > 0 && (
+      <section class="people people-wide">
+        {wideGroups.map((g) => <PeopleGroup group={g} />)}
       </section>
     )}
 
-    <section id="faq">
+    <section id="faq" class="faq">
       <h2>FAQ</h2>
-      {faq.map((f) => (
-        <details>
-          <summary>{f.q}</summary>
-          <p><T text={f.a} /></p>
-        </details>
-      ))}
-    </section>
-
-    <section class="closing">
-      <h2>Ready to apply?</h2>
-      <a class="btn" href={site.applyUrl}>{applyLabel}</a>
+      <ul class="faq-hexes">
+        {faq.map((f) => (
+          <li>
+            <button class="faq-hex" type="button" aria-pressed="false">
+              <span class="faq-face faq-front"><span>{f.q}</span></span>
+              <span class="faq-face faq-back"><span><T text={f.a} /></span></span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   </main>
 
   <footer class="footer">
-    <p>{site.name} · A program by <a href={site.hostUrl}><T text={site.hostName} /></a></p>
-    <p>Questions: <a href={`mailto:${site.contactEmail}`}><T text={site.contactEmail} /></a></p>
+    <div class="wrap">
+      <p>A program by <a href={site.hostUrl}><T text={site.hostName} /></a></p>
+      <p><a href={`mailto:${site.contactEmail}`}><T text={site.contactEmail} /></a></p>
+    </div>
   </footer>
+  </div>
 </Layout>
+
+<noscript>
+  <style is:inline>
+    .faq-hex:hover .faq-front, .faq-hex:focus .faq-front { visibility: hidden; }
+    .faq-hex:hover .faq-back, .faq-hex:focus .faq-back { visibility: visible; }
+  </style>
+</noscript>
+
+<script>
+  // The nav has no bar behind it until the page scrolls.
+  const nav = document.querySelector('.nav');
+  if (nav) {
+    const mark = () => nav.classList.toggle('at-top', window.scrollY < 24);
+    mark();
+    window.addEventListener('scroll', mark, { passive: true });
+  }
+
+  // FAQ: a click turns a hexagon over to show its answer, and back on a second click.
+  // It narrows to nothing (.turning in global.css), the text swaps, and it widens again.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLButtonElement>('.faq-hex').forEach((btn) => {
+    const swap = () => {
+      const on = btn.classList.toggle('flipped');
+      btn.setAttribute('aria-pressed', String(on));
+    };
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('turning')) return;
+      if (still) return swap();
+      btn.classList.add('turning');
+      window.setTimeout(() => { swap(); btn.classList.remove('turning'); }, 190);
+    });
+  });
+</script>

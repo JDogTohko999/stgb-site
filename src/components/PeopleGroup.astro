@@ -1,0 +1,29 @@
+---
+// One group in the People section: a heading and a row of hexagon portraits.
+// People show only once they are confirmed. A group with nobody confirmed yet
+// shows empty places and its TODO line, so the gap is visible on previews.
+import T from './Todo.astro';
+const { group } = Astro.props;
+---
+<div class="people-group">
+  <h3>{group.title}</h3>
+  {group.members.length > 0 ? (
+    <ul class="people-row">
+      {group.members.map((p) => (
+        <li class="person">
+          <span class="face">{p.photo && <img src={p.photo} alt="" />}</span>
+          {p.url ? <a href={p.url}>{p.name}</a> : <span>{p.name}</span>}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <>
+      <ul class="people-row" aria-hidden="true">
+        {Array.from({ length: group.placeholders }).map(() => (
+          <li class="person empty"><span class="face"></span></li>
+        ))}
+      </ul>
+      <p class="people-todo"><T text={group.todo} /></p>
+    </>
+  )}
+</div>

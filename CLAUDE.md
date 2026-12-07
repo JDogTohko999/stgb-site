@@ -1,17 +1,22 @@
-# STGB website: rules for Claude
+# T-Minus website: rules for Claude
 
-This is the one-page site for the Short-Timelines Generalist Bootcamp (STGB). Two people (Jason and Roman) build it, each with their own Claude. Follow these rules so the two don't collide.
+This is the one-page site for T-Minus: Generalist Bootcamp (called the Short-Timelines Generalist Bootcamp, STGB, until December 2026; the repo keeps the old name). Two people (Jason and Roman) build it, each with their own Claude. Follow these rules so the two don't collide.
 
 ## Stack
 - Astro, static output, no UI framework, no CSS framework.
 - All styling lives in `src/styles/global.css`. Change the tokens in `:root` before adding new colors, fonts or sizes.
+- Type: one old-style serif for everything except buttons. The stack is Hoefler Text where the device has it (Apple), then EB Garamond (variable, self-hosted via `@fontsource-variable/eb-garamond`). Buttons and the deadline line under the hero button use the system sans.
+- Visual direction: a pale lilac page with plum, berry and pink, and hexagons at every size. No light blue anywhere. One grid of small hexagons runs under the page. In the hero it fills in under an accelerating curve (`src/components/HexClimb.astro`); the four key facts sit in the dark field at its foot, and the field fades out below them. At the foot of the page the grid comes back as a halftone: tiny, faint, scattered dots that grow and crowd together until they are full hexagons packed solid behind the FAQ and footer (`src/components/HexField.astro`). Both are SVG drawn by small scripts so they fit any screen. No loose decorative hexagons anywhere else. The key facts and the FAQ hexagons are the same frosted glass as the nav bar: a see-through pale fill that blurs what is behind it, with a thin grayish-pink edge. The nav bar has a thin grayish-pink line under it. Why this program, Who should apply and Program are three big regular hexagons set like honeycomb and running off the sides of the page (left, right, left); the gap between any two of them is the same everywhere, which the CSS works out from the page width, so never move one on its own. The copy in them has to stay short enough to fit the shape. People sits in the notch beside the third hexagon, with one wide row below. The FAQ hexagons flip over to show the answer. Avoid empty space: fill gaps with content before adding height. No cards, no shadows. Letter-spaced capitals only in the nav, on the four key facts and on the FAQ questions.
 - Deploys on Vercel from `main`. Every pull request gets a preview URL.
 
 ## Where things live
 - `src/content/*.json` and `src/content/*.md`: every fact and every piece of copy.
 - `src/pages/index.astro`: page layout only. It reads from the content files.
-- `src/components/`: shared pieces (`Layout.astro`, `Todo.astro`).
+- `src/components/`: shared pieces (`Layout.astro`, `HexClimb.astro`, `HexField.astro`, `PeopleGroup.astro`, `Todo.astro`).
 - For a copy change, edit only the content files. Touch components or the page only for layout changes.
+- `faq.json`: each entry has `q`, the question on the front of the hexagon (a complete sentence, shown in capitals; keep it to about 32 characters so it fits on three lines), and `a`, the answer on the back (keep it to about 120 characters). The only sign that they flip is the small turning arrow on each one; there is no instruction line.
+- `people.json` and `people-groups.json`: each person has a `group` id that matches a group in `people-groups.json`. A group with nobody confirmed shows empty places and its `todo` line. A group's `place` is `side` (beside the Program hexagon, small portraits) or `wide` (its own full-width row, large portraits).
+- Not on the page right now: `projects.json`, `timeline.json`, the `days` lists in `program.json`, and `closingTitle` and `closingText` in `site.json`. The sketch has no section for them. The files are kept so they can come back.
 
 ## Facts
 - Never invent facts: dates, venue, cost, host, speakers, emails, numbers.
