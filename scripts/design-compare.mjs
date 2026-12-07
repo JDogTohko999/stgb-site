@@ -8,7 +8,7 @@
 // A round's variants are the remote branches named design/<round>/<variant>.
 // Each one is checked out into its own git worktree under .design-review/, so
 // your working copy is never touched. Output: .design-review/<round>/index.html
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join, extname, resolve } from 'node:path';
@@ -55,11 +55,16 @@ function staticServer(dir, port) {
     }).listen(port, () => ok(s));
   });
 }
+// Async on purpose: the static server runs in this same process, so a blocking
+// spawn would stop it from answering Chrome.
 function shoot(url, file, width, height) {
-  if (!chrome) return false;
-  const r = spawnSync(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
-    '--virtual-time-budget=5000', `--window-size=${width},${height}`, `--screenshot=${file}`, url], { stdio: 'ignore' });
-  return r.status === 0 && existsSync(file);
+  if (!chrome) return Promise.resolve(false);
+  return new Promise((ok) => {
+    const p = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars',
+      '--virtual-time-budget=5000', `--window-size=${width},${height}`, `--screenshot=${file}`, url], { stdio: 'ignore' });
+    const timer = setTimeout(() => p.kill('SIGKILL'), 60000);
+    p.on('exit', (code) => { clearTimeout(timer); ok(code === 0 && existsSync(file)); });
+  });
 }
 
 const results = [];
@@ -81,8 +86,8 @@ for (const ref of branches) {
   if (build) {
     entry.server = await staticServer(join(dir, 'dist'), entry.port);
     const url = `http://localhost:${entry.port}/`;
-    entry.desktop = shoot(url, join(out, `${variant}-desktop.png`), 1280, 4200) && `${variant}-desktop.png`;
-    entry.mobile = shoot(url, join(out, `${variant}-mobile.png`), 390, 2400) && `${variant}-mobile.png`;
+    entry.desktop = (await shoot(url, join(out, `${variant}-desktop.png`), 1280, 4200)) && `${variant}-desktop.png`;
+    entry.mobile = (await shoot(url, join(out, `${variant}-mobile.png`), 390, 2400)) && `${variant}-mobile.png`;
   }
   results.push(entry);
 }
