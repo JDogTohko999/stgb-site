@@ -1,7 +1,8 @@
 ---
 import Layout from '../components/Layout.astro';
-import HexClimb from '../components/HexClimb.astro';
-import HexField from '../components/HexField.astro';
+import DotClimb from '../components/DotClimb.astro';
+import DotField from '../components/DotField.astro';
+import CirclePack from '../components/CirclePack.astro';
 import PeopleGroup from '../components/PeopleGroup.astro';
 import T from '../components/Todo.astro';
 import site from '../content/site.json';
@@ -13,7 +14,7 @@ import groups from '../content/people-groups.json';
 import { Content as About } from '../content/about.md';
 
 // People are sorted into their groups. Groups marked "side" sit beside the big
-// hexagons; groups marked "wide" get a full-width row underneath.
+// circles; groups marked "wide" get a full-width row underneath.
 const peopleGroups = groups.map((g) => ({
   ...g,
   members: people.filter((p) => p.confirmed && p.group === g.id),
@@ -39,10 +40,10 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
   </header>
 
   <div class="page">
-  <HexField />
+  <DotField />
   <main id="top">
     <div class="top">
-      <HexClimb />
+      <DotClimb />
       <section class="hero">
         <div class="hero-text">
           <h1>{site.headline} <em>{site.headlineAccent}</em></h1>
@@ -63,6 +64,8 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
     </div>
 
     <div class="hive">
+      <CirclePack />
+      <div class="hive-frame"></div>
       <section id="about" class="cell cell-left panel panel-lilac c1">
         <h2>Why this program</h2>
         <div class="prose"><About /></div>
@@ -70,7 +73,7 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 
       <section id="who" class="cell cell-right panel panel-blush c2">
         <h2>Who should apply</h2>
-        <ul class="hexed fit">
+        <ul class="dotted fit">
           {who.map((item) => <li><T text={item} /></li>)}
         </ul>
       </section>
@@ -100,10 +103,10 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 
     <section id="faq" class="faq">
       <h2>FAQ</h2>
-      <ul class="faq-hexes">
+      <ul class="faq-dots">
         {faq.map((f) => (
           <li>
-            <button class="faq-hex" type="button" aria-pressed="false">
+            <button class="faq-dot" type="button" aria-pressed="false">
               <span class="faq-face faq-front"><span>{f.q}</span></span>
               <span class="faq-face faq-back"><span><T text={f.a} /></span></span>
             </button>
@@ -124,8 +127,8 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 
 <noscript>
   <style is:inline>
-    .faq-hex:hover .faq-front, .faq-hex:focus .faq-front { visibility: hidden; }
-    .faq-hex:hover .faq-back, .faq-hex:focus .faq-back { visibility: visible; }
+    .faq-dot:hover .faq-front, .faq-dot:focus .faq-front { visibility: hidden; }
+    .faq-dot:hover .faq-back, .faq-dot:focus .faq-back { visibility: visible; }
   </style>
 </noscript>
 
@@ -138,10 +141,10 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
     window.addEventListener('scroll', mark, { passive: true });
   }
 
-  // FAQ: a click turns a hexagon over to show its answer, and back on a second click.
+  // FAQ: a click turns a circle over to show its answer, and back on a second click.
   // It narrows to nothing (.turning in global.css), the text swaps, and it widens again.
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll<HTMLButtonElement>('.faq-hex').forEach((btn) => {
+  document.querySelectorAll<HTMLButtonElement>('.faq-dot').forEach((btn) => {
     const swap = () => {
       const on = btn.classList.toggle('flipped');
       btn.setAttribute('aria-pressed', String(on));

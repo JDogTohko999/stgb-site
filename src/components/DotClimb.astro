@@ -1,0 +1,185 @@
+---
+// Artwork behind the hero and the key facts: a halftone of circles on one even
+// grid. Above an accelerating curve the dots are tiny, faint and scattered.
+// Under it they swell, first small and pink near the curve, then big, dark and
+// packed tight, so the curve is drawn by dot size alone. Below the key facts the
+// dots shrink and thin out again until the page is clear (no veil).
+// A sweep runs left to right and swells the dots as it passes, then starts
+// again. It does not follow the cursor, and it holds still for anyone who
+// asks for reduced motion.
+// The grid is drawn by the script below so it fits any screen size.
+// DotField.astro brings the same grid back at the foot of the page.
+---
+<div class="climb" aria-hidden="true">
+  <svg class="climb-grid"></svg>
+</div>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const box = document.querySelector<HTMLElement>('.climb');
+
+  if (hero && box) {
+    const svg = box.querySelector('svg')!;
+    const text = hero.querySelector<HTMLElement>('.hero-text');
+
+    // Colors match the tokens in global.css (plum, berry, pink).
+    const LO = [49, 0, 29];
+    const HI = [123, 43, 86];
+    const EDGE = '#c0649a';
+    const LINE = 'rgba(49,0,29,.2)';
+
+    const K = 3.4; // how sharply the curve bends
+    const E = Math.exp(K) - 1;
+    const SWEEP_MS = 9000; // one pass, left to right
+    const HOLD = 1.12; // pause at the end before starting again
+    const FADE = 260; // how far below the key facts the dots take to vanish, in px
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) svg.classList.add('still');
+
+    type Dot = { x: number; el: SVGCircleElement; r: number; pre: number; rim: boolean; shade: string; s: number };
+    let live: Dot[] = [];
+    let W = 0, H = 0, heroH = 0, w = 22, h = 19;
+    let base = 0, amp = 0, solidEnd = 0, narrow = false;
+    let t = 0.66, last = 0, onScreen = true;
+
+    const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+    const rnd = (a: number, b: number) => {
+      const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+      return v - Math.floor(v);
+    };
+    const rise = (u: number) => (Math.exp(K * u) - 1) / E;
+    const curve = (x: number) => base - amp * rise(x / W);
+    const px = (i: number, j: number) => i * w + (j & 1 ? w / 2 : 0);
+    const py = (j: number) => j * h;
+
+    function build() {
+      const b = box!.getBoundingClientRect();
+      W = Math.round(b.width);
+      H = Math.round(b.height);
+      heroH = Math.round(hero!.getBoundingClientRect().height);
+      if (!W || !H) return;
+      narrow = W < 760;
+      w = narrow ? 17 : 22;
+      h = w * 0.866;
+      const FULL = w * 0.53; // a little over half the spacing: neighbours just touch
+      const RAMP = w * 4.2; // how far under the curve the dots take to reach full size
+
+      base = heroH - 70; // where the curve starts, at the left
+      // The field stays packed behind the key facts and thins out below them.
+      const facts = box!.parentElement!.querySelector<HTMLElement>('.facts ul');
+      solidEnd = facts ? facts.getBoundingClientRect().bottom - b.top + 20 : heroH - 30;
+
+      // Keep the curve clear of the hero text: it may rise to about a fifth
+      // from the top, but never into the bottom right corner of any text block.
+      amp = base - Math.max(150, heroH * 0.21);
+      let textBottom = 0;
+      if (text) {
+        for (const c of Array.from(text.children) as HTMLElement[]) {
+          const r = c.getBoundingClientRect();
+          const bottom = r.bottom - b.top;
+          const right = Math.min(W, r.right - b.left);
+          textBottom = Math.max(textBottom, bottom);
+          amp = Math.min(amp, (base - bottom - (narrow ? 80 : 40)) / rise(right / W));
+        }
+      }
+      amp = Math.max(amp, 60);
+
+      let html = '';
+      const meta: Omit<Dot, 'el' | 's'>[] = [];
+      const metaAt: number[] = [];
+      let n = 0;
+      const bottom = Math.min(H, solidEnd + FADE) + w;
+      for (let j = -1; py(j) < bottom; j++) {
+        for (let i = -1; i * w < W + w; i++) {
+          const x = px(i, j);
+          const y = py(j);
+          const d = y - curve(x);
+          if (d < 0) {
+            // Above the curve: tiny faint dots, fewer and smaller the higher they sit,
+            // and none behind the text.
+            const near = Math.exp(d / 160);
+            if (rnd(i, j) > 0.18 + 0.82 * near) continue;
+            const fade = narrow
+              ? clamp((y - textBottom - 10) / 90, 0, 1)
+              : clamp((x - 0.3 * W) / (0.28 * W), 0, 1) * clamp((y - 90) / 120, 0, 1);
+            if (fade < 0.05) continue;
+            const r = 0.7 + 2.3 * near;
+            html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${LINE}" fill-opacity="${fade.toFixed(2)}"/>`;
+            n++;
+            continue;
+          }
+          // Under the curve: the dot grows with depth.
+          const k = clamp(d / RAMP, 0, 1);
+          let r = 2.4 + (FULL - 2.4) * Math.pow(k, 0.8);
+          // Below the key facts it shrinks and thins out again.
+          const out = clamp((y - solidEnd) / FADE, 0, 1);
+          if (out > 0) {
+            if (rnd(i, j) < out * 0.9) continue;
+            r *= Math.pow(1 - out, 1.15);
+            if (r < 0.6) continue;
+          }
+          const dn = clamp(d / (heroH - curve(x) + 1), 0, 1);
+          const shade = 'rgb(' + LO.map((v, q) => Math.round(v + (HI[q] - v) * (1 - dn))).join(',') + ')';
+          meta.push({ x, r, pre: Math.min(r, 1.6 + 1.2 * (1 - k)), rim: k < 0.34, shade });
+          metaAt.push(n);
+          html += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="0" fill="${LINE}"/>`;
+          n++;
+        }
+      }
+      svg.setAttribute('width', String(W));
+      svg.setAttribute('height', String(H));
+      svg.innerHTML = html;
+
+      const all = Array.from(svg.children) as SVGCircleElement[];
+      live = meta.map((m, q) => {
+        const el = all[metaAt[q]];
+        el.setAttribute('r', m.pre.toFixed(2));
+        return { ...m, el, s: 0 };
+      });
+      draw();
+    }
+
+    function draw() {
+      const X = W * t;
+      for (const c of live) {
+        const s = c.x > X ? 0 : c.rim || X - c.x < w * 1.3 ? 2 : 1;
+        if (s === c.s) continue;
+        c.s = s;
+        if (!s) {
+          c.el.setAttribute('r', c.pre.toFixed(2));
+          c.el.setAttribute('fill', LINE);
+        } else {
+          c.el.setAttribute('r', c.r.toFixed(2));
+          c.el.setAttribute('fill', s === 2 ? EDGE : c.shade);
+        }
+      }
+    }
+
+    function loop(ts: number) {
+      if (onScreen) {
+        t += Math.min(60, ts - last) / SWEEP_MS;
+        if (t > HOLD) t = 0;
+        draw();
+      }
+      last = ts;
+      requestAnimationFrame(loop);
+    }
+
+    let timer = 0;
+    let seenW = 0, seenH = 0;
+    new ResizeObserver(() => {
+      const b = box.getBoundingClientRect();
+      if (Math.round(b.width) === seenW && Math.round(b.height) === seenH) return;
+      seenW = Math.round(b.width);
+      seenH = Math.round(b.height);
+      clearTimeout(timer);
+      timer = window.setTimeout(build, 120);
+    }).observe(box);
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; }).observe(box);
+    document.fonts?.ready.then(build);
+
+    if (still) t = 1;
+    build();
+    if (!still) requestAnimationFrame(loop);
+  }
+</script>

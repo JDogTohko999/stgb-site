@@ -1,0 +1,116 @@
+---
+// Fills the gaps in the cluster of big section circles (.hive) with smaller
+// circles: the biggest that fit go in first, then smaller and smaller ones,
+// so the space between the sections reads as one circle packing, crowded
+// where circles almost touch and open where there is room.
+// It reads the big circles and the People block from the page, so nothing is
+// placed by hand and it fits any screen. Pale fills only: it is a backdrop.
+---
+<svg class="pack" aria-hidden="true"></svg>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('.pack');
+  const hive = svg?.parentElement;
+
+  if (svg && hive) {
+    // Pale tints of the palette tokens (lilac, blush, pink, berry). No light blue.
+    const FILLS = ['#ede5f8', '#f5e4ee', 'rgba(192,100,154,.28)', '#ede5f8', 'rgba(123,43,86,.16)', '#f5e4ee'];
+    const LEVELS = [64, 44, 30, 21, 15, 10.5, 7.5, 5.2, 3.6, 2.5];
+    const STEP = 7; // spacing of the places tried, in px
+    const CELL = 48; // bucket size for the neighbour lookup
+
+    const rnd = (a: number, b: number) => {
+      const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
+      return v - Math.floor(v);
+    };
+
+    function build() {
+      const b = hive!.getBoundingClientRect();
+      const W = Math.round(b.width);
+      const H = Math.round(b.height);
+      if (!W || !H) return;
+      const narrow = W < 760;
+      const levels = narrow ? LEVELS.slice(3) : LEVELS;
+      const reach = levels[0] * 1.4 + 12;
+
+      // The big circles: a box as tall as it is wide, or on phones a box whose
+      // circle is as wide as the box is tall (see .cell::before in global.css).
+      const big = Array.from(hive!.querySelectorAll<HTMLElement>('.cell')).map((el) => {
+        const r = el.getBoundingClientRect();
+        return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, r: Math.max(r.width, r.height) / 2 };
+      });
+      const boxes = Array.from(hive!.querySelectorAll<HTMLElement>('.people-side h2, .people-side .people-group')).map((el) => {
+        const r = el.getBoundingClientRect();
+        return { l: r.left - b.left - 14, t: r.top - b.top - 14, r: r.right - b.left + 14, b: r.bottom - b.top + 14 };
+      });
+
+      const placed: { x: number; y: number; r: number }[] = [];
+      const cols = Math.ceil(W / CELL) + 1;
+      const rows = Math.ceil(H / CELL) + 1;
+      const buckets: number[][] = Array.from({ length: cols * rows }, () => []);
+      const add = (x: number, y: number, r: number) => {
+        const k = placed.push({ x, y, r }) - 1;
+        const e = r + reach;
+        for (let cy = Math.max(0, Math.floor((y - e) / CELL)); cy <= Math.min(rows - 1, Math.floor((y + e) / CELL)); cy++)
+          for (let cx = Math.max(0, Math.floor((x - e) / CELL)); cx <= Math.min(cols - 1, Math.floor((x + e) / CELL)); cx++)
+            buckets[cy * cols + cx].push(k);
+      };
+      // How big a circle at (x, y) may be before it touches anything.
+      const room = (x: number, y: number) => {
+        let m = Infinity;
+        for (const c of big) m = Math.min(m, Math.hypot(x - c.x, y - c.y) - c.r);
+        for (const q of boxes) {
+          const dx = Math.max(q.l - x, 0, x - q.r);
+          const dy = Math.max(q.t - y, 0, y - q.b);
+          m = Math.min(m, dx || dy ? Math.hypot(dx, dy) : -1);
+        }
+        const list = buckets[Math.floor(y / CELL) * cols + Math.floor(x / CELL)];
+        if (list) for (const k of list) {
+          const c = placed[k];
+          m = Math.min(m, Math.hypot(x - c.x, y - c.y) - c.r);
+        }
+        return m;
+      };
+
+      // The places to try, in a fixed shuffled order so every load looks the same.
+      const spots: { x: number; y: number; o: number }[] = [];
+      for (let y = STEP / 2; y < H; y += STEP)
+        for (let x = STEP / 2; x < W; x += STEP)
+          spots.push({ x: x + (rnd(x, y) - 0.5) * STEP, y: y + (rnd(y, x) - 0.5) * STEP, o: rnd(x * 0.37, y * 0.71) });
+      spots.sort((a, c) => a.o - c.o);
+
+      let html = '';
+      let n = 0;
+      for (const L of levels) {
+        const gap = Math.max(2.5, L * 0.16);
+        for (const s of spots) {
+          const m = room(s.x, s.y) - gap;
+          if (m < L) continue;
+          const r = Math.min(m, L * 1.35);
+          add(s.x, s.y, r);
+          // The very top is where the hero's dots fade out, so circles there fade in,
+          // and at the foot they fade out again into the page.
+          const fade = Math.min(1, Math.max(0, (s.y - r - 20) / 160), Math.max(0, (H - s.y - r) / 180));
+          if (fade <= 0) continue;
+          html += `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${FILLS[n++ % FILLS.length]}"${fade < 1 ? ` opacity="${fade.toFixed(2)}"` : ''}/>`;
+        }
+      }
+      svg!.setAttribute('width', String(W));
+      svg!.setAttribute('height', String(H));
+      svg!.innerHTML = html;
+    }
+
+    let timer = 0;
+    let seenW = 0, seenH = 0;
+    new ResizeObserver(() => {
+      const b = hive.getBoundingClientRect();
+      if (Math.round(b.width) === seenW && Math.round(b.height) === seenH) return;
+      seenW = Math.round(b.width);
+      seenH = Math.round(b.height);
+      clearTimeout(timer);
+      timer = window.setTimeout(build, 150);
+    }).observe(hive);
+    document.fonts?.ready.then(build);
+    build();
+  }
+</script>

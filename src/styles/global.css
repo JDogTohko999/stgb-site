@@ -1,15 +1,16 @@
 /*
   T-Minus design tokens. Change these, not individual rules.
-  Direction: a pale lilac page, plum and berry type, and small hexagons that
-  fill in under an accelerating curve (the hero, src/components/HexClimb.astro).
-  Everything below borrows from that hero: the same palette, the same old-style
-  serif, and hexagons at every size, from bullets to the big section panels.
+  Direction: a pale lilac page, plum and berry type, and a halftone of circles:
+  tiny sparse dots that swell into big packed circles under an accelerating curve
+  (the hero, src/components/DotClimb.astro). Everything below borrows from that
+  hero: the same palette, the same old-style serif, and circles at every size,
+  from bullets to the big section circles, packed together like one cluster.
 */
 :root {
   /* The palette, dark to light. Plums and pinks only: no light blue. */
   --plum: #31001d;       /* headings, buttons, dark panels */
   --berry: #7b2b56;      /* links and accents */
-  --pink: #c0649a;       /* the lighter outside layer of the hexagons, edges */
+  --pink: #c0649a;       /* the lighter outside layer of the dots, edges */
   --rose: #e6b3d0;       /* accents on dark */
   --blush: #f5e4ee;      /* pale pink panel */
   --lilac: #ede5f8;      /* pale lilac panel */
@@ -21,7 +22,7 @@
 
   --rule: rgba(49, 0, 29, 0.16);
   --rule-dark: rgba(245, 241, 255, 0.24);
-  --hairline: #d9cfda;                 /* pinkish gray, close to the empty hexagon outlines */
+  --hairline: #d9cfda;                 /* pinkish gray, close to the faint dots */
   --todo: #ffe58a;
 
   /* Hoefler Text where the device has it (Apple), EB Garamond everywhere else. */
@@ -39,19 +40,14 @@
   --wrap: 72rem;
   --gutter: clamp(1.25rem, 4.4vw, 4rem);
 
-  --hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);       /* point up, as in the hero */
-  --hex-flat: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);  /* flat top, as in the big panels */
-  /* A pale, see-through hexagon: the key facts and the FAQ. Its edge is a thin wash of
-     plum laid over the fill, so it is always a step darker than the body of the hexagon,
-     whatever is behind: grayish pink over the empty page, a deeper mauve over the dark field. Whatever uses it also blurs what is
-     behind it, like the nav bar (see .facts li, .faq-face). The second one is the
-     keyboard-focus look. */
-  --glass-hex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 173.2' preserveAspectRatio='none'><polygon points='50,0 150,0 200,86.6 150,173.2 50,173.2 0,86.6' fill='rgb(251,249,255)' fill-opacity='.8'/><polygon points='51.15,2 148.85,2 197.69,86.6 148.85,171.2 51.15,171.2 2.31,86.6' fill='none' stroke='rgb(49,0,29)' stroke-opacity='.2' stroke-width='4'/></svg>");
-  --glass-hex-focus: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 173.2' preserveAspectRatio='none'><polygon points='50,0 150,0 200,86.6 150,173.2 50,173.2 0,86.6' fill='rgb(251,249,255)' fill-opacity='.8'/><polygon points='52.02,3.5 147.98,3.5 195.96,86.6 147.98,169.7 52.02,169.7 4.04,86.6' fill='none' stroke='rgb(123,43,86)' stroke-width='7'/></svg>");
+  /* Frosted glass: a see-through pale fill, laid over a blur of what is behind it
+     (the key facts and the FAQ circles), with a thin wash of plum for an edge. */
+  --glass: rgba(251, 249, 255, 0.8);
+  --glass-edge: rgba(49, 0, 29, 0.2);
   --flip: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgb(123,43,86)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M20 12a8 8 0 1 1-2.6-5.9'/><path d='M20 4v4.5h-4.5'/></svg>");
   --silhouette: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='13' r='7' fill='rgb(192,100,154)' fill-opacity='.5'/><path d='M6 38c0-9 6-14 14-14s14 5 14 14z' fill='rgb(192,100,154)' fill-opacity='.5'/></svg>");
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .38  0 0 0 0 .55  0 0 0 .42 0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>");
-  --comb: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='45' viewBox='0 0 22.517 39'><path d='M11.258 0L22.517 6.5V19.5L11.258 26L0 19.5V6.5ZM11.258 26V39' fill='none' stroke='rgb(245,241,255)' stroke-opacity='.12' stroke-width='.9'/></svg>");
+  --speckle: radial-gradient(circle, rgba(245, 241, 255, 0.16) 0 1.3px, transparent 1.8px);  /* dot texture on plum */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -96,7 +92,7 @@ a:hover { text-decoration-thickness: 2px; }
 .brand-short { display: none; }
 .nav nav { display: flex; gap: 2.4rem; align-items: center; }
 .nav nav a:hover { color: var(--berry); }
-.nav nav .nav-apply { border: 1.5px solid currentColor; padding: 0.55rem 1.1rem; white-space: nowrap; }
+.nav nav .nav-apply { border: 1.5px solid currentColor; border-radius: 999px; padding: 0.55rem 1.2rem; white-space: nowrap; }
 .nav nav .nav-apply:hover { background: var(--plum); border-color: var(--plum); color: var(--lavender); }
 @media (max-width: 980px) { .brand-full { display: none; } .brand-short { display: inline; } }
 @media (max-width: 720px) { .nav nav a:not(.nav-apply) { display: none; } }
@@ -106,18 +102,12 @@ a:hover { text-decoration-thickness: 2px; }
 .top::after {
   content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background-image: var(--grain); opacity: 0.3; mix-blend-mode: multiply;
-  /* The grain thins out at the bottom so there is no seam where the honeycomb panels begin. */
+  /* The grain thins out at the bottom so there is no seam where the cluster of circles begins. */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 15rem), transparent calc(100% - 3rem));
   mask-image: linear-gradient(to bottom, #000 calc(100% - 15rem), transparent calc(100% - 3rem));
 }
 .climb { position: absolute; inset: 0; z-index: 1; }
 .climb-grid { position: absolute; left: 0; top: 0; display: block; }
-/* The veil: page color, clear at the top and slowly more opaque. The script sets where it starts. */
-.climb-veil {
-  position: absolute; left: 0; right: 0; bottom: 0; top: 100%;
-  background: linear-gradient(to bottom, rgba(251,249,255,0) 0, rgba(251,249,255,0.42) 65px, rgba(251,249,255,0.76) 120px, rgba(251,249,255,0.93) 165px, #fbf9ff 200px);
-}
-
 /* Hero */
 .hero {
   position: relative;
@@ -146,6 +136,7 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--plum);
   color: var(--lavender);
   padding: 1.06rem 2.1rem;
+  border-radius: 999px;
   text-decoration: none;
   font-family: var(--sans);
   font-weight: 500;
@@ -155,178 +146,203 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .btn:hover { background: var(--berry); }
 
-/* Hexagon bullets and markers */
-.hexed { list-style: none; padding: 0; margin: 0; }
-.hexed > li { position: relative; padding-left: 2rem; }
-.hexed > li::before {
+/* Round bullets */
+.dotted { list-style: none; padding: 0; margin: 0; }
+.dotted > li { position: relative; padding-left: 2rem; }
+.dotted > li::before {
   content: ''; position: absolute; left: 0.1rem; top: 0.42em;
-  width: 0.8rem; height: 0.92rem;
-  background: var(--pink); clip-path: var(--hex);
+  width: 0.8rem; height: 0.8rem; border-radius: 50%;
+  background: var(--pink);
 }
 
-/* Key facts: four pale frosted-glass hexagons set into the dark field at the foot of
-   the hero, in letter-spaced capitals. The field fades out below them (HexClimb.astro starts the fade under this row). */
+/* Key facts: four frosted-glass circles of different sizes, packed close in the
+   dark field at the foot of the hero, in letter-spaced capitals. The longest fact
+   gets the biggest circle. The field thins out below them (DotClimb.astro starts
+   the fade under this row). */
 .facts { position: relative; z-index: 3; padding: 0 var(--gutter) 15rem; }
 .facts ul {
   list-style: none; max-width: var(--wrap); margin: 0 auto; padding: 0;
-  display: flex; justify-content: space-between; gap: 1rem;
+  display: flex; justify-content: center; align-items: center;
 }
 /* Frosted glass, the same look on both rows: a see-through pale fill over a blur of
-   whatever is behind (as on the nav bar), cut to the hexagon. To change how
-   see-through they are, change fill-opacity in --glass-hex; it applies to both.
-   The key facts blur live, because the graph moves behind them. The FAQ hexagons
-   fake it (see .faq-hex): nothing moves behind them, so a fixed color gives the same result. */
-.facts li, .faq-hex {
-  background: var(--glass-hex) center / 100% 100% no-repeat;
-  clip-path: var(--hex-flat);
+   whatever is behind (as on the nav bar). The key facts blur live, because the dots
+   move behind them. The FAQ circles fake it (see .faq-dot). */
+.facts li, .faq-dot {
+  border-radius: 50%;
+  background-color: var(--glass);
+  border: 2px solid var(--glass-edge);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: 'EB Garamond Variable', var(--serif); font-weight: 600; color: var(--plum);
 }
 .facts li {
-  flex: none; width: 13.5rem; aspect-ratio: 1.1547;
+  --d: 12rem;
+  flex: none; width: var(--d); aspect-ratio: 1;
   display: grid; place-items: center; text-align: center;
-  padding: 0 2.1rem;
-  font-size: 1.14rem; line-height: 1.26; letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 0 calc(var(--d) * 0.14);
+  font-size: 1.1rem; line-height: 1.26; letter-spacing: 0.07em; text-transform: uppercase;
 }
-@media (max-width: 1000px) {
-  .facts ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 0.9rem 1.2rem; }
-  .facts li { width: min(13.5rem, 44vw); padding: 0 12%; font-size: clamp(0.78rem, 3.5vw, 1.14rem); }
+/* Sizes and offsets: each circle just clears its neighbours, like a packing. */
+.facts li:nth-child(1) { --d: 10.5rem; margin-top: 4.5rem; }
+.facts li:nth-child(2) { --d: 14.5rem; margin-left: -0.6rem; }
+.facts li:nth-child(3) { --d: 11.5rem; margin-left: -0.4rem; margin-top: 5.5rem; }
+.facts li:nth-child(4) { --d: 13rem; margin-left: -0.5rem; margin-top: -1rem; }
+@media (max-width: 759px) {
+  .facts ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; align-items: center; gap: 0 0.4rem; }
+  .facts li { font-size: clamp(0.74rem, 3.3vw, 1.05rem); margin: 0 !important; }
+  .facts li:nth-child(1) { --d: min(8.4rem, 34vw); justify-self: end; margin-top: 2.4rem !important; }
+  .facts li:nth-child(2) { --d: min(12.4rem, 50vw); justify-self: start; }
+  .facts li:nth-child(3) { --d: min(10.6rem, 43vw); justify-self: end; margin-top: -1rem !important; }
+  .facts li:nth-child(4) { --d: min(11.4rem, 46vw); justify-self: start; margin-top: -0.2rem !important; }
 }
 
-/* The rest of the page sits in .page, over HexField.astro: the hero's grid brought
-   back at the foot of the page, where it grows in to solid dark. */
+/* The rest of the page sits in .page, over DotField.astro: the hero's dots brought
+   back at the foot of the page, where they grow into big packed circles. */
 .page { position: relative; }
 .field { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .field svg { display: block; }
 /* The veil over the dark foot: page color, nearly solid for most of the way, so the
-   hexagons under it stay faint, then clearing quickly just above the FAQ heading
-   (the hero's .climb-veil, upside down). The script places it. */
+   dots under it stay faint, then clearing quickly just above the FAQ heading.
+   The script places it. */
 .field-veil {
   position: absolute; left: 0; right: 0;
-  background: linear-gradient(to bottom, #fbf9ff 0, rgba(251,249,255,0.93) 30%, rgba(251,249,255,0.86) 55%, rgba(251,249,255,0.72) 74%, rgba(251,249,255,0.45) 89%, rgba(251,249,255,0) 100%);
+  background: linear-gradient(to bottom, #fbf9ff 0, rgba(251,249,255,0.9) 30%, rgba(251,249,255,0.8) 55%, rgba(251,249,255,0.6) 74%, rgba(251,249,255,0.32) 89%, rgba(251,249,255,0) 100%);
 }
 
-/* Three big regular hexagons set like honeycomb: the first runs off the left of the
-   page, the second off the right and half a hexagon lower, the third off the left
-   again. Each is a true hexagon (equal sides). On laptops a quarter of its width is
-   past the edge, so two of its sides are out of sight.
-   The gap between any two of them is --g, the same everywhere along their edges.
-   That only works at one size for a given page width, so --hw (a hexagon's width)
-   and --b (how much is past the edge) are worked out from the width of .hive
-   (100cqw). Change --g to change the gap; do not move one hexagon on its own.
-   Everything inside a hexagon is sized from --hw (font-size is set on .cell and the
-   rest is in em), so the text fits the same way at every width. Keep the copy in
-   these short: it has to fit inside the shape.
-   All four children share one grid cell and are placed with margins. */
+/* The three sections sit in big circles of three sizes, packed into one cluster:
+   Why this program (biggest, top left), Who should apply (right, lower) and
+   Program (dark, below between them). Each circle touches the other two with the
+   same small gap. All positions are in --u, a hundredth of the cluster's width
+   (the page width, up to 1500px), so the cluster keeps its shape at any laptop
+   width. The centers were worked out so the gaps match: move one circle and the
+   others must move too. CirclePack.astro fills the space between them with
+   smaller and smaller circles.
+   Everything inside a circle is sized from --u, so the text fits the same way at
+   every width. Keep the copy short: it has to fit inside the shape. */
 .hive {
   position: relative; z-index: 4;
-  display: grid; container-type: inline-size; overflow: hidden; overflow: clip;
+  container-type: inline-size; overflow: hidden; overflow: clip;
   margin-top: -5rem;
 }
+.pack { position: absolute; left: 0; top: 0; display: block; pointer-events: none; }
 .hive > * {
-  grid-area: 1 / 1;
-  --g: 2.2rem;
-  --hw: clamp(52rem, calc((100cqw - var(--g) * 0.866) / 1.25), 84rem);
-  --hh: calc(var(--hw) * 0.866);
-  --b: calc((var(--hw) * 1.75 + var(--g) * 0.866 - 100cqw) / 2);
+  --u: min(1cqw, 15px);
+  --ox: calc((100cqw - var(--u) * 100) / 2);
 }
+.hive-frame { height: calc(var(--u) * 99); }
 .cell {
-  position: relative;
-  width: var(--hw); height: var(--hh);
+  position: absolute;
   display: flex; flex-direction: column; justify-content: center;
-  font-size: calc(var(--hw) / 50);
-  scroll-margin-top: calc(var(--hh) * -0.16);
+  aspect-ratio: 1; border-radius: 50%;
+  padding: 0 calc(var(--d) * 0.15);
+  width: var(--d);
 }
-.cell-left { justify-self: start; margin-left: calc(var(--b) * -1); padding: 0 calc(var(--hw) * 0.15) 0 calc(var(--b) + var(--gutter)); }
-.cell-right { justify-self: end; margin-right: calc(var(--b) * -1); padding: 0 calc(var(--b) + var(--gutter)) 0 calc(var(--hw) * 0.15); }
-.c2 { margin-top: calc((var(--hh) + var(--g)) / 2); }
-.c3 { margin-top: calc(var(--hh) + var(--g)); }
-/* A panel is two layers of the same shape: a thin edge color, and the fill 1.5px inside it. */
-.panel { --shape: var(--hex-flat); background: var(--edge, transparent); clip-path: var(--shape); }
-.panel::before { content: ''; position: absolute; inset: 1.5px; background: var(--fill); clip-path: var(--shape); }
+.c1 { --d: calc(var(--u) * 54); left: calc(var(--ox) + var(--u) * 1); top: 0; font-size: calc(var(--u) * 1.45); }
+.c2 { --d: calc(var(--u) * 46); left: calc(var(--ox) + var(--u) * 53.4); top: calc(var(--u) * 21.6); font-size: calc(var(--u) * 1.32); }
+.c3 { --d: calc(var(--u) * 44); left: calc(var(--ox) + var(--u) * 19.7); top: calc(var(--u) * 53.6); font-size: calc(var(--u) * 1.36); }
+/* A circle is its fill with a thin edge color. */
+.panel { background: var(--fill); border: 1.5px solid var(--edge, transparent); }
 .panel > * { position: relative; z-index: 1; }
 .panel-lilac { --fill: var(--lilac); --edge: color-mix(in srgb, var(--pink) 45%, var(--paper)); }
 .panel-blush { --fill: var(--blush); --edge: color-mix(in srgb, var(--pink) 45%, var(--paper)); }
 .panel-plum {
-  --fill: radial-gradient(60% 60% at 60% 50%, #4a0d38, var(--plum) 78%);
+  --fill: radial-gradient(60% 60% at 55% 45%, #4a0d38, var(--plum) 78%);
   --edge: var(--plum);
   color: var(--mist);
 }
-.panel-plum::after { content: ''; position: absolute; inset: 0; background-image: var(--comb); pointer-events: none; }
+/* A halftone inside the dark circle: fine pale dots, strongest at the rim. */
+.panel-plum::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background-image: var(--speckle); background-size: 13px 13px;
+  -webkit-mask-image: radial-gradient(closest-side, transparent 62%, #000 100%);
+  mask-image: radial-gradient(closest-side, transparent 62%, #000 100%);
+}
 .panel-plum h2, .panel-plum h3 { color: var(--lavender); }
 
-.cell h2 { font-size: 2.4em; margin-bottom: 0.45em; }
+.cell h2 { font-size: 2.4em; margin-bottom: 0.45em; text-align: center; }
 .prose { line-height: 1.42; }
 .prose p + p { margin-top: 0.85em; }
 
 .fit li { padding: 0.4em 0 0.4em 1.5em; border-top: 1px solid var(--rule); line-height: 1.32; }
 .fit li:last-child { border-bottom: 1px solid var(--rule); }
-.fit li::before { top: 0.82em; width: 0.62em; height: 0.72em; background: var(--berry); }
+.fit li::before { top: 0.78em; width: 0.6em; height: 0.6em; background: var(--berry); }
 
 /* Program */
+.week { text-align: center; }
 .week + .week { margin-top: 0.9em; }
 .week-dates { color: var(--rose); font-size: 0.8em; }
 .week h3 { display: inline-block; font-size: 1.55em; margin: 0.05em 0 0.3em; padding-bottom: 0.05em; border-bottom: 1.5px solid var(--pink); }
 .week p { line-height: 1.38; }
 
-/* People. Two groups sit in the notch of the honeycomb: under the second hexagon,
-   to the right of the third. The third hexagon's edge slants away to the left there,
-   so the block may be wider than the notch is at its top, as long as its rows get
-   wider going down (heading, then a short row, then a long row). The rest of the
-   groups get a full-width row below. */
+/* People. On laptops two groups sit in the open corner of the cluster: under Who
+   should apply, right of Program. The rest of the groups get a full-width row below.
+   Portraits are circles in a few sizes, set close like the rest of the packing. */
 .people { position: relative; z-index: 1; text-align: center; font-size: 1rem; }
 .people h2, .people h3, .people-row, .people-todo { width: fit-content; margin-inline: auto; }
 .people h3 { font-size: 1.5rem; }
-.people-row { --face: 6.6rem; list-style: none; margin-top: 0.8rem; margin-bottom: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.1rem; }
-.person { width: var(--face); text-align: center; font-size: 1rem; line-height: 1.2; color: var(--plum); }
+.people-row { --face: 6.6rem; list-style: none; margin-top: 0.8rem; margin-bottom: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem 0.5rem; }
+.person { --f: var(--face); width: var(--f); text-align: center; font-size: 1rem; line-height: 1.2; color: var(--plum); }
+.person:nth-child(3n + 2) { --f: calc(var(--face) * 0.78); }
+.person:nth-child(3n) { --f: calc(var(--face) * 0.9); }
 .person a { color: var(--plum); }
-.face { position: relative; display: block; width: var(--face); height: calc(var(--face) * 1.1547); margin-bottom: 0.5rem; background: var(--blush); clip-path: var(--hex); overflow: hidden; }
+.face { position: relative; display: block; width: var(--f); aspect-ratio: 1; margin-bottom: 0.5rem; background: var(--blush); border-radius: 50%; overflow: hidden; }
 .face img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.person.empty .face { margin-bottom: 0; background: color-mix(in srgb, var(--pink) 55%, var(--paper)); }
-.person.empty .face::before { content: ''; position: absolute; inset: 1.5px; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; clip-path: var(--hex); }
+.person.empty .face { margin-bottom: 0; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; border: 1.5px solid color-mix(in srgb, var(--pink) 55%, var(--paper)); }
 .people-todo { margin-top: 0.6rem; font-size: 0.95rem; }
 .people-side {
-  --pw: calc(100cqw - var(--hw) * 0.89 + var(--b) - var(--gutter));
-  justify-self: end; align-self: start;
-  width: var(--pw);
-  margin: calc(var(--hh) * 1.5 + var(--g) * 1.5) var(--gutter) 1rem 0;
+  position: absolute;
+  left: calc(var(--ox) + var(--u) * 66); top: calc(var(--u) * 70.5);
+  width: calc(var(--u) * 33);
   scroll-margin-top: 5rem;
 }
-.people-side h2 { margin-bottom: 1rem; }
-.people-side .people-group + .people-group { margin-top: 1.5rem; }
+.people-side h2 { margin-bottom: 0.6rem; }
+.people-side .people-group + .people-group { margin-top: 1.2rem; }
 /* Portraits shrink on narrower laptops so a row of five still fits. */
-.people-side .people-row { --face: min(6.6rem, calc((var(--pw) - 4.6rem) / 5)); }
+.people-side .people-row { --face: min(6.6rem, calc(var(--u) * 6.4)); }
 .people-wide { padding: 3.5rem var(--gutter) 1rem; }
-.people-wide .people-row { --face: 10rem; gap: 1.4rem 1.8rem; margin-top: 1.2rem; }
+.people-wide .people-row { --face: 10rem; gap: 1rem 1.2rem; margin-top: 1.2rem; }
 .people-wide h3 { font-size: 1.9rem; }
 .people-wide .person { font-size: 1.15rem; }
 
-/* Tablets and small laptops: the hexagons stop shrinking (see the clamp on --hw) and
-   run further off the sides instead. The notch is too small for People, so it goes below. */
-@media (max-width: 1179px) {
-  .people-side { justify-self: stretch; width: auto; margin: calc(var(--hh) * 2 + var(--g) + 3rem) 0 0; padding: 0 var(--gutter); }
+/* Tablets and small laptops: too narrow for the cluster to hold the text, so the
+   three circles stack, stepping left and right, and People goes below them. */
+@media (max-width: 1099px) {
+  .hive { display: flex; flex-direction: column; padding: 0 var(--gutter); }
+  .hive-frame { display: none; }
+  .cell { position: relative; left: auto; top: auto; --d: min(44rem, 100%); font-size: 1.1rem; margin-bottom: 1rem; }
+  .c1 { align-self: flex-start; }
+  .c2 { align-self: flex-end; margin-top: -3rem; }
+  .c3 { align-self: flex-start; margin-top: -3rem; }
+  .people-side { position: relative; left: auto; top: auto; width: auto; margin: 2rem 0 0; }
   .people-side .people-row { --face: 6.6rem; }
 }
-/* Phones: too narrow for a regular hexagon to hold the text, so the shape is
-   stretched: still six sides, pointed at the top and bottom, and all on screen. */
+/* Phones: a circle as wide as the screen cannot hold the text, so each circle is
+   as tall as its section and runs off both sides of the screen. Only the curved
+   top and bottom show. The fill moves to ::before so the box can stay screen wide. */
 @media (max-width: 759px) {
-  .hive { display: block; margin-top: -6rem; }
-  .hive > * { --hw: calc(100cqw - 1.4rem); }
-  .cell { height: auto; margin: 0 auto 1.2rem; padding: 5.2rem 1.5rem; font-size: 1.1rem; scroll-margin-top: 4rem; }
-  .panel { --shape: polygon(50% 0, 100% 3.2rem, 100% calc(100% - 3.2rem), 50% 100%, 0 calc(100% - 3.2rem), 0 3.2rem); }
+  .hive { padding: 0; margin-top: -6rem; }
+  .cell {
+    width: auto; aspect-ratio: auto; border: 0; background: none; border-radius: 0;
+    align-self: stretch; margin: 0 0 0.8rem; padding: 5.6rem 1.4rem; font-size: 1.06rem; scroll-margin-top: 4rem;
+  }
+  .c2, .c3 { margin-top: 0; }
+  .cell::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 1; transform: translateX(-50%);
+    border-radius: 50%; background: var(--fill); border: 1.5px solid var(--edge);
+  }
+  .panel-plum::after { left: 50%; right: auto; top: 0; bottom: 0; aspect-ratio: 1; transform: translateX(-50%); }
   .cell h2 { font-size: 2.1em; }
-  .people-side { margin-top: 3rem; }
-  .people-row, .people-side .people-row, .people-wide .people-row { --face: 5.6rem; gap: 0.9rem 1rem; }
+  .people-side { margin-top: 2rem; }
+  .people-row, .people-side .people-row, .people-wide .people-row { --face: 5.6rem; gap: 0.5rem 0.5rem; }
 }
 
-/* FAQ: the foot of the page. The dark hexagons grow in behind the last People row
+/* FAQ: the foot of the page. The dark dots grow in behind the last People row
    (the portraits sit on top of them) and through the top of this section
-   (HexField.astro). They are packed solid a little before the heading, so the
-   heading, the FAQ hexagons and the footer all sit on the dark part. Each FAQ
-   hexagon flips to show its answer.
-   A plum wash comes in once the grid is solid. It dims the pale lines between the
-   hexagons so the words on top stay easy to read. */
+   (DotField.astro). They are packed tight a little before the heading, so the
+   heading, the FAQ circles and the footer all sit on the dark part. Each FAQ
+   circle flips to show its answer.
+   A plum wash comes in once the dots are packed. It dims the pale gaps between
+   them so the words on top stay easy to read. */
 .faq {
   position: relative; z-index: 4; padding: 10rem var(--gutter) 5rem; text-align: center; scroll-margin-top: -2rem;
   background: linear-gradient(to bottom, rgba(49, 0, 29, 0) 7.8rem, rgba(49, 0, 29, 0.8) 9.6rem);
@@ -336,41 +352,61 @@ a:hover { text-decoration-thickness: 2px; }
   /* The underline is a border, not a text underline, so the tail of the Q does not break it. */
   display: inline-block; padding: 0 0.08em 0.1em; border-bottom: 3px solid var(--pink);
 }
-.faq-hexes { list-style: none; margin: 3rem auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem; }
-/* Each FAQ hexagon is one button holding two layers of text: the question and the
+/* Six circles of different sizes, three to a row, the second row tucked up into
+   the dips of the first. On wide screens all six sit in one row, every second one
+   lower, so each one just clears its neighbours. */
+.faq-dots {
+  list-style: none; margin: 3rem auto 0; padding: 0; max-width: 50rem;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 0.4rem;
+}
+.faq-dots li { --d: 14rem; }
+.faq-dots li:nth-child(1) { --d: 15rem; }
+.faq-dots li:nth-child(2) { --d: 13.2rem; margin-top: 4rem; }
+.faq-dots li:nth-child(3) { --d: 15.5rem; }
+.faq-dots li:nth-child(4) { --d: 14.6rem; margin-top: -2.2rem; }
+.faq-dots li:nth-child(5) { --d: 13.4rem; margin-top: 1.2rem; }
+.faq-dots li:nth-child(6) { --d: 14rem; margin-top: -2.6rem; }
+/* Each FAQ circle is one button holding two layers of text: the question and the
    answer. A click turns it over: it narrows to nothing, swaps the text, and widens
    again (the script in index.astro adds and removes .turning).
-   It has no live blur. In the honeycomb row the buttons' boxes overlap, and Chrome
-   then draws each one's blur as a pale rectangle over its neighbour when one is
-   hovered. So the blur is switched off here and --foot-blur stands in for it: the
-   color the dark foot of the page would blur to. If the foot's colors change, update it.
-   For the same reason keep the flip flat: no 3D card (rotateY, preserve-3d,
-   backface-visibility) and no transforms on the list items. */
-.faq-hex {
-  position: relative; display: block; width: 15rem; aspect-ratio: 1.1547; padding: 0; border: 0;
+   It has no live blur: buttons whose boxes overlap make Chrome draw each one's blur
+   as a pale square over its neighbour. --foot-blur stands in for it: the color the
+   dark foot of the page would blur to. If the foot's colors change, update it.
+   Keep the flip flat: no 3D card and no transforms on the list items. */
+.faq-dot {
+  position: relative; display: block; width: var(--d); aspect-ratio: 1; padding: 0;
   font-size: 1rem; cursor: pointer;
   --foot-blur: #370724;
-  background-color: var(--foot-blur);
+  background: linear-gradient(var(--glass), var(--glass)), var(--foot-blur);
   backdrop-filter: none; -webkit-backdrop-filter: none;
   transition: transform 190ms ease-out;
 }
-.faq-hex.turning { transform: scaleX(0); transition-timing-function: ease-in; }
-.faq-hex:focus-visible { outline: none; background-image: var(--glass-hex-focus); }
-.faq-face { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 19%; }
+.faq-dot.turning { transform: scaleX(0); transition-timing-function: ease-in; }
+.faq-dot:focus-visible { outline: none; border: 4px solid var(--berry); }
+.faq-face { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 17%; }
 /* The question, in the same letter-spaced capitals as the key facts. */
-.faq-front { padding: 0 15% 0.6rem; font-size: 1.06rem; line-height: 1.26; letter-spacing: 0.07em; text-transform: uppercase; }
-/* The little turning arrow says the hexagon can be flipped. */
-.faq-front::after { content: ''; position: absolute; left: 50%; bottom: 13%; width: 1.15rem; height: 1.15rem; margin-left: -0.575rem; background: var(--flip) center / contain no-repeat; opacity: 0.8; transition: rotate 300ms; }
-.faq-hex:hover .faq-front::after { rotate: 140deg; }
-.faq-back { visibility: hidden; font-family: var(--serif); font-weight: 400; font-size: 0.98rem; line-height: 1.25; }
-.faq-hex.flipped .faq-front { visibility: hidden; }
-.faq-hex.flipped .faq-back { visibility: visible; }
-@media (prefers-reduced-motion: reduce) { .faq-hex, .faq-front::after { transition: none; } }
-/* Wide screens: the six nest in one honeycomb row, every second one half a step down. */
-@media (min-width: 1320px) {
-  .faq-hexes { flex-wrap: nowrap; gap: 0; align-items: flex-start; }
-  .faq-hexes li + li { margin-left: calc(15rem * -0.25 + 1rem); }
-  .faq-hexes li:nth-child(even) { margin-top: calc(15rem * 0.433 + 0.58rem); }
+.faq-front { padding: 0 16% 0.8rem; font-size: 1rem; line-height: 1.26; letter-spacing: 0.07em; text-transform: uppercase; }
+/* The little turning arrow says the circle can be flipped. */
+.faq-front::after { content: ''; position: absolute; left: 50%; bottom: 12%; width: 1.15rem; height: 1.15rem; margin-left: -0.575rem; background: var(--flip) center / contain no-repeat; opacity: 0.8; transition: rotate 300ms; }
+.faq-dot:hover .faq-front::after { rotate: 140deg; }
+.faq-back { visibility: hidden; font-family: var(--serif); font-weight: 400; font-size: 0.95rem; line-height: 1.24; }
+.faq-dot.flipped .faq-front { visibility: hidden; }
+.faq-dot.flipped .faq-back { visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .faq-dot, .faq-front::after { transition: none; } }
+@media (min-width: 1440px) {
+  .faq-dots { max-width: none; flex-wrap: nowrap; align-items: flex-start; gap: 0; }
+  .faq-dots li { margin-top: 0 !important; }
+  .faq-dots li + li { margin-left: -0.2rem; }
+  .faq-dots li:nth-child(even) { margin-top: 6.6rem !important; }
+}
+@media (max-width: 759px) {
+  .faq-dots { gap: 0 0.2rem; margin-inline: calc(var(--gutter) * -0.5); }
+  .faq-dots li { margin-top: 0 !important; }
+  .faq-dots li:nth-child(odd) { --d: min(11.8rem, 45vw); }
+  .faq-dots li:nth-child(even) { --d: min(10.8rem, 41vw); margin-top: 2.6rem !important; }
+  .faq-dots li:nth-child(n + 3) { margin-bottom: 0; }
+  .faq-front { font-size: clamp(0.7rem, 3.1vw, 0.92rem); padding: 0 13% 0.9rem; }
+  .faq-back { font-size: clamp(0.7rem, 3.2vw, 0.9rem); padding: 0 13%; }
 }
 
 /* Footer, on the dark foot of the page. */
@@ -379,3 +415,8 @@ a:hover { text-decoration-thickness: 2px; }
 .footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.6rem; padding-bottom: 2.6rem; border-top: 1px solid var(--rule-dark); }
 
 mark.todo { background: var(--todo); color: var(--plum); padding: 0 0.25em; border-radius: 3px; font-style: normal; }
+
+/* The hero dots swell as the sweep passes. */
+.climb-grid circle { transition: r 420ms ease-out, fill 420ms; }
+.climb-grid.still circle { transition: none; }
+@media (prefers-reduced-motion: reduce) { .climb-grid circle { transition: none; } }
