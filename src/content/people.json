@@ -1,4 +1,4 @@
 [
-  { "name": "Roman Ross", "role": "Organizer", "photo": "", "url": "", "confirmed": false },
-  { "name": "Jason Chin", "role": "Organizer", "photo": "", "url": "", "confirmed": false }
+  { "name": "Roman Ross", "role": "Organizer", "group": "organizers", "photo": "", "url": "", "confirmed": false },
+  { "name": "Jason Chin", "role": "Organizer", "group": "organizers", "photo": "", "url": "", "confirmed": false }
 ]

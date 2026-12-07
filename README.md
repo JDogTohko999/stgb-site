@@ -1,6 +1,6 @@
-# STGB website
+# T-Minus website
 
-One-page site for the Short-Timelines Generalist Bootcamp. Built with [Astro](https://astro.build).
+One-page site for T-Minus: Generalist Bootcamp (formerly the Short-Timelines Generalist Bootcamp, STGB). Built with [Astro](https://astro.build).
 
 ## Run it locally
 
@@ -16,14 +16,15 @@ All copy and facts are in `src/content/`. Anything still undecided is a `TODO:` 
 
 | File | What it holds |
 | --- | --- |
-| `site.json` | Name, tagline, dates, location, cost, apply URL, deadline, contact, host |
+| `site.json` | Name, hero headline, tagline, dates, location, cost, apply URL, deadline, contact, host |
 | `about.md` | "Why this program" paragraphs |
 | `who.json` | "Who should apply" bullets |
 | `program.json` | Week 1 and Week 2 summaries and day topics |
 | `projects.json` | Example project areas |
 | `timeline.json` | Application and program dates |
-| `faq.json` | FAQ questions and answers |
-| `people.json` | Team and speakers (shown only when `confirmed` is true) |
+| `faq.json` | FAQ: the question on each hexagon and the answer on its back |
+| `people.json` | People (shown only when `confirmed` is true), each with a `group` |
+| `people-groups.json` | The People groups: teachers and advisors, speakers, organizers and TAs |
 
 To open applications: set `applyUrl` to the form link and `applyOpen` to `true` in `site.json`.
 
