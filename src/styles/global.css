@@ -374,9 +374,11 @@ a:hover { text-decoration-thickness: 2px; }
   --px: calc(var(--w) * 0.75 + var(--gap) * 0.866);
   --hr: calc((var(--h) + var(--gap)) / 2);
 }
-/* A calm paper ground, so no halftone dot sits between the cells; it fades out at the foot. */
+/* A paper ground, so no halftone dot sits between the cells, with a very faint
+   honeycomb drawn on it so it isn't plain white; it fades out at the foot.
+   The same ground sits behind all three People layouts. */
 .people-rosette::before {
-  content: ''; position: absolute; inset: -2rem 0 0; background: var(--paper);
+  content: ''; position: absolute; inset: -2rem 0 0; background: var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='41.569' viewBox='0 0 72 41.569'><path d='M0 20.785L12 0H36L48 20.785L36 41.569H12ZM48 20.785H72' fill='none' stroke='rgb(49,0,29)' stroke-opacity='.06' stroke-width='1'/></svg>") center top / 72px 41.569px;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 9rem), transparent 100%);
   mask-image: linear-gradient(#000 calc(100% - 9rem), transparent 100%);
 }
@@ -450,7 +452,7 @@ a.rperson { cursor: pointer; }
   --p: calc(var(--cd) * 0.866);
 }
 .people-comb::before, .people-slant::before {
-  content: ''; position: absolute; inset: -2rem 0 0; background: var(--paper);
+  content: ''; position: absolute; inset: -2rem 0 0; background: var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='41.569' viewBox='0 0 72 41.569'><path d='M0 20.785L12 0H36L48 20.785L36 41.569H12ZM48 20.785H72' fill='none' stroke='rgb(49,0,29)' stroke-opacity='.06' stroke-width='1'/></svg>") center top / 72px 41.569px;
   -webkit-mask-image: linear-gradient(#000 calc(100% - 9rem), transparent 100%);
   mask-image: linear-gradient(#000 calc(100% - 9rem), transparent 100%);
 }
@@ -492,7 +494,6 @@ a.rperson { cursor: pointer; }
   --x0: calc(290 * var(--u));
   --kk: 0;
 }
-.people-slant::before { background: var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='41.569' viewBox='0 0 72 41.569'><path d='M0 20.785L12 0H36L48 20.785L36 41.569H12ZM48 20.785H72' fill='none' stroke='rgb(49,0,29)' stroke-opacity='.055' stroke-width='1'/></svg>") center top / 72px 41.569px; }
 .sd-band { position: relative; width: calc(1313 * var(--u)); height: calc(var(--y0) + (var(--nb) + 1) * var(--P) + 33 * var(--u)); margin: 0 auto; }
 .people-slant h2 { position: absolute; margin: 0; width: max-content; line-height: 1; top: calc(var(--y0) - 60 * var(--u)); left: calc(var(--x0) + (var(--yc0) - var(--y0) + 39 * var(--u)) * var(--t)); }
 .sd-col { position: absolute; top: 0; left: calc(var(--x0) + var(--c) * var(--C)); width: 0; height: 100%; margin: 0; }
