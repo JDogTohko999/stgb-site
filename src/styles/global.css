@@ -197,7 +197,7 @@ a:hover { text-decoration-thickness: 2px; }
    back at the foot of the page, where it grows in to solid dark. */
 .page { position: relative; }
 .field { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.field svg { display: block; opacity: 0.55; }
+.field svg { display: block; opacity: 0.25; }
 /* The veil over the dark foot: page color, nearly solid for most of the way, so the
    hexagons under it stay faint, then clearing quickly just above the FAQ heading
    (the hero's .climb-veil, upside down). The script places it. */
