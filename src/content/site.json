@@ -21,5 +21,27 @@
   "closingText": "Come back to campus with a project ready to run.",
   "heroWhen": "Bodega Bay, January 2027",
   "datesShort": "Jan 4th to 15th",
-  "applyTitle": "Apply here"
+  "applyTitle": "Apply here",
+  "applySteps": [
+    {
+      "step": "Application",
+      "date": "Due Dec 18th"
+    },
+    {
+      "step": "Work test",
+      "date": "TODO: date"
+    },
+    {
+      "step": "Interview",
+      "date": "TODO: date"
+    },
+    {
+      "step": "Offers extended",
+      "date": "TODO: date"
+    },
+    {
+      "step": "Cohort finalized",
+      "date": "TODO: date"
+    }
+  ]
 }

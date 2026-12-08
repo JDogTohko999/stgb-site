@@ -82,7 +82,15 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
         ))}
       </section>
       <section id="apply" class="cell cell-right panel panel-lilac c4">
-        <h2>{site.applyTitle}</h2>
+        <div class="apply-head">
+          <h2>{site.applyTitle}</h2>
+          <a class="btn" href={site.applyUrl}>{applyLabel}</a>
+        </div>
+        <ol class="apply-steps">
+          {site.applySteps.map((s) => (
+            <li><span class="step-name">{s.step}</span><span class="step-date"><T text={s.date} /></span></li>
+          ))}
+        </ol>
       </section>
       <section id="people" class="people people-side">
         <h2>People</h2>
