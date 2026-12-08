@@ -56,12 +56,14 @@
       const blocked = (x: number, y: number, r: number) =>
         boxes.some((k) => x > k.l - pad - r && x < k.r + pad + r && y > k.t - pad - r && y < k.b + pad + r);
 
-      const hive = document.querySelector('.hive');
+      // The foot of the big hexagons (People sits inside .hive too, under them).
+      const cells = Array.from(document.querySelectorAll('.hive .cell'));
       const faq = document.querySelector<HTMLElement>('.faq');
       // The foot is solid just under the top of the FAQ heading.
       const fadeEnd = faq ? rel(faq).t + parseFloat(getComputedStyle(faq).paddingTop) * 0.7 : H;
-      // It starts just above the foot of the three big hexagons.
-      const fadeStart = Math.max(hive ? rel(hive).b - 120 : 0, fadeEnd - FADE);
+      // It starts just above the foot of the big hexagons.
+      const cellsFoot = cells.length ? Math.max(...cells.map((c) => rel(c).b)) : 0;
+      const fadeStart = Math.max(cellsFoot - 120, fadeEnd - FADE);
 
       const px = (i: number, j: number) => i * w + (j & 1 ? w / 2 : 0);
       const py = (j: number) => j * 1.5 * R;
