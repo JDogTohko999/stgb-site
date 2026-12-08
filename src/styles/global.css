@@ -348,6 +348,8 @@ a:hover { text-decoration-thickness: 2px; }
    hexagons; the rest of the groups get a full-width row below. */
 .people { position: relative; z-index: 1; text-align: center; font-size: 1rem; }
 .people h2, .people h3, .people-row, .people-todo { width: fit-content; margin-inline: auto; }
+/* The People title is set at the same size as the FAQ title, the other page-wide section. */
+.people h2 { font-size: clamp(3.4rem, 7vw, 5rem); }
 .people h3 { font-size: 1.5rem; }
 .people-row { --face: 6.6rem; list-style: none; margin-top: 0.8rem; margin-bottom: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.1rem; }
 .person { width: var(--face); text-align: center; font-size: 1rem; line-height: 1.2; color: var(--plum); }
