@@ -101,14 +101,11 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 980px) { .brand-full { display: none; } .brand-short { display: inline; } }
 @media (max-width: 720px) { .nav nav a:not(.nav-apply) { display: none; } }
 
-/* Top of the page: the hero and the key facts share one piece of artwork. */
+/* Top of the page: the hero is exactly one screen, and the artwork ends at its bottom edge. */
 .top { position: relative; overflow: hidden; }
 .top::after {
   content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background-image: var(--grain); opacity: 0.3; mix-blend-mode: multiply;
-  /* The grain thins out at the bottom so there is no seam where the honeycomb panels begin. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 15rem), transparent calc(100% - 3rem));
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 15rem), transparent calc(100% - 3rem));
 }
 .climb { position: absolute; inset: 0; z-index: 1; }
 .climb-grid { position: absolute; left: 0; top: 0; display: block; }
@@ -121,7 +118,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Hero */
 .hero {
   position: relative;
-  min-height: clamp(40rem, 100svh, 58rem);
+  height: 100svh; min-height: 40rem;
   padding: 9.4rem var(--gutter) 9rem;
 }
 .hero-text { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; }
@@ -134,7 +131,7 @@ a:hover { text-decoration-thickness: 2px; }
 .hero-deadline { margin-top: 0.9rem; font-family: var(--sans); font-weight: 700; font-size: 1.4rem; color: var(--plum); font-variant-numeric: normal; }
 
 @media (max-width: 759px) {
-  .hero { padding-top: 7rem; padding-bottom: 21rem; min-height: clamp(36rem, 100svh, 56rem); }
+  .hero { padding-top: 7rem; padding-bottom: 12rem; min-height: 36rem; }
   .hero-sub { margin-top: 1.5rem; font-size: 1.25rem; }
   .hero .btn { margin-top: 1.1rem; }
   .hero-deadline { font-size: 1.2rem; }
@@ -164,9 +161,9 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--pink); clip-path: var(--hex);
 }
 
-/* Key facts: four pale frosted-glass hexagons set into the dark field at the foot of
-   the hero, in letter-spaced capitals. The field fades out below them (HexClimb.astro starts the fade under this row). */
-.facts { position: relative; z-index: 3; padding: 0 var(--gutter) 15rem; }
+/* Key facts: four pale frosted-glass hexagons in letter-spaced capitals, the first
+   thing under the hero's clean bottom edge. */
+.facts { position: relative; z-index: 3; padding: 4.5rem var(--gutter) 9rem; }
 .facts ul {
   list-style: none; max-width: var(--wrap); margin: 0 auto; padding: 0;
   display: flex; justify-content: space-between; gap: 1rem;

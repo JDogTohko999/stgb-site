@@ -76,10 +76,10 @@
       w = Math.sqrt(3) * R;
 
       base = heroH - 70; // where the curve starts, at the left
-      // The field stays solid behind the key facts and fades out below them.
-      const facts = box!.parentElement!.querySelector<HTMLElement>('.facts ul');
-      solidEnd = facts ? facts.getBoundingClientRect().bottom - b.top + 26 : heroH - 30;
-      veil.style.top = solidEnd + 'px';
+      // The hero is one screen tall and the field runs solid to its bottom edge,
+      // where it stops clean: no fade, so the next section starts fresh.
+      solidEnd = H;
+      veil.style.display = 'none';
 
       // Keep the curve clear of the hero text: it may rise to about a fifth
       // from the top, but never into the bottom right corner of any text block.

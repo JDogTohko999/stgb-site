@@ -51,30 +51,28 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
           <p class="hero-deadline">Deadline to apply: <T text={site.deadline} /></p>
         </div>
       </section>
-
-      <section class="facts" aria-label="Key facts">
-        <ul>
-          <li><span><T text={site.length} /></span></li>
-          <li><span><T text={site.cohortSize} /></span></li>
-          <li><span><T text={site.location} /></span></li>
-          <li><span><T text={site.cost} /></span></li>
-        </ul>
-      </section>
     </div>
+
+    <section class="facts" aria-label="Key facts">
+      <ul>
+        <li><span><T text={site.length} /></span></li>
+        <li><span><T text={site.cohortSize} /></span></li>
+        <li><span><T text={site.location} /></span></li>
+        <li><span><T text={site.cost} /></span></li>
+      </ul>
+    </section>
 
     <div class="hive">
       <section id="about" class="cell cell-left panel panel-lilac c1">
         <h2>Why this program</h2>
         <div class="prose"><About /></div>
       </section>
-
       <section id="who" class="cell cell-right panel panel-blush c2">
         <h2>Who should apply</h2>
         <ul class="hexed fit">
           {who.map((item) => <li><T text={item} /></li>)}
         </ul>
       </section>
-
       <section id="program" class="cell cell-left panel panel-plum c3">
         <h2>Program</h2>
         {program.weeks.map((w) => (
@@ -85,7 +83,6 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
           </article>
         ))}
       </section>
-
       <section id="people" class="people people-side">
         <h2>People</h2>
         {sideGroups.map((g) => <PeopleGroup group={g} />)}
