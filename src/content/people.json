@@ -5,5 +5,5 @@
   { "name": "John Lennon", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-1.jpg", "org": "", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" },
   { "name": "Gwern", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-2.jpg", "org": "", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" },
   { "name": "Nixon Hanner", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-3.jpg", "org": "", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" },
-  { "name": "Bronny Junior", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-4.jpg", "org": "", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" }
+  { "name": "Eliezer Yudkowsky", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-4.jpg", "org": "", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" }
 ]
