@@ -33,7 +33,7 @@
 
     type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; s: number };
     let live: Cell[] = [];
-    let W = 0, H = 0, R = 13, w = 0;
+    let W = 0, H = 0, Hs = 0, R = 13, w = 0;
     let base = 0, amp = 0, narrow = false;
     let t = 0.66, last = 0, onScreen = true;
 
@@ -65,6 +65,12 @@
       const b = box!.getBoundingClientRect();
       W = Math.round(b.width);
       H = Math.round(b.height);
+      // Hs is the first screen; the artwork runs a little past it to fade out.
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--hero-fade)';
+      box!.appendChild(probe);
+      Hs = Math.round(H - probe.getBoundingClientRect().height * 0.75);
+      probe.remove();
       if (!W || !H) return;
       narrow = W < 760;
       R = narrow ? 10 : 13;
@@ -79,11 +85,11 @@
           })
         : [];
       const textBottom = Math.max(0, ...blocks.map((k) => k.bottom));
-      base = Math.min(H - 14, Math.max(H - (narrow ? 40 : 60), textBottom + 34));
+      base = Math.min(Hs - 14, Math.max(Hs - (narrow ? 40 : 60), textBottom + 34));
 
       // Keep the curve clear of the hero text: it may rise almost to the top
       // from the top, but never into the bottom right corner of any text block.
-      amp = base - Math.max(96, H * 0.1);
+      amp = base - Math.max(96, Hs * 0.1);
       for (const k of blocks) {
         const room = base - k.bottom;
         amp = Math.min(amp, Math.max(room - (narrow ? 80 : 40), room * 0.5) / rise(k.right / W));
@@ -119,7 +125,7 @@
         const y = py(p.j);
         const tp = curve(x);
         // Lighter near the curve, darkest at the foot of the artwork.
-        const dn = clamp((y - tp) / (H - tp + 1), 0, 1);
+        const dn = clamp((y - tp) / (Hs - tp + 1), 0, 1);
         const shade = 'rgb(' + LO.map((v, k) => Math.round(v + (HI[k] - v) * (1 - dn))).join(',') + ')';
         // A hexagon is in the lighter outside layer when it is near the top of
         // the curve or touches an empty one.
