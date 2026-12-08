@@ -2,8 +2,8 @@
 // The hero's grid of small hexagons, brought back at the foot of the page as a
 // halftone: tiny scattered dots at first, then more of them and bigger, until
 // they are full hexagons packed solid behind the FAQ and the footer.
-// Over it lies a veil of the page color, nearly solid for most of the way and
-// clearing quickly at the end, so the hexagons stay faint until just above the FAQ: the hero's fade, upside down (.field-veil in
+// Over it lies a veil of the page color that clears evenly all the way down,
+// so the hexagons come in slowly: the hero's fade, upside down (.field-veil in
 // global.css; the script sets where it sits).
 // Same grid, spacing and dark color as the hero's hexagons.
 // It sits inside .page (see index.astro) and is drawn by the script below.
@@ -18,7 +18,7 @@
     const svg = field.querySelector('svg')!;
     const veil = field.querySelector<HTMLElement>('.field-veil')!;
     const DARK = '#31001d'; // the hero's dark shade (plum)
-    const FADE = 560; // how many px the dark foot takes to fill in
+    const FADE = 1150; // how many px the dark foot takes to fill in
     const SMALL = 0.16; // size of the first dots, as a share of a full hexagon
     const ROUGH = 0.24; // how ragged the edge is (0 = an even band)
     const VEIL = 1; // share of the way down at which the veil is fully clear
@@ -58,10 +58,10 @@
 
       const hive = document.querySelector('.hive');
       const faq = document.querySelector<HTMLElement>('.faq');
-      // The foot is solid a little before the FAQ heading starts.
-      const fadeEnd = faq ? rel(faq).t + parseFloat(getComputedStyle(faq).paddingTop) * 0.8 : H;
-      // It never starts above the foot of the three big hexagons.
-      const fadeStart = Math.max(hive ? rel(hive).b : 0, fadeEnd - FADE);
+      // The foot is solid just under the top of the FAQ heading.
+      const fadeEnd = faq ? rel(faq).t + parseFloat(getComputedStyle(faq).paddingTop) * 0.7 : H;
+      // It starts just above the foot of the three big hexagons.
+      const fadeStart = Math.max(hive ? rel(hive).b - 120 : 0, fadeEnd - FADE);
 
       const px = (i: number, j: number) => i * w + (j & 1 ? w / 2 : 0);
       const py = (j: number) => j * 1.5 * R;
@@ -86,14 +86,16 @@
           if (depth >= 1) { row += cell(x, y, R - 0.9); continue; }
           const wobble = (noise(x / 60, y / 100) - 0.5) * ROUGH * Math.min(1, (1 - depth) * 4);
           const t = Math.max(0, Math.min(1, depth + wobble));
-          const r = (R - 0.9) * (SMALL + (1 - SMALL) * Math.pow(t, 1.2));
-          if (rnd(i, j, 5) > Math.pow(t, 1.3) * 1.15 || blocked(x, y, r)) continue;
+          const r = (R - 0.9) * (SMALL + (1 - SMALL) * Math.pow(t, 1.6));
+          if (rnd(i, j, 5) > Math.pow(t, 1.7) * 1.15 || blocked(x, y, r)) continue;
           row += cell(x, y, r);
         }
         html += row;
       }
       veil.style.top = fadeStart - R + 'px';
-      veil.style.height = (fadeEnd - fadeStart) * VEIL + R + 'px';
+      // The veil is fully clear by the top of the FAQ, so no pale band lies over its dark start.
+      const veilEnd = faq ? rel(faq).t : fadeEnd;
+      veil.style.height = (veilEnd - fadeStart) * VEIL + R + 'px';
 
       svg.setAttribute('width', String(W));
       svg.setAttribute('height', String(H));
