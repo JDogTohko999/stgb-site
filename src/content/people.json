@@ -1,4 +1,5 @@
 [
-  { "name": "Roman Ross", "role": "Organizer", "group": "organizers", "photo": "", "url": "", "confirmed": false },
-  { "name": "Jason Chin", "role": "Organizer", "group": "organizers", "photo": "", "url": "", "confirmed": false }
+  { "name": "Roman Ross", "role": "Organizer", "group": "organizers", "photo": "/people/roman-ross.jpg", "url": "", "confirmed": true },
+  { "name": "Alice Cai", "role": "", "group": "organizers", "photo": "/people/alice-cai.jpg", "url": "", "confirmed": true },
+  { "name": "Jason Chin", "role": "Organizer", "group": "organizers", "photo": "/people/jason-chin.jpg", "url": "", "confirmed": true }
 ]
