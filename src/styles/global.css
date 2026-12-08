@@ -266,10 +266,13 @@ a:hover { text-decoration-thickness: 2px; }
 /* Apply: heading and button on one line, then the steps as a numbered row. */
 .apply-btn { align-self: flex-start; font-size: 0.82em; padding: 0.8em 1.7em; }
 /* Five steps in one row, joined by a thin pink line, each numbered in a small berry hexagon. */
-.apply-steps { list-style: none; counter-reset: step; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 0.9em; margin: 1.2em 0 0; padding: 0; max-width: 31em; font-size: 0.76em; }
-.apply-steps::before { content: ''; position: absolute; left: 0.55em; right: calc(20% - 0.2em); top: 0.62em; height: 1.5px; background: color-mix(in srgb, var(--pink) 60%, var(--paper)); }
+.apply-steps { list-style: none; counter-reset: step; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 0.9em; margin: 1.2em 0 0 -4.2em; padding: 0; max-width: 36em; font-size: 0.76em; }
+/* The line runs from the centre of each numbered hexagon to the centre of the next. */
+.apply-steps li:not(:last-child)::after { content: ''; position: absolute; left: 0.53em; top: calc(0.612em - 0.75px); width: calc(100% + 0.9em); height: 1.5px; background: color-mix(in srgb, var(--pink) 60%, var(--paper)); }
 .apply-steps li { counter-increment: step; position: relative; line-height: 1.2; }
-.apply-steps li::before { content: counter(step); display: grid; place-items: center; width: 1.25em; height: 1.44em; margin-bottom: 0.45em; clip-path: var(--hex); background: var(--berry); color: var(--lavender); font-family: var(--sans); font-size: 0.85em; font-weight: 600; position: relative; z-index: 1; }
+.apply-steps li::before { content: counter(step); display: block; width: 1.25em; height: 1.44em; margin-bottom: 0.45em; clip-path: var(--hex); background: var(--berry); color: var(--lavender); font-family: var(--sans); font-size: 0.85em; font-weight: 600; font-variant-numeric: tabular-nums; line-height: calc(1.44em - 0.8px); text-align: center; text-indent: 0.55px; position: relative; z-index: 1; }
+/* Optical centring: the digits' ink sits a hair low and left of their box (the 1 most of all). */
+.apply-steps li:first-child::before { text-indent: 1.3px; }
 .step-name { display: block; color: var(--plum); }
 .step-date { display: block; font-size: 0.85em; color: var(--gray); white-space: nowrap; margin-top: 0.25em; }
 .panel::before { content: ''; position: absolute; inset: 1.5px; background: var(--fill); clip-path: var(--shape); }
@@ -518,7 +521,8 @@ a.sd-hit { cursor: pointer; }
   .panel { --shape: polygon(50% 0, 100% 3.2rem, 100% calc(100% - 3.2rem), 50% 100%, 0 calc(100% - 3.2rem), 0 3.2rem); }
   .cell h2 { font-size: 2.1em; }
   .apply-steps { grid-template-columns: 1fr 1fr; gap: 0.8em 1em; }
-  .apply-steps::before { display: none; }
+  .apply-steps { margin-left: 0; }
+  .apply-steps li::after { display: none; }
   .people-side { margin-top: 3rem; }
   .people-row, .people-side .people-row { --face: 5.6rem; gap: 0.9rem 1rem; }
   /* Rosette: the three flowers stack, each one bigger. */
