@@ -256,6 +256,10 @@ a:hover { text-decoration-thickness: 2px; }
      right one (g / 0.866 sideways) and Program moves right by g * tan 30deg. */
   .hive > * { --b: calc((var(--hw) * 1.83 + var(--g) * 1.1547 - 100cqw) / 2); }
   .c3 { margin-left: calc(var(--b) * -1 + var(--g) * 0.577); }
+  /* Apply mirrors Why this program: the top half of a hexagon, under Who should
+     apply and beside the lower half of Program, the same gap --g from both. */
+  .c4 { margin-top: calc(var(--hh) + var(--g)); height: calc(var(--hh) / 2); margin-right: calc(var(--b) * -1 - var(--g) * 0.577); --shape: polygon(17% 0, 83% 0, 100% 100%, 0 100%); font-size: calc(var(--hw) / 58); }
+  .c4 h2 { margin-bottom: 0.3em; }
 }
 .panel::before { content: ''; position: absolute; inset: 1.5px; background: var(--fill); clip-path: var(--shape); }
 /* On wider screens the fill is cut to the shape moved in by exactly --t, measured
@@ -268,6 +272,7 @@ a:hover { text-decoration-thickness: 2px; }
     --inner: polygon(calc(17% + var(--t) * 0.577) var(--t), calc(83% - var(--t) * 0.577) var(--t), calc(100% - var(--t) * 1.1547) 50%, calc(83% - var(--t) * 0.577) calc(100% - var(--t)), calc(17% + var(--t) * 0.577) calc(100% - var(--t)), calc(var(--t) * 1.1547) 50%);
   }
   .panel.c1 { --inner: polygon(calc(var(--t) * 1.732) var(--t), calc(100% - var(--t) * 1.732) var(--t), calc(83% - var(--t) * 0.577) calc(100% - var(--t)), calc(17% + var(--t) * 0.577) calc(100% - var(--t))); }
+  .panel.c4 { --inner: polygon(calc(17% + var(--t) * 0.577) var(--t), calc(83% - var(--t) * 0.577) var(--t), calc(100% - var(--t) * 1.732) calc(100% - var(--t)), calc(var(--t) * 1.732) calc(100% - var(--t))); }
   .panel::before { inset: 0; clip-path: var(--inner); }
 }
 .panel > * { position: relative; z-index: 1; }
@@ -295,11 +300,8 @@ a:hover { text-decoration-thickness: 2px; }
 .week h3 { display: inline-block; font-size: 1.55em; margin: 0.05em 0 0.3em; padding-bottom: 0.05em; border-bottom: 1.5px solid var(--pink); }
 .week p { line-height: 1.38; }
 
-/* People. Two groups sit in the notch of the honeycomb: under the second hexagon,
-   to the right of the third. The third hexagon's edge slants away to the left there,
-   so the block may be wider than the notch is at its top, as long as its rows get
-   wider going down (heading, then a short row, then a long row). The rest of the
-   groups get a full-width row below. */
+/* People. The "side" groups (small portraits) sit side by side under the four big
+   hexagons; the rest of the groups get a full-width row below. */
 .people { position: relative; z-index: 1; text-align: center; font-size: 1rem; }
 .people h2, .people h3, .people-row, .people-todo { width: fit-content; margin-inline: auto; }
 .people h3 { font-size: 1.5rem; }
@@ -312,16 +314,15 @@ a:hover { text-decoration-thickness: 2px; }
 .person.empty .face::before { content: ''; position: absolute; inset: 2px; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; clip-path: var(--hex); }
 .people-todo { margin-top: 0.6rem; font-size: 0.95rem; }
 .people-side {
-  --pw: calc(100cqw - var(--hw) * 0.89 + var(--b) - var(--gutter));
-  justify-self: end; align-self: start;
-  width: var(--pw);
-  margin: calc(var(--hh) + var(--g) * 1.5) var(--gutter) 1rem 0;
+  justify-self: stretch; align-self: start;
+  margin: calc(var(--hh) * 1.5 + var(--g) * 2.5) 0 1rem;
+  padding: 0 var(--gutter);
   scroll-margin-top: 5rem;
 }
-.people-side h2 { margin-bottom: 1rem; }
-.people-side .people-group + .people-group { margin-top: 1.5rem; }
-/* Portraits shrink on narrower laptops so a row of five still fits. */
-.people-side .people-row { --face: min(6.6rem, calc((var(--pw) - 4.6rem) / 5)); }
+.people-side h2 { margin-bottom: 1rem; flex-basis: 100%; text-align: center; }
+/* The two groups sit side by side under the heading, and stack when there is no room. */
+.people-side { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 5rem; }
+.people-side .people-row { --face: 6.6rem; }
 .people-wide { padding: 3.5rem var(--gutter) 1rem; }
 .people-wide .people-row { --face: 10rem; gap: 1.4rem 1.8rem; margin-top: 1.2rem; }
 .people-wide h3 { font-size: 1.9rem; }
