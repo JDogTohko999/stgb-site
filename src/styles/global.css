@@ -248,7 +248,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 760px) {
   .c1 { height: calc(var(--hh) / 2); --shape: polygon(0 0, 100% 0, 83% 100%, 17% 100%); font-size: calc(var(--hw) / 58); padding-top: calc(var(--hh) * 0.02); }
   .c1 h2 { margin-bottom: 0.3em; }
-  .c2 { margin-top: calc(var(--g) / 2); }
+  .c2 { margin-top: 0; }
   .c3 { margin-top: calc(var(--hh) / 2 + var(--g)); }
 }
 .panel::before { content: ''; position: absolute; inset: 1.5px; background: var(--fill); clip-path: var(--shape); }
