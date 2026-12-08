@@ -29,7 +29,7 @@
     const EDGE = '#c0649a';
     const LINE = 'rgba(49,0,29,.16)';
 
-    const K = 3.4; // how sharply the curve bends
+    const K = 5.2; // how sharply the curve bends: flat at first, then a steep exponential climb
     const E = Math.exp(K) - 1;
     const SWEEP_MS = 9000; // one pass, left to right
     const HOLD = 1.12; // pause at the end before starting again
@@ -72,7 +72,7 @@
 
       // Keep the curve clear of the hero text: it may rise to about a fifth
       // from the top, but never into the bottom right corner of any text block.
-      amp = base - Math.max(150, H * 0.21);
+      amp = base - Math.max(96, H * 0.1);
       // On a short screen the last line of text sits close to the curve's start,
       // so the clearance shrinks there rather than flattening the whole curve.
       for (const k of blocks) {
