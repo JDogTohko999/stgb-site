@@ -3,7 +3,8 @@
 // under an accelerating curve, then starts again. The dots are not one even
 // grid: going left to right they get bigger and further apart, the same way
 // the curve gets steeper, so the size of the dots tells the same story as
-// the curve. The dots sit in straight rows and columns and grow in with their
+// the curve. The rows of the grid bend gently upward, and the colored climb
+// rises much faster than them. Dots grow in with their
 // depth below the curve, pink at the edge deepening to plum, so the edge is a
 // smooth halftone line. The artwork fills the first screen (the .top box in
 // global.css) and runs a little past it, fading out: a quarter of the fade is
@@ -48,6 +49,10 @@
     const curve = (x: number) => base - amp * rise(x / W);
     // Full dot size at a point across the page: small on the left, nearly touching on the right.
     const maxR = (x: number) => S * (0.16 + 0.29 * Math.pow(clamp(x / W, 0, 1), 1.3));
+    // The grid's own gentle upward bend: same family as the curve, much milder.
+    const KB = 1.6;
+    const bend = (u: number) => (Math.exp(KB * u) - 1) / (Math.exp(KB) - 1);
+    const LIFT = 0.22; // how far the grid's rows rise across the page, as a share of the screen
     const GROW = 3.2; // how many rows below the curve a dot takes to reach full size
     const PINK = [192, 100, 154];
 
@@ -89,15 +94,21 @@
       }
       amp = Math.max(amp, 60);
 
-      // One even grid of dots in straight rows and columns: no staggering.
-      // Going left to right the dots get bigger, the same way the curve gets
-      // steeper. Under the curve each dot grows in with its depth below it, so
-      // the edge is a smooth halftone line rather than whole dots popping in.
+      // A grid of dots in even columns, with no staggering. Its rows are not flat:
+      // they bend gently upward to the right, a slow version of the curve, so the
+      // steep colored climb visibly outruns the grid it sits on. Going left to
+      // right the dots also get bigger. Under the curve each dot grows in with
+      // its depth below it, so the edge is a smooth halftone line.
       const spots: { x: number; y: number }[] = [];
       let html = '';
       const bottom = H + S; // H includes the stretch below the first screen that fades out
+      const lift = Hs * LIFT;
+      const rows = Math.ceil((bottom + lift) / S) + 1;
       for (let x = S / 2; x < W + S; x += S) {
-        for (let y = S / 2; y < bottom; y += S) {
+        const shift = lift * bend(x / W);
+        for (let j = 0; j < rows; j++) {
+          const y = j * S + S / 2 - shift;
+          if (y < -S || y > bottom) continue;
           // The empty outlines fade out behind the text.
           const fade = narrow
             ? clamp((y - textBottom - 10) / 90, 0, 1)
