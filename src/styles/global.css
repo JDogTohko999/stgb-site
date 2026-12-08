@@ -251,6 +251,11 @@ a:hover { text-decoration-thickness: 2px; }
   .c1 .prose p:first-child { position: relative; top: -0.71em; } /* half a line up */
   .c2 { margin-top: 0; }
   .c3 { margin-top: calc(var(--hh) / 2 + var(--g)); }
+  /* With the first two sharing a top, the gaps come out equal (all --g, measured
+     square to the edges) only if the left pair sits a little further from the
+     right one (g / 0.866 sideways) and Program moves right by g * tan 30deg. */
+  .hive > * { --b: calc((var(--hw) * 1.83 + var(--g) * 1.1547 - 100cqw) / 2); }
+  .c3 { margin-left: calc(var(--b) * -1 + var(--g) * 0.577); }
 }
 .panel::before { content: ''; position: absolute; inset: 1.5px; background: var(--fill); clip-path: var(--shape); }
 .panel > * { position: relative; z-index: 1; }
