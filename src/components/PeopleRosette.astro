@@ -19,9 +19,9 @@ const { groups } = Astro.props;
 // Where each group sits: its title cell, then the places for its people, in the
 // order people.json lists them. Empty places take the slots that are left.
 const LAYOUT = {
-  teachers: { title: [1, 1], tone: 'plum', slots: [[0, 2], [1, 3], [2, 2], [0, 0], [2, 0], [1, -1]] },
-  speakers: { title: [7, 1], tone: 'plum', slots: [[6, 0], [8, 0], [8, 2], [6, 2], [7, 3], [7, -1]] },
-  organizers: { title: [4, 4], tone: 'berry', slots: [[3, 3], [4, 6], [5, 3], [3, 5], [5, 5]] },
+  teachers: { title: [1, 1], tone: 'berry', slots: [[0, 2], [1, 3], [2, 2], [0, 0], [2, 0], [1, -1]] },
+  speakers: { title: [7, 1], tone: 'berry', slots: [[6, 0], [8, 0], [8, 2], [6, 2], [7, 3], [7, -1]] },
+  organizers: { title: [4, 4], tone: 'plum', slots: [[3, 3], [4, 6], [5, 3], [3, 5], [5, 5]] },
 };
 
 const split = (name) => {
