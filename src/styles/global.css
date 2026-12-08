@@ -308,10 +308,19 @@ a:hover { text-decoration-thickness: 2px; }
 .cell h2 { font-size: 2.4em; margin-bottom: 0.45em; }
 .prose { line-height: 1.42; }
 .prose p + p { margin-top: 0.85em; }
-/* Why this program opens with a drop cap: a large berry initial, two lines deep. */
+/* Why this program opens with a two-line drop cap in berry: the M's top lines up
+   with the first line's capitals and its foot sits on the second line's baseline,
+   so the third line runs on underneath it. initial-letter does the sizing exactly;
+   the float is a close fallback for browsers without it. */
 .c1 .prose > p:first-child::first-letter {
-  float: left; font-size: 3.62em; line-height: 0.82; color: var(--berry);
-  margin: 0.07em 0.08em 0 -0.03em;
+  float: left; font-size: 2.9em; line-height: 0.86; color: var(--berry);
+  margin: 0.04em 0.07em 0 -0.02em;
+}
+@supports ((initial-letter: 2) or (-webkit-initial-letter: 2)) {
+  .c1 .prose > p:first-child::first-letter {
+    float: none; font-size: inherit; line-height: inherit; margin: 0 0.22em 0 -0.02em;
+    -webkit-initial-letter: 2; initial-letter: 2;
+  }
 }
 
 .fit li { padding: 0.4em 0 0.4em 1.5em; border-top: 1px solid var(--rule); line-height: 1.32; }
