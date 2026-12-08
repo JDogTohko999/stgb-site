@@ -32,7 +32,7 @@
     const E = Math.exp(K) - 1;
     const SWEEP_MS = 9000; // one pass, left to right
     const HOLD = 1.12; // pause at the end before starting again
-    const VEIL = 200; // how far the fade runs, in px. Matches .climb-veil in global.css
+    const VEIL = 120; // how far the fade at the bottom of the hero runs, in px. Matches .climb-veil in global.css
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; s: number };
@@ -75,11 +75,11 @@
       R = narrow ? 10 : 13;
       w = Math.sqrt(3) * R;
 
-      base = heroH - 70; // where the curve starts, at the left
-      // The hero is one screen tall and the field runs solid to its bottom edge,
-      // where it stops clean: no fade, so the next section starts fresh.
-      solidEnd = H;
-      veil.style.display = 'none';
+      base = heroH - VEIL - 30; // where the curve starts, at the left: above the fade, so the dark field shows before it fades
+      // The hero is one screen tall. The field fades out over its last stretch and
+      // is gone by the bottom edge, so the next section starts fresh.
+      solidEnd = H - VEIL;
+      veil.style.top = solidEnd + 'px';
 
       // Keep the curve clear of the hero text: it may rise to about a fifth
       // from the top, but never into the bottom right corner of any text block.
