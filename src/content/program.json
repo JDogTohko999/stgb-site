@@ -3,7 +3,7 @@
     {
       "label": "Week 1",
       "title": "Context",
-      "dates": "January 4 to 10",
+      "dates": "January 4th - 10th",
       "summary": "An intensive strategy week covering where AI is going and what people are doing about it.",
       "days": [
         "Technical basics (optional): neural networks, transformers, training",
@@ -18,8 +18,8 @@
     {
       "label": "Week 2",
       "title": "Scoping",
-      "dates": "January 11 to 15",
-      "summary": "Pick a direct-impact project, test its theory of change, and get it ready to run through your university group.",
+      "dates": "January 11th - 15th",
+      "summary": "Pick a direct-impact project, test its theory of change, and get it ready to run through your university group or locality.",
       "days": [
         "Review the project list and examine theories of change",
         "Write a one-pager and book feedback calls",

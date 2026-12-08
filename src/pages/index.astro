@@ -70,7 +70,7 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
       <section id="who" class="cell cell-right panel panel-blush c2">
         <h2>Who should apply</h2>
         <ul class="hexed fit">
-          {who.map((item) => <li><T text={item} /></li>)}
+          {who.map((item) => <li>{item.includes('**') ? <Fragment set:html={item.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')} /> : <T text={item} />}</li>)}
         </ul>
       </section>
       <section id="program" class="cell cell-left panel panel-plum c3">
