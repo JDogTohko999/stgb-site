@@ -4,15 +4,15 @@
 // grid: going left to right they get bigger and further apart, the same way
 // the curve gets steeper, so the size of the dots tells the same story as
 // the curve. Dots near the curve are a lighter pink layer; the bulk is dark.
-// Below the hero the dots carry on behind the key facts, and a veil of the
-// page color fades them out under those.
+// The artwork is exactly one screen tall (the .top box in global.css) and is
+// cut off with a hard edge at its foot: no fade, nothing runs on below it.
+// On wide screens the key facts sit over the dark field along that foot.
 // It plays on its own and does not follow the cursor.
 // The field is drawn by the script below so it fits any screen size.
 // DotField.astro brings dots back at the foot of the page.
 ---
 <div class="climb" aria-hidden="true">
   <svg class="climb-grid"></svg>
-  <div class="climb-veil"></div>
 </div>
 
 <script>
@@ -21,7 +21,6 @@
 
   if (hero && box) {
     const svg = box.querySelector('svg')!;
-    const veil = box.querySelector<HTMLElement>('.climb-veil')!;
     const text = hero.querySelector<HTMLElement>('.hero-text');
 
     // Colors match the tokens in global.css (plum, berry, pink).
@@ -34,13 +33,12 @@
     const E = Math.exp(K) - 1;
     const SWEEP_MS = 9000; // one pass, left to right
     const HOLD = 1.12; // pause at the end before starting again
-    const VEIL = 200; // how far the fade runs, in px. Matches .climb-veil in global.css
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     type Dot = { x: number; el: SVGCircleElement; rim: boolean; shade: string; s: number; r: number; ro: number };
     let live: Dot[] = [];
-    let W = 0, H = 0, heroH = 0, S = 22;
-    let base = 0, amp = 0, solidEnd = 0, narrow = false;
+    let W = 0, H = 0, S = 22;
+    let base = 0, amp = 0, narrow = false;
     let t = 0.66, last = 0, onScreen = true;
 
     const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -55,29 +53,31 @@
       const b = box!.getBoundingClientRect();
       W = Math.round(b.width);
       H = Math.round(b.height);
-      heroH = Math.round(hero!.getBoundingClientRect().height);
       if (!W || !H) return;
       narrow = W < 760;
       S = narrow ? 17 : 24;
 
-      base = heroH - 70; // where the curve starts, at the left
-      // The field stays solid behind the key facts and fades out below them.
-      const facts = box!.parentElement!.querySelector<HTMLElement>('.facts ul');
-      solidEnd = facts ? facts.getBoundingClientRect().bottom - b.top + 26 : heroH - 30;
-      veil.style.top = solidEnd + 'px';
+      const blocks = text
+        ? (Array.from(text.children) as HTMLElement[]).map((c) => {
+            const r = c.getBoundingClientRect();
+            return { bottom: r.bottom - b.top, right: Math.min(W, r.right - b.left) };
+          })
+        : [];
+      const textBottom = Math.max(0, ...blocks.map((k) => k.bottom));
+      // Where the curve starts, at the left. H is the height of the first screen.
+      // On wide screens it starts above the foot so the key facts sit in the field,
+      // but always below the hero text.
+      const gapBelow = narrow ? 70 : Math.max(100, H * 0.13);
+      base = Math.min(H - 16, Math.max(H - gapBelow, textBottom + 30));
 
       // Keep the curve clear of the hero text: it may rise to about a fifth
       // from the top, but never into the bottom right corner of any text block.
-      amp = base - Math.max(150, heroH * 0.21);
-      let textBottom = 0;
-      if (text) {
-        for (const c of Array.from(text.children) as HTMLElement[]) {
-          const r = c.getBoundingClientRect();
-          const bottom = r.bottom - b.top;
-          const right = Math.min(W, r.right - b.left);
-          textBottom = Math.max(textBottom, bottom);
-          amp = Math.min(amp, (base - bottom - (narrow ? 80 : 40)) / rise(right / W));
-        }
+      amp = base - Math.max(150, H * 0.21);
+      // On a short screen the last line of text sits close to the curve's start,
+      // so the clearance shrinks there rather than flattening the whole curve.
+      for (const k of blocks) {
+        const clear = Math.min(narrow ? 80 : 40, (base - k.bottom) * 0.5);
+        amp = Math.min(amp, (base - k.bottom - clear) / rise(k.right / W));
       }
       amp = Math.max(amp, 60);
 
@@ -85,7 +85,7 @@
       // Every second column is set half a step down, so the dots nest.
       const spots: { x: number; y: number; s: number }[] = [];
       let html = '';
-      const bottom = Math.min(H, solidEnd + VEIL) + S;
+      const bottom = H + S; // the svg is exactly H tall, so the last row is cut clean
       let col = 0;
       for (let x = -S * 0.3; x < W + S * 2; col++) {
         const s = step(x);
@@ -109,8 +109,8 @@
       spots.forEach((p, n) => {
         const tp = curve(p.x);
         if (p.y < tp - p.s * 0.2) return;
-        // Lighter near the curve, one even dark shade from the foot of the hero down.
-        const dn = clamp((p.y - tp) / (heroH - tp + 1), 0, 1);
+        // Lighter near the curve, darkest at the foot of the hero.
+        const dn = clamp((p.y - tp) / (H - tp + 1), 0, 1);
         const shade = 'rgb(' + LO.map((v, k) => Math.round(v + (HI[k] - v) * (1 - dn))).join(',') + ')';
         // The lighter outside layer: the dots just under the curve.
         const rim = p.y - tp < p.s * 1.5;

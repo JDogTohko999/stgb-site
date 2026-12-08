@@ -102,28 +102,28 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 980px) { .brand-full { display: none; } .brand-short { display: inline; } }
 @media (max-width: 720px) { .nav nav a:not(.nav-apply) { display: none; } }
 
-/* Top of the page: the hero and the key facts share one piece of artwork. */
-.top { position: relative; overflow: hidden; }
-.top::after {
-  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background-image: var(--grain); opacity: 0.3; mix-blend-mode: multiply;
-  /* The grain thins out at the bottom so there is no seam where the big circles begin. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 15rem), transparent calc(100% - 3rem));
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 15rem), transparent calc(100% - 3rem));
+/* Top of the page: the first screen. The hero text and the key facts share one piece
+   of artwork (DotClimb.astro), exactly one screen tall, nav included. It stops at a
+   hard edge at the bottom of the screen: no fade, nothing runs on below it, and the
+   next section starts on the plain page. --screen is that height. */
+.top {
+  --screen: clamp(36rem, 100svh, 60rem);
+  position: relative; overflow: hidden;
+  height: var(--screen);
+  display: flex; flex-direction: column;
 }
 .climb { position: absolute; inset: 0; z-index: 1; }
-.climb-grid { position: absolute; left: 0; top: 0; display: block; }
-/* The veil: page color, clear at the top and slowly more opaque. The script sets where it starts. */
-.climb-veil {
-  position: absolute; left: 0; right: 0; bottom: 0; top: 100%;
-  background: linear-gradient(to bottom, rgba(251,249,255,0) 0, rgba(251,249,255,0.42) 65px, rgba(251,249,255,0.76) 120px, rgba(251,249,255,0.93) 165px, #fbf9ff 200px);
+.climb::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: var(--grain); opacity: 0.3; mix-blend-mode: multiply;
 }
+.climb-grid { position: absolute; left: 0; top: 0; display: block; }
 
 /* Hero */
 .hero {
   position: relative;
-  min-height: clamp(40rem, 100svh, 58rem);
-  padding: 9.4rem var(--gutter) 9rem;
+  flex: 1 1 auto; min-height: 0;
+  padding: clamp(6.6rem, 15svh, 9.4rem) var(--gutter) 1rem;
 }
 .hero-text { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; }
 .hero h1 { font-size: var(--step-4); line-height: 1.04; letter-spacing: -0.01em; max-width: 11em; }
@@ -135,7 +135,7 @@ a:hover { text-decoration-thickness: 2px; }
 .hero-deadline { margin-top: 0.9rem; font-family: var(--sans); font-weight: 700; font-size: 1.4rem; color: var(--plum); font-variant-numeric: normal; }
 
 @media (max-width: 759px) {
-  .hero { padding-top: 7rem; padding-bottom: 21rem; min-height: clamp(36rem, 100svh, 56rem); }
+  .hero { padding-top: 7rem; padding-bottom: 1rem; }
   .hero-sub { margin-top: 1.5rem; font-size: 1.25rem; }
   .hero .btn { margin-top: 1.1rem; }
   .hero-deadline { font-size: 1.2rem; }
@@ -165,10 +165,10 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--pink);
 }
 
-/* Key facts: four pale frosted-glass circles of different sizes, set into the dark
-   field at the foot of the hero, in letter-spaced capitals. The field fades out below
-   them (DotClimb.astro starts the fade under this row). */
-.facts { position: relative; z-index: 3; padding: 0 var(--gutter) 15rem; }
+/* Key facts: four pale frosted-glass circles of different sizes, in a row along the
+   foot of the first screen, over the dark field, in letter-spaced capitals. Their size
+   follows the screen height so the row always fits above the edge. */
+.facts { position: relative; z-index: 3; flex: none; padding: 0 var(--gutter) clamp(1rem, 3svh, 2rem); }
 .facts ul {
   list-style: none; max-width: var(--wrap); margin: 0 auto; padding: 0;
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
@@ -186,20 +186,33 @@ a:hover { text-decoration-thickness: 2px; }
   font-family: 'EB Garamond Variable', var(--serif); font-weight: 600; color: var(--plum);
 }
 .facts li {
-  --d: calc(14.5rem * var(--k, 1));
+  --d: calc(min(13.5rem, 22svh, 19vw) * var(--k, 1));
   flex: none; width: var(--d); aspect-ratio: 1;
   display: grid; place-items: center; text-align: center;
-  padding: 0 calc(var(--d) * 0.14);
-  font-size: 1.14rem; line-height: 1.26; letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 0 calc(var(--d) * 0.1);
+  font-size: clamp(0.84rem, 1.9svh, 1.1rem); line-height: 1.26; letter-spacing: 0.07em; text-transform: uppercase;
 }
-/* Four sizes, so the row reads like the dots behind it rather than a row of buttons. */
-.facts li:nth-child(1) { --k: 0.8; margin-top: 3rem; }
-.facts li:nth-child(2) { --k: 1; }
-.facts li:nth-child(3) { --k: 0.88; margin-top: -2rem; }
-.facts li:nth-child(4) { --k: 0.95; margin-top: 2rem; }
-@media (max-width: 1000px) {
-  .facts ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; align-items: center; gap: 0.6rem 1rem; }
-  .facts li { width: calc(min(14.5rem, 46vw) * var(--k, 1)); margin-top: 0; padding: 0 11%; font-size: clamp(0.78rem, 3.5vw, 1.14rem); }
+/* Four sizes, so the row reads like the dots behind it rather than a row of buttons.
+   They are aligned to the bottom, so the bigger ones reach higher. */
+.facts ul { align-items: flex-end; }
+.facts li:nth-child(1) { --k: 0.8; }
+.facts li:nth-child(2) { --k: 1; margin-bottom: 1rem; }
+.facts li:nth-child(3) { --k: 0.88; margin-bottom: 2.2rem; }
+.facts li:nth-child(4) { --k: 0.95; }
+/* Phones, and screens too short to hold the text and the row: the first screen holds
+   only the hero text over the artwork, and the facts sit directly under its edge on
+   the plain page, two by two. The artwork stays one screen tall. */
+@media (max-width: 759px), (max-height: 699px) {
+  .top { height: auto; }
+  .climb { bottom: auto; height: var(--screen); }
+  .hero { flex: none; height: var(--screen); }
+  .facts { padding: 1.6rem var(--gutter) 0; }
+  .facts ul { align-items: center; }
+  .facts li { --d: calc(12rem * var(--k, 1)); margin: 0; font-size: 1.05rem; }
+}
+@media (max-width: 759px) {
+  .facts ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 0.6rem 1rem; }
+  .facts li { --d: calc(min(13rem, 44vw) * var(--k, 1)); padding: 0 11%; font-size: clamp(0.78rem, 3.5vw, 1.1rem); }
 }
 
 /* The rest of the page sits in .page, over DotField.astro: the hero's dots brought
@@ -209,7 +222,7 @@ a:hover { text-decoration-thickness: 2px; }
 .field svg { display: block; }
 /* The veil over the dark foot: page color, nearly solid for most of the way, so the
    dots under it stay faint, then clearing quickly just above the FAQ heading
-   (the hero's .climb-veil, upside down). The script places it. */
+   The script places it. */
 .field-veil {
   position: absolute; left: 0; right: 0;
   background: linear-gradient(to bottom, #fbf9ff 0, rgba(251,249,255,0.93) 30%, rgba(251,249,255,0.86) 55%, rgba(251,249,255,0.72) 74%, rgba(251,249,255,0.45) 89%, rgba(251,249,255,0) 100%);
@@ -231,7 +244,7 @@ a:hover { text-decoration-thickness: 2px; }
 .cluster {
   position: relative; z-index: 4;
   display: grid; container-type: inline-size; overflow: hidden; overflow: clip;
-  margin-top: -5rem;
+  margin-top: 2.5rem;
 }
 .cluster > * {
   grid-area: 1 / 1;
@@ -327,7 +340,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Phones: too narrow for a circle to hold the text, so each panel becomes a tall
    pill: a half circle at the top and bottom, all on screen. */
 @media (max-width: 759px) {
-  .cluster { display: block; margin-top: -6rem; }
+  .cluster { display: block; margin-top: 2rem; }
   .cluster > * { --hw: calc(100cqw - 1.4rem); }
   .cell { height: auto; margin: 0 auto 1.2rem; padding: 7.5rem 1.6rem; font-size: 1.1rem; scroll-margin-top: 4rem; }
   .panel, .c2 { --shape: inset(0 round 50vw); --inner: inset(1.5px round 50vw); }
