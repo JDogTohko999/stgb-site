@@ -89,7 +89,7 @@
           const wobble = (noise(x / 60, y / 100) - 0.5) * ROUGH * Math.min(1, (1 - depth) * 4);
           const t = Math.max(0, Math.min(1, depth + wobble));
           const r = (R - 0.9) * (SMALL + (1 - SMALL) * Math.pow(t, 1.6));
-          if (rnd(i, j, 5) > Math.pow(t, 1.7) * 1.15 || blocked(x, y, r)) continue;
+          if (rnd(i, j, 5) > Math.pow(t, 2.3) * 1.15 || blocked(x, y, r)) continue;
           row += cell(x, y, r);
         }
         html += row;
