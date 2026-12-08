@@ -23,9 +23,14 @@
     const text = hero.querySelector<HTMLElement>('.hero-text');
 
     // Colors match the tokens in global.css (plum, berry, pink).
-    const LO = [49, 0, 29];
-    const HI = [123, 43, 86];
-    const EDGE = '#c0649a';
+    // Colors run across the page: slate on the left, berry in the middle,
+    // plum on the right. Each stop has a body shade near the curve (HI), a
+    // deeper one lower down (LO) and a lighter one for the outside layer (RIM).
+    const STOPS = [
+      { u: 0, HI: [70, 76, 112], LO: [40, 44, 72], RIM: [150, 158, 196] },
+      { u: 0.55, HI: [118, 46, 92], LO: [72, 16, 52], RIM: [190, 112, 160] },
+      { u: 1, HI: [96, 18, 62], LO: [49, 0, 29], RIM: [192, 100, 154] },
+    ];
     const LINE = 'rgba(49,0,29,.13)';
 
     const K = 4.6; // how sharply the curve bends: flat for most of the way, then nearly straight up
@@ -35,13 +40,22 @@
     const VEIL = 160; // how far the fade runs, in px: a quarter of it on the first screen, the rest just below. Matches .climb-veil and .top in global.css
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; s: number };
+    type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; edge: string; s: number };
     let live: Cell[] = [];
     let W = 0, H = 0, heroH = 0, R = 13, w = 0;
     let base = 0, amp = 0, solidEnd = 0, narrow = false;
     let t = 1, last = 0, onScreen = true;
 
     const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+    const mix = (a: number[], b: number[], u: number) => a.map((v, k) => v + (b[k] - v) * u);
+    const rgb = (c: number[]) => 'rgb(' + c.map(Math.round).join(',') + ')';
+    const across = (u: number) => {
+      u = clamp(u, 0, 1);
+      const k = u < STOPS[1].u ? 0 : 1;
+      const a = STOPS[k], b = STOPS[k + 1];
+      const f = (u - a.u) / (b.u - a.u);
+      return { HI: mix(a.HI, b.HI, f), LO: mix(a.LO, b.LO, f), RIM: mix(a.RIM, b.RIM, f) };
+    };
     const rise = (u: number) => (Math.exp(K * u) - 1) / E;
     const curve = (x: number) => base - amp * rise(x / W);
     const hex = (cx: number, cy: number, r: number) => {
@@ -123,11 +137,12 @@
         const tp = curve(x);
         // Lighter near the curve, one even dark shade from the foot of the hero down.
         const dn = clamp((y - tp) / (heroH - tp + 1), 0, 1);
-        const shade = 'rgb(' + LO.map((v, k) => Math.round(v + (HI[k] - v) * (1 - dn))).join(',') + ')';
+        const at = across(x / W);
+        const shade = rgb(mix(at.HI, at.LO, dn));
         // A hexagon is in the lighter outside layer when it is near the top of
         // the curve or touches an empty one.
         const rim = y - tp < R * 1.9 || touchesEmpty(p.i, p.j);
-        live.push({ x, el: polys[n], rim, shade, s: 0 });
+        live.push({ x, el: polys[n], rim, shade, edge: rgb(at.RIM), s: 0 });
       });
       draw();
     }
@@ -142,7 +157,7 @@
           c.el.setAttribute('fill', 'none');
           c.el.setAttribute('stroke', LINE);
         } else {
-          c.el.setAttribute('fill', s === 2 ? EDGE : c.shade);
+          c.el.setAttribute('fill', s === 2 ? c.edge : c.shade);
           c.el.setAttribute('stroke', 'none');
         }
       }
