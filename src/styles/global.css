@@ -376,15 +376,15 @@ a:hover { text-decoration-thickness: 2px; }
 
 .rperson { display: block; background: color-mix(in srgb, var(--pink) 55%, var(--paper)); color: var(--plum); text-decoration: none; outline: none; }
 .rperson .face { position: absolute; inset: 2px; width: auto; height: auto; margin: 0; clip-path: var(--hex-flat); background: var(--blush); }
-.rperson .face img { inset: auto; left: 0; top: 0; width: 100%; height: 72%; clip-path: none; object-fit: cover; object-position: 50% 20%; }
+.rperson .face img { inset: auto; left: 0; top: 0; width: 100%; height: 84%; clip-path: none; object-fit: cover; object-position: 50% 20%; }
 .rperson.empty { background: color-mix(in srgb, var(--pink) 40%, var(--paper)); }
 .rperson.empty .face { background: var(--paper) var(--silhouette) center 55% / 40% no-repeat; }
 /* The name plate: first name and a chevron; hover or focus slides it up to show
    the last name and a line of background. */
 .plate {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 1;
+  position: absolute; left: 0; right: 0; bottom: 0; height: 19%; z-index: 1;
   display: flex; flex-direction: column; align-items: center;
-  padding-top: calc(var(--w) * 0.035);
+  padding-top: calc(var(--w) * 0.012);
   background: rgba(251, 249, 255, 0.95);
   border-top: 1.5px solid color-mix(in srgb, var(--pink) 55%, var(--paper));
   transition: height 0.28s ease;
