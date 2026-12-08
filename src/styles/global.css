@@ -466,14 +466,14 @@ a.rperson { cursor: pointer; }
   scroll-margin-top: 5rem;
   --u: min(1px, calc((100cqw - 2 * var(--gutter)) / 1313));
   --t: 0.57735;
-  --P: calc(84 * var(--u));
+  --P: calc(112 * var(--u));
   --s: calc(var(--P) * var(--t));
-  --f: calc(64 * var(--u));
+  --f: calc(90 * var(--u));
   --fh: calc(var(--f) * 1.1547);
   --y0: calc(72 * var(--u));
   --yc0: calc(var(--y0) + var(--fh) / 2);
-  --C: calc(400 * var(--u));
-  --x0: calc(273 * var(--u));
+  --C: calc(390 * var(--u));
+  --x0: calc(290 * var(--u));
   --kk: 0;
 }
 .people-slant::before { background: var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='41.569' viewBox='0 0 72 41.569'><path d='M0 20.785L12 0H36L48 20.785L36 41.569H12ZM48 20.785H72' fill='none' stroke='rgb(49,0,29)' stroke-opacity='.055' stroke-width='1'/></svg>") center top / 72px 41.569px; }
@@ -498,12 +498,12 @@ a.rperson { cursor: pointer; }
 }
 .sd-list { list-style: none; margin: 0; padding: 0; }
 .sdperson { position: absolute; top: calc(var(--y0) + (var(--i) - var(--kk)) * var(--P)); left: calc(-1 * var(--i) * var(--s)); }
-.sd-hit { display: flex; align-items: center; gap: calc(16 * var(--u)); width: max-content; color: var(--plum); text-decoration: none; outline: none; }
+.sd-hit { display: flex; align-items: center; gap: calc(18 * var(--u)); width: max-content; color: var(--plum); text-decoration: none; outline: none; }
 a.sd-hit { cursor: pointer; }
 .sdperson .face { --face: var(--f); width: var(--f); height: var(--fh); margin: 0; flex: none; }
 .sdperson.empty .face::before { content: ''; position: absolute; inset: 2px; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; clip-path: var(--hex); }
 .sd-text { position: relative; text-align: left; }
-.sdperson .nm { font-size: max(15px, calc(20 * var(--u))); line-height: 1.2; white-space: nowrap; }
+.sdperson .nm { font-size: max(16px, calc(22 * var(--u))); line-height: 1.2; white-space: nowrap; }
 .sdperson .org { position: absolute; left: 0; top: 100%; margin-top: 2px; opacity: 0; font-size: max(13px, calc(15 * var(--u))); line-height: 1.25; color: var(--gray); white-space: nowrap; transition: opacity 0.25s ease; }
 .sdperson:is(:hover, .open) .org, .sd-hit:focus-visible .org { opacity: 1; }
 .sd-hit:focus-visible .nm { text-decoration: underline; text-decoration-color: var(--pink); }
