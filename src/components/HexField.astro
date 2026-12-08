@@ -21,6 +21,8 @@
     const FADE = 1150; // how many px the dark foot takes to fill in
     const SMALL = 0.16; // size of the first dots, as a share of a full hexagon
     const ROUGH = 0.24; // how ragged the edge is (0 = an even band)
+    const SEED = 0.09; // the least share of places that show, even at the very top
+    const SEED_SIZE = 0.5; // the least size of a hexagon, as a share of a full one
     const VEIL = 1; // share of the way down at which the veil is fully clear
     // Hexagons keep off this text near the top of the fade. Portraits simply sit on top of them.
     const TEXT = '.people h2, .people h3, .people-todo, .person > a, .person > span:not(.face), .people-rosette .rx, .people-comb .cb, .people-comb .people-todo, .sd-label, .sd-hit, .sd-todo';
@@ -88,8 +90,9 @@
           if (depth >= 1) { row += cell(x, y, R - 0.9); continue; }
           const wobble = (noise(x / 60, y / 100) - 0.5) * ROUGH * Math.min(1, (1 - depth) * 4);
           const t = Math.max(0, Math.min(1, depth + wobble));
-          const r = (R - 0.9) * (SMALL + (1 - SMALL) * Math.pow(t, 1.6));
-          if (rnd(i, j, 5) > Math.pow(t, 2.3) * 1.15 || blocked(x, y, r)) continue;
+          // A sparse sprinkle of mid-size hexagons runs all the way up, so the top of People is not bare.
+          const r = (R - 0.9) * Math.max(SEED_SIZE, SMALL + (1 - SMALL) * Math.pow(t, 1.6));
+          if (rnd(i, j, 5) > Math.max(SEED, Math.pow(t, 2.3) * 1.15) || blocked(x, y, r)) continue;
           row += cell(x, y, r);
         }
         html += row;
