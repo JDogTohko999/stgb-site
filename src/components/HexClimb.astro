@@ -32,7 +32,7 @@
     const E = Math.exp(K) - 1;
     const SWEEP_MS = 6500; // one pass, left to right
     const HOLD = 1.5; // hold the finished curve for a while before starting again
-    const VEIL = 120; // how far the fade at the bottom of the hero runs, in px. Matches .climb-veil in global.css
+    const VEIL = 160; // how far the fade runs, in px: a quarter of it on the first screen, the rest just below. Matches .climb-veil and .top in global.css
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; s: number };
@@ -75,8 +75,8 @@
       R = narrow ? 10 : 13;
       w = Math.sqrt(3) * R;
 
-      // The hero is one screen tall. The field fades out over its last stretch and
-      // is gone by the bottom edge, so the next section starts fresh.
+      // The hero is one screen tall; the artwork runs 120px past it. The fade
+      // starts 40px above the bottom of the screen and ends 120px below it.
       solidEnd = H - VEIL;
       veil.style.top = solidEnd + 'px';
 
@@ -89,7 +89,7 @@
         return { bottom: r.bottom - b.top, right: Math.min(W, r.right - b.left) };
       }) : [];
       const textBottom = blocks.reduce((m, k) => Math.max(m, k.bottom), 0);
-      base = Math.min(heroH - 40, Math.max(heroH - VEIL - 30, textBottom + 50));
+      base = Math.min(heroH - 40, Math.max(heroH - 70, textBottom + 50));
       amp = base - Math.max(105, heroH * 0.13); // the curve climbs almost to the nav at the right edge
       // Keep the curve clear of every text block: under the bottom right corner of each.
       for (const k of blocks) amp = Math.min(amp, (base - k.bottom - (narrow ? 60 : 20)) / rise(k.right / W));

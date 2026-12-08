@@ -102,19 +102,19 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 720px) { .nav nav a:not(.nav-apply) { display: none; } }
 
 /* Top of the page: the hero is exactly one screen, and the artwork fades out by its bottom edge. */
-.top { position: relative; overflow: hidden; }
+.top { position: relative; overflow: hidden; padding-bottom: 120px; } /* the artwork runs 120px past the first screen, where most of its fade happens */
 .top::after {
   content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background-image: var(--grain); opacity: 0.3; mix-blend-mode: multiply;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 160px), transparent);
 }
 .climb { position: absolute; inset: 0; z-index: 1; }
 .climb-grid { position: absolute; left: 0; top: 0; display: block; }
 /* The veil: page color, clear at the top and slowly more opaque. The script sets where it starts. */
 .climb-veil {
   position: absolute; left: 0; right: 0; bottom: 0; top: 100%;
-  background: linear-gradient(to bottom, rgba(251,249,255,0) 0, rgba(251,249,255,0.45) 40px, rgba(251,249,255,0.8) 75px, rgba(251,249,255,0.95) 100px, #fbf9ff 120px);
+  background: linear-gradient(to bottom, rgba(251,249,255,0) 0, rgba(251,249,255,0.45) 52px, rgba(251,249,255,0.8) 100px, rgba(251,249,255,0.95) 133px, #fbf9ff 160px);
 }
 
 /* Hero */
@@ -165,7 +165,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Key facts: four pale frosted-glass hexagons in letter-spaced capitals, the first
    thing under the hero's clean bottom edge. */
-.facts { position: relative; z-index: 3; padding: 4.5rem var(--gutter) 9rem; }
+.facts { position: relative; z-index: 3; padding: 1.5rem var(--gutter) 9rem; }
 .facts ul {
   list-style: none; max-width: var(--wrap); margin: 0 auto; padding: 0;
   display: flex; justify-content: space-between; gap: 1rem;
