@@ -7,7 +7,7 @@
   to the big section panels.
 */
 :root {
-  --hero-fade: clamp(7rem, 22svh, 12rem); /* how far the hero artwork fades out at the bottom of the first screen */
+  --hero-fade: clamp(7rem, 22svh, 12rem); /* length of the hero artwork's fade; a quarter of it sits on the first screen */
   /* The palette, dark to light. Plums and pinks only: no light blue. */
   --plum: #31001d;       /* headings, buttons, dark panels */
   --berry: #7b2b56;      /* links and accents */
@@ -109,13 +109,13 @@ a:hover { text-decoration-thickness: 2px; }
    next section starts on the plain page. --screen is that height. */
 .top {
   --screen: clamp(36rem, 100svh, 60rem);
-  position: relative; overflow: hidden;
+  position: relative;
   height: var(--screen);
   display: flex; flex-direction: column;
 }
-.climb { position: absolute; inset: 0; z-index: 1; 
-  /* The artwork fades into the page over the last stretch of the first screen,
-     instead of stopping at a hard edge. */
+.climb { position: absolute; inset: 0 0 calc(var(--hero-fade) * -0.75); z-index: 1; overflow: hidden;
+  /* The artwork runs a little past the first screen and fades out: a quarter
+     of the fade shows on the first screen, the rest just below it. */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
           mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
 }
@@ -210,7 +210,7 @@ a:hover { text-decoration-thickness: 2px; }
    the plain page, two by two. The artwork stays one screen tall. */
 @media (max-width: 759px), (max-height: 699px) {
   .top { height: auto; }
-  .climb { bottom: auto; height: var(--screen); }
+  .climb { bottom: auto; height: calc(var(--screen) + var(--hero-fade) * 0.75); }
   .hero { flex: none; height: var(--screen); }
   .facts { padding: 1.6rem var(--gutter) 0; }
   .facts ul { align-items: center; }
