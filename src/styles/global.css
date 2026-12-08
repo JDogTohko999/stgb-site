@@ -403,8 +403,8 @@ a:hover { text-decoration-thickness: 2px; }
 .people-rosette .rtitle .people-todo { display: block; margin: 0; width: auto; font-size: 0.6em; line-height: 1.3; }
 
 .rperson { display: block; background: color-mix(in srgb, var(--pink) 55%, var(--paper)); color: var(--plum); text-decoration: none; outline: none; }
-.rperson .face { position: absolute; inset: 2px; width: auto; height: auto; margin: 0; clip-path: var(--hex-flat); background: var(--blush); }
-.rperson .face img { inset: auto; left: 0; top: 0; width: 100%; height: 84%; clip-path: none; object-fit: cover; object-position: 50% 20%; }
+.rperson .face { position: absolute; inset: 2px; width: auto; height: auto; margin: 0; clip-path: var(--hex-flat); background: #fff; }
+.rperson .face img { inset: auto; left: 9%; top: 0; width: 82%; height: 84%; clip-path: none; object-fit: cover; object-position: 50% 20%; }
 .rperson.empty { background: color-mix(in srgb, var(--pink) 40%, var(--paper)); }
 .rperson.empty .face { background: var(--paper) var(--silhouette) center 55% / 40% no-repeat; }
 /* The name plate: first name and a chevron; hover or focus slides it up to show
@@ -469,7 +469,7 @@ a.rperson { cursor: pointer; }
    cut to the pointy hexagon: the plate starts where the sides start to close in. */
 .people-comb { --w: var(--W); }
 .people-comb .rperson .face { clip-path: var(--hex); }
-.people-comb .rperson .face img { height: 80%; }
+.people-comb .rperson .face img { left: 0; width: 100%; height: 80%; }
 .people-comb .rperson.empty .face { background: var(--paper) var(--silhouette) center 50% / 40% no-repeat; }
 .people-comb .plate { height: 26%; padding-top: calc(var(--W) * 0.025); }
 .people-comb .rperson:not(.empty):is(:hover, :focus-visible, .open) .plate { height: 56%; }
