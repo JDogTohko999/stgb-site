@@ -75,7 +75,6 @@
       R = narrow ? 10 : 13;
       w = Math.sqrt(3) * R;
 
-      base = heroH - VEIL - 30; // where the curve starts, at the left: above the fade, so the dark field shows before it fades
       // The hero is one screen tall. The field fades out over its last stretch and
       // is gone by the bottom edge, so the next section starts fresh.
       solidEnd = H - VEIL;
@@ -83,17 +82,17 @@
 
       // Keep the curve clear of the hero text: it may rise to about a fifth
       // from the top, but never into the bottom right corner of any text block.
+      // Measure the hero text first: the curve starts just under it on the left
+      // (or above the fade, whichever is lower), then climbs almost to the nav.
+      const blocks = text ? (Array.from(text.children) as HTMLElement[]).map((c) => {
+        const r = c.getBoundingClientRect();
+        return { bottom: r.bottom - b.top, right: Math.min(W, r.right - b.left) };
+      }) : [];
+      const textBottom = blocks.reduce((m, k) => Math.max(m, k.bottom), 0);
+      base = Math.min(heroH - 40, Math.max(heroH - VEIL - 30, textBottom + 50));
       amp = base - Math.max(105, heroH * 0.13); // the curve climbs almost to the nav at the right edge
-      let textBottom = 0;
-      if (text) {
-        for (const c of Array.from(text.children) as HTMLElement[]) {
-          const r = c.getBoundingClientRect();
-          const bottom = r.bottom - b.top;
-          const right = Math.min(W, r.right - b.left);
-          textBottom = Math.max(textBottom, bottom);
-          amp = Math.min(amp, (base - bottom - (narrow ? 80 : 40)) / rise(right / W));
-        }
-      }
+      // Keep the curve clear of every text block: under the bottom right corner of each.
+      for (const k of blocks) amp = Math.min(amp, (base - k.bottom - (narrow ? 60 : 20)) / rise(k.right / W));
       amp = Math.max(amp, 60);
 
       const spots: { i: number; j: number }[] = [];
