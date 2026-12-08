@@ -25,7 +25,7 @@
     const EDGE = '#c0649a';
     const LINE = 'rgba(49,0,29,.13)';
 
-    const K = 3.4; // how sharply the curve bends
+    const K = 5.2; // how sharply the curve bends: flat at first, then a steep exponential climb
     const E = Math.exp(K) - 1;
     const SWEEP_MS = 9000; // one pass, left to right
     const HOLD = 1.12; // pause at the end before starting again
@@ -81,9 +81,9 @@
       const textBottom = Math.max(0, ...blocks.map((k) => k.bottom));
       base = Math.min(H - 14, Math.max(H - (narrow ? 40 : 60), textBottom + 34));
 
-      // Keep the curve clear of the hero text: it may rise to about a fifth
+      // Keep the curve clear of the hero text: it may rise almost to the top
       // from the top, but never into the bottom right corner of any text block.
-      amp = base - Math.max(150, H * 0.21);
+      amp = base - Math.max(96, H * 0.1);
       for (const k of blocks) {
         const room = base - k.bottom;
         amp = Math.min(amp, Math.max(room - (narrow ? 80 : 40), room * 0.5) / rise(k.right / W));
