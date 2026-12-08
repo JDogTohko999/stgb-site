@@ -248,7 +248,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* The first one (Why this program) is only the bottom half of a hexagon: flat
    along its top, so everything below moves up by half a hexagon. */
 @media (min-width: 760px) {
-  .c1 { height: calc(var(--hh) / 2); --shape: polygon(0 0, 100% 0, 83% 100%, 17% 100%); font-size: calc(var(--hw) / 58); padding-top: calc(var(--hh) * 0.02); }
+  .c1 { height: calc(var(--hh) / 2); --shape: polygon(0 0, 100% 0, 83% 100%, 17% 100%); font-size: calc(var(--hw) / 58); }
   .c1 h2 { margin-bottom: 0.3em; }
   .c2 { margin-top: 0; }
   .c3 { margin-top: calc(var(--hh) / 2 + var(--g)); }
@@ -262,7 +262,7 @@ a:hover { text-decoration-thickness: 2px; }
   .c4 { margin-top: calc(var(--hh) + var(--g)); height: calc(var(--hh) / 2); margin-right: calc(var(--b) * -1 - var(--g) * 0.577); --shape: polygon(17% 0, 83% 0, 100% 100%, 0 100%); }
   /* No visible title: a large Apply here button, then the steps, the pair centred
      top to bottom; content starts far enough in to clear the slanted left edge. */
-  .c4 { justify-content: center; padding-top: calc(var(--hh) * 0.02); padding-bottom: 0; padding-left: calc(var(--hw) * 0.205); }
+  .c4 { justify-content: center; padding-top: 0; padding-bottom: 0; padding-left: calc(var(--hw) * 0.205); }
 }
 /* Apply: a large button, then the steps as a numbered row. */
 .apply-btn { align-self: flex-start; font-size: 1.15em; padding: 0.85em 2.4em; letter-spacing: 0.01em; }
@@ -293,6 +293,8 @@ a:hover { text-decoration-thickness: 2px; }
   .panel::before { inset: 0; clip-path: var(--inner); }
 }
 .panel > * { position: relative; z-index: 1; }
+/* A hidden title must stay out of the flow, or it pushes the panel's content off centre. */
+.panel > .sr-only { position: absolute; }
 .panel-lilac { --fill: var(--lilac); --edge: color-mix(in srgb, var(--pink) 45%, var(--paper)); }
 .panel-blush { --fill: var(--blush); --edge: color-mix(in srgb, var(--pink) 45%, var(--paper)); }
 /* Flat plum, no glow or texture, so the text reads cleanly. */
@@ -302,6 +304,12 @@ a:hover { text-decoration-thickness: 2px; }
 .cell h2 { font-size: 2.4em; margin-bottom: 0.45em; }
 .prose { line-height: 1.42; }
 .prose p + p { margin-top: 0.85em; }
+/* Why this program opens with its first letter set in a small flat-top berry hexagon, like the big panels. */
+.c1 .prose > p:first-child::first-letter {
+  float: left; font-size: 2.6em; line-height: 1; color: var(--lavender);
+  padding: 0.13em 0.31em 0.15em; margin: 0.08em 0.2em 0 -0.04em;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 86.6' preserveAspectRatio='none'><polygon points='25,0 75,0 100,43.3 75,86.6 25,86.6 0,43.3' fill='rgb(123,43,86)'/></svg>") center / 100% 100% no-repeat;
+}
 
 .fit li { padding: 0.4em 0 0.4em 1.5em; border-top: 1px solid var(--rule); line-height: 1.32; }
 .fit li:last-child { border-bottom: 1px solid var(--rule); }
