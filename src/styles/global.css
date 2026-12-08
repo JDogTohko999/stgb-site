@@ -220,7 +220,7 @@ a:hover { text-decoration-thickness: 2px; }
 .hive {
   position: relative; z-index: 4;
   display: grid; container-type: inline-size; overflow: hidden; overflow: clip;
-  margin-top: -5rem;
+  margin-top: -6.8rem; /* leaves --g between the facts line and the top of the first hexagon */
 }
 .hive > * {
   grid-area: 1 / 1;
