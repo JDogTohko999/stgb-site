@@ -243,6 +243,14 @@ a:hover { text-decoration-thickness: 2px; }
 .c3 { margin-top: calc(var(--hh) + var(--g)); }
 /* A panel is two layers of the same shape: a thin edge color, and the fill 1.5px inside it. */
 .panel { --shape: polygon(17% 0, 83% 0, 100% 50%, 83% 100%, 17% 100%, 0 50%); background: var(--edge, transparent); clip-path: var(--shape); }
+/* The first one (Why this program) is only the bottom half of a hexagon: flat
+   along its top, so everything below moves up by half a hexagon. */
+@media (min-width: 760px) {
+  .c1 { height: calc(var(--hh) / 2); --shape: polygon(0 0, 100% 0, 83% 100%, 17% 100%); font-size: calc(var(--hw) / 58); padding-top: calc(var(--hh) * 0.02); }
+  .c1 h2 { margin-bottom: 0.3em; }
+  .c2 { margin-top: calc(var(--g) / 2); }
+  .c3 { margin-top: calc(var(--hh) / 2 + var(--g)); }
+}
 .panel::before { content: ''; position: absolute; inset: 1.5px; background: var(--fill); clip-path: var(--shape); }
 .panel > * { position: relative; z-index: 1; }
 .panel-lilac { --fill: var(--lilac); --edge: color-mix(in srgb, var(--pink) 45%, var(--paper)); }
@@ -289,7 +297,7 @@ a:hover { text-decoration-thickness: 2px; }
   --pw: calc(100cqw - var(--hw) * 0.89 + var(--b) - var(--gutter));
   justify-self: end; align-self: start;
   width: var(--pw);
-  margin: calc(var(--hh) * 1.5 + var(--g) * 1.5) var(--gutter) 1rem 0;
+  margin: calc(var(--hh) + var(--g) * 1.5) var(--gutter) 1rem 0;
   scroll-margin-top: 5rem;
 }
 .people-side h2 { margin-bottom: 1rem; }
@@ -304,7 +312,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Tablets and small laptops: the hexagons stop shrinking (see the clamp on --hw) and
    run further off the sides instead. The notch is too small for People, so it goes below. */
 @media (max-width: 1179px) {
-  .people-side { justify-self: stretch; width: auto; margin: calc(var(--hh) * 2 + var(--g) + 3rem) 0 0; padding: 0 var(--gutter); }
+  .people-side { justify-self: stretch; width: auto; margin: calc(var(--hh) * 1.5 + var(--g) + 3rem) 0 0; padding: 0 var(--gutter); }
   .people-side .people-row { --face: 6.6rem; }
 }
 /* Phones: too narrow for a regular hexagon to hold the text, so the shape is
