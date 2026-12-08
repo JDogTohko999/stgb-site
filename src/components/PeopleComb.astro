@@ -1,0 +1,74 @@
+---
+// People as three clusters on one pointy-top honeycomb: Teachers upper left,
+// Speakers upper right, Organizers in a 1-2-3 triangle below the heading.
+// One of the People layouts; site.json "peopleLayout" picks which (see index.astro).
+//
+// A cell sits at a half-column x and a row r:
+//   left = (x + 7) * cd / 2, top = r * p, where cd = cell width + gap, p = cd * sin 60
+// so neighbours differ by (x +- 2, r) or (x +- 1, r +- 1). On a phone each cluster
+// gets its own box (it starts at its own smallest x and r) and they stack.
+//
+// Each person shows their photo and name; hover or focus swaps the photo for a
+// line of background. A person with a "url" is a link (new tab). The wake-up
+// wave is in src/scripts/people-wake.ts.
+import T from './Todo.astro';
+const { groups } = Astro.props;
+
+// Each group: its title cell, then the places for its people in people.json order.
+// Empty places take the slots that are left.
+const LAYOUT = {
+  teachers: { title: [-3, 0], slots: [[-5, 0], [-6, 1], [-4, 1]] },
+  speakers: { title: [3, 0], slots: [[5, 0], [7, 0], [4, 1], [6, 1]] },
+  organizers: { title: [0, 1], slots: [[-1, 2], [1, 2], [-2, 3], [0, 3], [2, 3]] },
+};
+const ORDER = ['teachers', 'speakers', 'organizers'];
+
+const clusters = ORDER.map((id) => groups.find((g) => g.id === id))
+  .filter((g) => g && LAYOUT[g.id])
+  .map((g) => {
+    const L = LAYOUT[g.id];
+    const n = Math.min(L.slots.length, Math.max(g.placeholders, g.members.length));
+    const cells = [];
+    for (let i = 0; i < n; i++) cells.push({ x: L.slots[i][0], r: L.slots[i][1], p: g.members[i] });
+    const all = [L.title, ...cells.map((c) => [c.x, c.r])];
+    const gx = Math.min(...all.map((a) => a[0])), gr = Math.min(...all.map((a) => a[1]));
+    const gw = Math.max(...all.map((a) => a[0])) - gx, gh = Math.max(...all.map((a) => a[1])) - gr;
+    // The TODO line goes under the cluster's lowest row, centred on the cells there.
+    const low = cells.filter((c) => c.r === Math.max(...all.map((a) => a[1])));
+    const tx = low.length ? (Math.min(...low.map((c) => c.x)) + Math.max(...low.map((c) => c.x))) / 2 : L.title[0];
+    const showTodo = g.members.length < g.placeholders || g.members.some((p) => p.placeholder);
+    return { g, L, cells, gx, gr, gw, gh, tx, ty: gr + gh + 1, showTodo };
+  });
+---
+<section id="people" class="people people-comb">
+  <div class="comb">
+    <h2>People</h2>
+    {clusters.map((c) => (
+      <div class={`cbgroup pg-${c.g.id}`} style={`--gx:${c.gx};--gr:${c.gr};--gw:${c.gw};--gh:${c.gh}`}>
+        <h3 class="cb cblabel" style={`--x:${c.L.title[0]};--r:${c.L.title[1]}`}>{c.g.title}</h3>
+        {c.cells.map((x) => {
+          const pos = `--x:${x.x};--r:${x.r}`;
+          if (!x.p) return <div class="cb cbperson wk empty" style={pos} aria-hidden="true"><span class="face"></span></div>;
+          const p = x.p;
+          const Tag = p.url ? 'a' : 'div';
+          const link = p.url ? { href: p.url, target: '_blank', rel: 'noopener' } : { tabindex: 0 };
+          return (
+            <Tag class="cb cbperson wk" style={pos} {...link}>
+              <span class="face">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
+              <span class="org">{p.org ? p.org : <T text="TODO: organization or background" />}</span>
+              <span class="nm">{p.name}</span>
+            </Tag>
+          );
+        })}
+        {c.showTodo && <p class="people-todo cbtodo" style={`--x:${c.tx};--r:${c.ty}`}><T text={c.g.todo} /></p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { wake, tapOpen } from '../scripts/people-wake';
+  const sec = document.querySelector<HTMLElement>('.people-comb');
+  wake(sec);
+  tapOpen(sec);
+</script>

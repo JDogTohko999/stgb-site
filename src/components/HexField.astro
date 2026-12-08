@@ -23,7 +23,7 @@
     const ROUGH = 0.24; // how ragged the edge is (0 = an even band)
     const VEIL = 1; // share of the way down at which the veil is fully clear
     // Hexagons keep off this text near the top of the fade. Portraits simply sit on top of them.
-    const TEXT = '.people h2, .people h3, .people-todo, .person > a, .person > span:not(.face), .people-rosette .rx';
+    const TEXT = '.people h2, .people h3, .people-todo, .person > a, .person > span:not(.face), .people-rosette .rx, .people-comb .cb, .people-comb .people-todo, .sd-label, .sd-hit, .sd-todo';
 
     const rnd = (a: number, b: number, k: number) => {
       const v = Math.sin(a * 127.1 + b * 311.7 + k * 74.7) * 43758.5453;

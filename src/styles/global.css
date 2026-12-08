@@ -407,6 +407,108 @@ a.rperson { cursor: pointer; }
   transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1) var(--d), transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d), filter 2s cubic-bezier(0.4, 0, 0.2, 1) var(--d);
 }
 
+/* The wake-up for the clusters and slanted layouts (src/scripts/people-wake.ts):
+   the same look as the rosette's. Each person waits for its own delay --d. */
+.wakes.asleep .wk { opacity: 0; transform: scale(0.92); filter: grayscale(1) blur(3px); }
+.wakes.asleep.awake .wk {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1) var(--d), transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d), filter 2s cubic-bezier(0.4, 0, 0.2, 1) var(--d);
+}
+
+/* People, clusters (PeopleComb.astro; "peopleLayout": "comb"): three clusters on one
+   pointy-top honeycomb. --W is a cell's width; --cd the step from one half-column
+   pair to the next (cell plus gap); --p the step from one row to the next. */
+.people-comb {
+  justify-self: stretch; align-self: start; position: relative;
+  margin: calc(var(--hh) * 1.5 + var(--g) + 3.5rem) 0 0;
+  padding: 0 var(--gutter) 9rem;
+  scroll-margin-top: 5rem;
+  --g6: 6px;
+  --W: min(158px, calc((100cqw - 2 * var(--gutter) + var(--g6)) / 8 - var(--g6)));
+  --cd: calc(var(--W) + var(--g6));
+  --H: calc(var(--W) * 1.1547);
+  --p: calc(var(--cd) * 0.866);
+}
+.people-comb::before, .people-slant::before {
+  content: ''; position: absolute; inset: -2rem 0 0; background: var(--paper);
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 9rem), transparent 100%);
+  mask-image: linear-gradient(#000 calc(100% - 9rem), transparent 100%);
+}
+.comb { position: relative; width: calc(var(--cd) * 8 - var(--g6)); height: calc(var(--p) * 4 + var(--H) * 0.25 + 2.4rem); margin: 0 auto; }
+.people-comb h2 { position: absolute; left: 50%; top: calc(var(--H) / 2); transform: translate(-50%, -56%); margin: 0; width: max-content; line-height: 1; }
+.people-comb .cb {
+  position: absolute; left: calc((var(--x) + 7) * var(--cd) / 2); top: calc(var(--r) * var(--p));
+  width: var(--W); height: var(--H); margin: 0; clip-path: var(--hex);
+  display: flex; flex-direction: column; align-items: center; text-decoration: none; outline: none;
+}
+.people-comb .cblabel { justify-content: center; background: var(--plum); color: var(--lavender); padding: 0 calc(var(--W) * 0.07) 4px; font-size: calc(var(--W) * 0.155); line-height: 1.08; font-weight: 400; text-align: center; text-wrap: balance; }
+.cbperson { background: var(--lilac); color: var(--plum); padding-top: calc(var(--W) * 0.12); }
+.cbperson:focus-visible { background: var(--blush); }
+.cbperson .face { --face: calc(var(--W) * 0.43); flex: none; margin-bottom: calc(var(--W) * 0.045); transition: opacity 0.25s ease; }
+.cbperson.empty .face { margin-bottom: 0; }
+.cbperson.empty .face::before { content: ''; position: absolute; inset: 2px; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; clip-path: var(--hex); }
+.cbperson .nm { max-width: 84%; font-size: max(13px, calc(var(--W) * 0.108)); line-height: 1.15; text-align: center; text-wrap: balance; }
+/* Hover, focus or a first tap: the photo gives way to a line of background. */
+.cbperson .org { position: absolute; left: 14%; right: 14%; top: calc(var(--W) * 0.12); height: calc(var(--face, var(--W) * 0.43) * 1.1547); display: flex; align-items: center; justify-content: center; font-size: max(12px, calc(var(--W) * 0.08)); line-height: 1.2; text-align: center; color: var(--berry); opacity: 0; transition: opacity 0.25s ease; }
+.cbperson:not(.empty):is(:hover, :focus-visible, .open) { background: var(--blush); }
+.cbperson:not(.empty):is(:hover, :focus-visible, .open) .face { opacity: 0; }
+.cbperson:not(.empty):is(:hover, :focus-visible, .open) .org { opacity: 1; }
+a.cbperson { cursor: pointer; }
+.cbtodo { position: absolute; left: calc((var(--x) + 7) * var(--cd) / 2 + var(--W) / 2); top: calc((var(--r) - 1) * var(--p) + var(--H) + 0.9rem); transform: translateX(-50%); margin: 0; width: max-content; font-size: 15px; line-height: 1.3; }
+
+/* People, slanted (PeopleSlant.astro; "peopleLayout": "slant"). Every row steps
+   left by --s = row pitch * tan 30, so each column's left edge runs at 60 degrees,
+   like the big hexagons above. Drawn at 1313px wide; --u shrinks it to fit. */
+.people-slant {
+  justify-self: stretch; align-self: start; position: relative;
+  margin: calc(var(--hh) * 1.5 + var(--g) + 3.5rem) 0 0;
+  padding: 0 var(--gutter) 9rem;
+  scroll-margin-top: 5rem;
+  --u: min(1px, calc((100cqw - 2 * var(--gutter)) / 1313));
+  --t: 0.57735;
+  --P: calc(84 * var(--u));
+  --s: calc(var(--P) * var(--t));
+  --f: calc(64 * var(--u));
+  --fh: calc(var(--f) * 1.1547);
+  --y0: calc(72 * var(--u));
+  --yc0: calc(var(--y0) + var(--fh) / 2);
+  --C: calc(400 * var(--u));
+  --x0: calc(273 * var(--u));
+  --kk: 0;
+}
+.people-slant::before { background: var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='72' height='41.569' viewBox='0 0 72 41.569'><path d='M0 20.785L12 0H36L48 20.785L36 41.569H12ZM48 20.785H72' fill='none' stroke='rgb(49,0,29)' stroke-opacity='.055' stroke-width='1'/></svg>") center top / 72px 41.569px; }
+.sd-band { position: relative; width: calc(1313 * var(--u)); height: calc(var(--y0) + (var(--nb) + 1) * var(--P) + 33 * var(--u)); margin: 0 auto; }
+.people-slant h2 { position: absolute; margin: 0; width: max-content; line-height: 1; top: calc(var(--y0) - 60 * var(--u)); left: calc(var(--x0) + (var(--yc0) - var(--y0) + 39 * var(--u)) * var(--t)); }
+.sd-col { position: absolute; top: 0; left: calc(var(--x0) + var(--c) * var(--C)); width: 0; height: 100%; margin: 0; }
+/* A hairline along the slanted edge, from just above the title to just below the TODO line. */
+.sd-col::before {
+  content: ''; position: absolute; width: 1px; background: color-mix(in srgb, var(--pink) 55%, var(--paper));
+  --ya: calc(var(--y0) + (var(--k) - var(--kk)) * var(--P) - 58 * var(--u));
+  --yb: calc(var(--yc0) + (var(--nb) - var(--kk)) * var(--P) + 21 * var(--u));
+  top: var(--ya);
+  left: calc(-18 * var(--u) - (var(--ya) - var(--yc0)) * var(--t));
+  height: calc((var(--yb) - var(--ya)) / 0.866025);
+  transform-origin: 0 0; transform: rotate(30deg);
+}
+.people-slant .sd-label {
+  position: absolute; margin: 0; width: max-content; white-space: nowrap;
+  font-size: max(17px, calc(24 * var(--u))); line-height: 1.6; font-weight: 400; color: var(--plum);
+  top: calc(var(--y0) + (var(--k) - var(--kk)) * var(--P) - 50 * var(--u));
+  left: calc((var(--yc0) - var(--y0) + 30 * var(--u)) * var(--t) - var(--k) * var(--s));
+}
+.sd-list { list-style: none; margin: 0; padding: 0; }
+.sdperson { position: absolute; top: calc(var(--y0) + (var(--i) - var(--kk)) * var(--P)); left: calc(-1 * var(--i) * var(--s)); }
+.sd-hit { display: flex; align-items: center; gap: calc(16 * var(--u)); width: max-content; color: var(--plum); text-decoration: none; outline: none; }
+a.sd-hit { cursor: pointer; }
+.sdperson .face { --face: var(--f); width: var(--f); height: var(--fh); margin: 0; flex: none; }
+.sdperson.empty .face::before { content: ''; position: absolute; inset: 2px; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; clip-path: var(--hex); }
+.sd-text { position: relative; text-align: left; }
+.sdperson .nm { font-size: max(15px, calc(20 * var(--u))); line-height: 1.2; white-space: nowrap; }
+.sdperson .org { position: absolute; left: 0; top: 100%; margin-top: 2px; opacity: 0; font-size: max(13px, calc(15 * var(--u))); line-height: 1.25; color: var(--gray); white-space: nowrap; transition: opacity 0.25s ease; }
+.sdperson:is(:hover, .open) .org, .sd-hit:focus-visible .org { opacity: 1; }
+.sd-hit:focus-visible .nm { text-decoration: underline; text-decoration-color: var(--pink); }
+.sd-todo { position: absolute; margin: 0; width: max-content; white-space: nowrap; font-size: max(13px, calc(15.2 * var(--u))); line-height: 1.7; top: calc(var(--yc0) + (var(--i) - var(--kk)) * var(--P) - 13 * var(--u)); left: calc(-1 * var(--i) * var(--s)); }
+
 /* Phones: too narrow for a regular hexagon to hold the text, so the shape is
    stretched: still six sides, pointed at the top and bottom, and all on screen. */
 @media (max-width: 759px) {
@@ -424,6 +526,19 @@ a.rperson { cursor: pointer; }
   .rosette-field { width: auto; height: auto; display: flex; flex-direction: column; align-items: center; gap: 2.2rem; }
   .people-rosette h2 { position: static; transform: none; margin-bottom: -0.6rem; }
   .rflower { position: relative; left: auto; top: auto; }
+  /* Clusters: each cluster gets its own box and they stack. */
+  .people-comb { margin-top: 3rem; --W: min(132px, calc((100cqw - 2.5rem + 6px) / 3 - 6px)); }
+  .comb { width: auto; height: auto; display: flex; flex-direction: column; align-items: center; gap: 2.4rem; }
+  .people-comb h2 { position: static; transform: none; }
+  .cbgroup { position: relative; width: calc((var(--gw) + 2) * var(--cd) / 2 - var(--g6)); height: calc(var(--gh) * var(--p) + var(--H) + 2.2rem); }
+  .people-comb .cb, .cbtodo { left: calc((var(--x) - var(--gx)) * var(--cd) / 2); top: calc((var(--r) - var(--gr)) * var(--p)); }
+  .cbtodo { left: calc((var(--x) - var(--gx)) * var(--cd) / 2 + var(--W) / 2); top: calc((var(--r) - var(--gr) - 1) * var(--p) + var(--H) + 0.7rem); }
+  /* Slanted: the columns stand upright and stack. */
+  .people-slant { margin-top: 3rem; --u: 1px; --t: 0; }
+  .sd-band { width: auto; height: auto; display: flex; flex-direction: column; gap: 1rem; }
+  .people-slant h2 { position: static; text-align: center; width: auto; margin-bottom: 0.5rem; }
+  .sd-col { position: relative; left: auto; width: auto; margin-left: max(1.5rem, calc(50% - 150px)); height: calc(var(--y0) + (var(--n) + 1) * var(--P) - 20px); --kk: var(--k); }
+  .sd-col::before { transform: none; height: calc(var(--yb) - var(--ya)); }
 }
 
 /* FAQ: the foot of the page. The dark hexagons grow in behind the last People row

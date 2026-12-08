@@ -1,0 +1,65 @@
+---
+// People as three slanted columns: Teachers, Speakers, Organizers, left to right.
+// Every row steps left by one shear (row pitch * tan 30), so each column's left
+// edge is a 60 degree line, parallel to the slanted edges of the big hexagons
+// above. All columns share one row grid and end on the same bottom row; a short
+// column starts lower, so the tops rise from left to right.
+// One of the People layouts; site.json "peopleLayout" picks which (see index.astro).
+//
+// Each person shows their photo and full name; hover or focus adds a line of
+// background under the name. A person with a "url" is a link (new tab). The
+// wake-up wave is in src/scripts/people-wake.ts. On a phone the columns stack
+// and stand upright.
+import T from './Todo.astro';
+const { groups } = Astro.props;
+
+const ORDER = ['teachers', 'speakers', 'organizers'];
+const cols = ORDER.map((id) => groups.find((g) => g.id === id))
+  .filter(Boolean)
+  .map((g) => {
+    const n = Math.max(g.placeholders, g.members.length);
+    const places = Array.from({ length: n }, (_, i) => g.members[i] ?? null);
+    const showTodo = g.members.length < g.placeholders || g.members.some((p) => p.placeholder);
+    return { g, n, places, showTodo };
+  });
+// Rows run 0 .. NB - 1; a column with n people starts at row NB - n.
+const NB = Math.max(...cols.map((c) => c.n));
+---
+<section id="people" class="people people-slant" style={`--nb:${NB}`}>
+  <div class="sd-band">
+    <h2>People</h2>
+    {cols.map((c, ci) => {
+      const k = NB - c.n;
+      return (
+        <div class={`sd-col pg-${c.g.id}`} style={`--c:${ci};--k:${k};--n:${c.n}`}>
+          <h3 class="sd-label">{c.g.title}</h3>
+          <ul class="sd-list">
+            {c.places.map((p, i) => {
+              const pos = `--i:${k + i}`;
+              if (!p) return <li class="sdperson wk empty" style={pos} aria-hidden="true"><span class="face"></span></li>;
+              const inner = (
+                <>
+                  <span class="face">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
+                  <span class="sd-text"><span class="nm">{p.name}</span><span class="org">{p.org ? p.org : <T text="TODO: organization or background" />}</span></span>
+                </>
+              );
+              return (
+                <li class="sdperson wk" style={pos}>
+                  {p.url ? <a class="sd-hit" href={p.url} target="_blank" rel="noopener">{inner}</a> : <div class="sd-hit" tabindex="0">{inner}</div>}
+                </li>
+              );
+            })}
+          </ul>
+          {c.showTodo && <p class="people-todo sd-todo" style={`--i:${NB}`}><T text={c.g.todo} /></p>}
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  import { wake, tapOpen } from '../scripts/people-wake';
+  const sec = document.querySelector<HTMLElement>('.people-slant');
+  wake(sec);
+  tapOpen(sec);
+</script>
