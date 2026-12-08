@@ -19,9 +19,9 @@ const peopleGroups = groups.map((g) => ({
   ...g,
   members: people.filter((p) => (p.confirmed || p.placeholder) && p.group === g.id),
 }));
-// Which People layout: "side" (groups in rows, the default) or "rosette" (hexagon
-// flowers). site.json sets it; /people-rosette shows the other one for comparison.
-const peopleLayout = Astro.props.peopleLayout ?? site.peopleLayout ?? 'side';
+// Which People layout: "rosette" (hexagon flowers, the main one) or "side" (groups
+// in rows, the backup). site.json sets it; /people-side shows the backup for comparison.
+const peopleLayout = Astro.props.peopleLayout ?? site.peopleLayout ?? 'rosette';
 const applyLabel = site.applyOpen ? 'Apply for January' : 'Applications open soon';
 const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 ---
