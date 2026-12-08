@@ -2,6 +2,8 @@
 // One group in the People section: a heading and a row of hexagon portraits.
 // People show only once they are confirmed. Places not filled yet stay empty,
 // with the group's TODO line under them, so the gap is visible on previews.
+// A stand-in ("placeholder": true in people.json) shows its photo, but its name
+// is a TODO, highlighted yellow, so it can't ship by accident.
 import T from './Todo.astro';
 const { group } = Astro.props;
 ---
@@ -11,12 +13,12 @@ const { group } = Astro.props;
     {group.members.map((p) => (
       <li class="person">
         <span class="face">{p.photo && <img src={p.photo} alt="" />}</span>
-        {p.url ? <a href={p.url}>{p.name}</a> : <span>{p.name}</span>}
+        {p.placeholder ? <span><mark class="todo">{p.name}</mark></span> : p.url ? <a href={p.url}>{p.name}</a> : <span>{p.name}</span>}
       </li>
     ))}
     {Array.from({ length: Math.max(0, group.placeholders - group.members.length) }).map(() => (
       <li class="person empty" aria-hidden="true"><span class="face"></span></li>
     ))}
   </ul>
-  {group.members.length < group.placeholders && <p class="people-todo"><T text={group.todo} /></p>}
+  {(group.members.length < group.placeholders || group.members.some((p) => p.placeholder)) && <p class="people-todo"><T text={group.todo} /></p>}
 </div>

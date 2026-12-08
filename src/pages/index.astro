@@ -16,7 +16,7 @@ import { Content as About } from '../content/about.md';
 // hexagons; groups marked "wide" get a full-width row underneath.
 const peopleGroups = groups.map((g) => ({
   ...g,
-  members: people.filter((p) => p.confirmed && p.group === g.id),
+  members: people.filter((p) => (p.confirmed || p.placeholder) && p.group === g.id),
 }));
 const sideGroups = peopleGroups.filter((g) => g.place === 'side');
 const wideGroups = peopleGroups.filter((g) => g.place !== 'side');
