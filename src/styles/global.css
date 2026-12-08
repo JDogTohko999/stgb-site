@@ -265,7 +265,9 @@ a:hover { text-decoration-thickness: 2px; }
   .c4 { justify-content: center; padding-top: 0; padding-bottom: 0; padding-left: calc(var(--hw) * 0.205); }
 }
 /* Apply: a large button, then the steps as a numbered row. */
-.apply-btn { align-self: flex-start; font-size: 1.15em; padding: 0.85em 2.4em; letter-spacing: 0.01em; }
+/* The button is the Apply panel in small: a trapezoid, narrow along the top, its
+   sides at the same 60 degrees as the panel's (inset 0.577 of the height). */
+.apply-btn { align-self: flex-start; font-size: 1.15em; line-height: 1.2em; padding: 0.85em 3.1em; letter-spacing: 0.01em; clip-path: polygon(1.674em 0, calc(100% - 1.674em) 0, 100% 100%, 0 100%); }
 /* Its left edge lines up with the steps below (which start 4.2 of their em further left). */
 @media (min-width: 760px) { .apply-btn { margin-left: calc(-4.2em * 0.76 / 1.15); } }
 /* Five steps in one row, joined by a thin pink line, each numbered in a small berry hexagon. */
