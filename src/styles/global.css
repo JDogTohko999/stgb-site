@@ -280,10 +280,10 @@ a:hover { text-decoration-thickness: 2px; }
 .people-row { --face: 6.6rem; list-style: none; margin-top: 0.8rem; margin-bottom: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.1rem; }
 .person { width: var(--face); text-align: center; font-size: 1rem; line-height: 1.2; color: var(--plum); }
 .person a { color: var(--plum); }
-.face { position: relative; display: block; width: var(--face); height: calc(var(--face) * 1.1547); margin-bottom: 0.5rem; background: var(--blush); clip-path: var(--hex); overflow: hidden; }
-.face img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.person.empty .face { margin-bottom: 0; background: color-mix(in srgb, var(--pink) 55%, var(--paper)); }
-.person.empty .face::before { content: ''; position: absolute; inset: 1.5px; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; clip-path: var(--hex); }
+.face { position: relative; display: block; width: var(--face); height: calc(var(--face) * 1.1547); margin-bottom: 0.5rem; background: color-mix(in srgb, var(--pink) 55%, var(--paper)); clip-path: var(--hex); overflow: hidden; }
+.face img { position: absolute; inset: 2px; display: block; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: cover; clip-path: var(--hex); }
+.person.empty .face { margin-bottom: 0; }
+.person.empty .face::before { content: ''; position: absolute; inset: 2px; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; clip-path: var(--hex); }
 .people-todo { margin-top: 0.6rem; font-size: 0.95rem; }
 .people-side {
   --pw: calc(100cqw - var(--hw) * 0.89 + var(--b) - var(--gutter));
