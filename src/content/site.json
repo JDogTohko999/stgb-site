@@ -22,6 +22,7 @@
   "heroWhen": "Bodega Bay, January 2027",
   "datesShort": "Jan 4th to 15th",
   "applyTitle": "Apply here",
+  "applyProcessTitle": "Application process",
   "applySteps": [
     {
       "step": "Application",

@@ -260,20 +260,20 @@ a:hover { text-decoration-thickness: 2px; }
   /* Apply mirrors Why this program: the top half of a hexagon, under Who should
      apply and beside the lower half of Program, the same gap --g from both. */
   .c4 { margin-top: calc(var(--hh) + var(--g)); height: calc(var(--hh) / 2); margin-right: calc(var(--b) * -1 - var(--g) * 0.577); --shape: polygon(17% 0, 83% 0, 100% 100%, 0 100%); }
-  /* No visible title: a large Apply here button, then the steps, the pair centred
-     top to bottom; content starts far enough in to clear the slanted left edge. */
+  /* Title, then the steps, then the Apply here button, centred top to bottom;
+     content starts far enough in to clear the slanted left edge. */
   .c4 { justify-content: center; padding-top: 0; padding-bottom: 0; padding-left: calc(var(--hw) * 0.205); }
 }
 /* Apply: a large button, then the steps as a numbered row. */
-/* The button is a parallelogram whose sides lean at the same 60 degrees as the
-   panel's slanted left edge (offset 0.577 of its height), raised a little above
-   the centre of the box. */
-.apply-btn { align-self: flex-start; font-size: 1.15em; line-height: 1.2em; padding: 0.85em 2.9em; letter-spacing: 0.01em; clip-path: polygon(1.674em 0, 100% 0, calc(100% - 1.674em) 100%, 0 100%); position: relative; top: -0.7em; }
-/* It stays clear of the panel's slanted left edge; the steps sit lower, where the
-   panel is wider, so they start further left (5.4 of their em). */
-@media (min-width: 760px) { .apply-btn { margin-left: calc(-4.2em * 0.76 / 1.15); } }
+/* The button sits under the steps: a parallelogram whose sides lean at the same
+   60 degrees as the panel's slanted left edge (offset 0.577 of its height). */
+.apply-btn { align-self: flex-start; font-size: 1.15em; line-height: 1.2em; padding: 0.85em 2.9em; letter-spacing: 0.01em; clip-path: polygon(1.674em 0, 100% 0, calc(100% - 1.674em) 100%, 0 100%); margin-top: 1.5em; }
+/* The title sits at the narrow top, clear of the slanted edge, and a size smaller
+   than the full hexagons' titles so the half hexagon isn't crowded; the steps and
+   the button start a little further left (3.4 step ems), where the panel is wider. */
+@media (min-width: 760px) { .apply-btn { margin-left: calc(-3.4em * 0.86 / 1.15); } .cell.c4 h2 { font-size: 1.9em; margin-bottom: 0.55em; } }
 /* Five steps in one row, joined by a thin pink line, each numbered in a small berry hexagon. */
-.apply-steps { list-style: none; counter-reset: step; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 0.9em; margin: 2.3em 0 0 -5.4em; padding: 0; max-width: 36em; font-size: 0.86em; }
+.apply-steps { list-style: none; counter-reset: step; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 0.9em; margin: 0 0 0 -3.4em; padding: 0; max-width: 36em; font-size: 0.86em; }
 /* The line runs from the centre of each numbered hexagon to the centre of the next. */
 .apply-steps li:not(:last-child)::after { content: ''; position: absolute; left: 0.53em; top: calc(0.612em - 0.75px); width: calc(100% + 0.9em); height: 1.5px; background: color-mix(in srgb, var(--pink) 60%, var(--paper)); }
 .apply-steps li { counter-increment: step; position: relative; line-height: 1.2; }

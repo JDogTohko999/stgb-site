@@ -92,13 +92,13 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
         </div>
       </section>
       <section id="apply" class="cell cell-right panel panel-lilac c4">
-        <h2 class="sr-only">{site.applyTitle}</h2>
-        <a class="btn apply-btn" href={site.applyUrl}>{site.applyTitle}</a>
+        <h2>{site.applyProcessTitle}</h2>
         <ol class="apply-steps">
           {site.applySteps.map((s) => (
             <li><span class="step-name">{s.step}</span><span class="step-date"><T text={s.date} /></span></li>
           ))}
         </ol>
+        <a class="btn apply-btn" href={site.applyUrl}>{site.applyTitle}</a>
       </section>
       {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : peopleLayout === 'comb' ? <PeopleComb groups={peopleGroups} /> : peopleLayout === 'slant' ? <PeopleSlant groups={peopleGroups} /> : (
         <section id="people" class="people people-side">
