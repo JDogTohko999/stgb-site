@@ -230,6 +230,8 @@ a:hover { text-decoration-thickness: 2px; }
   --hh: calc(var(--hw) * 0.866 * 0.68); /* cut flat top and bottom to 68% of a full hexagon */
   --b: calc((var(--hw) * 1.83 + var(--g) * 0.866 - 100cqw) / 2); /* a little more sideways spread keeps the slanted edges parallel */
 }
+/* For screen readers only: a heading that names a section with no visible title. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .cell {
   position: relative;
   width: var(--hw); height: var(--hh);
@@ -248,7 +250,6 @@ a:hover { text-decoration-thickness: 2px; }
 @media (min-width: 760px) {
   .c1 { height: calc(var(--hh) / 2); --shape: polygon(0 0, 100% 0, 83% 100%, 17% 100%); font-size: calc(var(--hw) / 58); padding-top: calc(var(--hh) * 0.02); }
   .c1 h2 { margin-bottom: 0.3em; }
-  .c1 .prose p:first-child { position: relative; top: -0.71em; } /* half a line up */
   .c2 { margin-top: 0; }
   .c3 { margin-top: calc(var(--hh) / 2 + var(--g)); }
   /* With the first two sharing a top, the gaps come out equal (all --g, measured
@@ -388,7 +389,7 @@ a:hover { text-decoration-thickness: 2px; }
   position: absolute; left: 0; right: 0; bottom: 0; height: 19%; z-index: 1;
   display: flex; flex-direction: column; align-items: center;
   padding-top: calc(var(--w) * 0.012);
-  background: rgba(251, 249, 255, 0.95);
+  background: #fff;
   border-top: 1.5px solid color-mix(in srgb, var(--pink) 55%, var(--paper));
   transition: height 0.28s ease;
 }
@@ -445,18 +446,14 @@ a.rperson { cursor: pointer; }
   display: flex; flex-direction: column; align-items: center; text-decoration: none; outline: none;
 }
 .people-comb .cblabel { justify-content: center; background: var(--plum); color: var(--lavender); padding: 0 calc(var(--W) * 0.07) 4px; font-size: calc(var(--W) * 0.155); line-height: 1.08; font-weight: 400; text-align: center; text-wrap: balance; }
-.cbperson { background: var(--lilac); color: var(--plum); padding-top: calc(var(--W) * 0.12); }
-.cbperson:focus-visible { background: var(--blush); }
-.cbperson .face { --face: calc(var(--W) * 0.43); flex: none; margin-bottom: calc(var(--W) * 0.045); transition: opacity 0.25s ease; }
-.cbperson.empty .face { margin-bottom: 0; }
-.cbperson.empty .face::before { content: ''; position: absolute; inset: 2px; background: var(--paper) var(--silhouette) center 58% / 60% no-repeat; clip-path: var(--hex); }
-.cbperson .nm { max-width: 84%; font-size: max(13px, calc(var(--W) * 0.108)); line-height: 1.15; text-align: center; text-wrap: balance; }
-/* Hover, focus or a first tap: the photo gives way to a line of background. */
-.cbperson .org { position: absolute; left: 14%; right: 14%; top: calc(var(--W) * 0.12); height: calc(var(--face, var(--W) * 0.43) * 1.1547); display: flex; align-items: center; justify-content: center; font-size: max(12px, calc(var(--W) * 0.08)); line-height: 1.2; text-align: center; color: var(--berry); opacity: 0; transition: opacity 0.25s ease; }
-.cbperson:not(.empty):is(:hover, :focus-visible, .open) { background: var(--blush); }
-.cbperson:not(.empty):is(:hover, :focus-visible, .open) .face { opacity: 0; }
-.cbperson:not(.empty):is(:hover, :focus-visible, .open) .org { opacity: 1; }
-a.cbperson { cursor: pointer; }
+/* People in the clusters look and behave as in the rosette (.rperson, .plate above),
+   cut to the pointy hexagon: the plate starts where the sides start to close in. */
+.people-comb { --w: var(--W); }
+.people-comb .rperson .face { clip-path: var(--hex); }
+.people-comb .rperson .face img { height: 80%; }
+.people-comb .rperson.empty .face { background: var(--paper) var(--silhouette) center 50% / 40% no-repeat; }
+.people-comb .plate { height: 26%; padding-top: calc(var(--W) * 0.025); }
+.people-comb .rperson:not(.empty):is(:hover, :focus-visible, .open) .plate { height: 56%; }
 .cbtodo { position: absolute; left: calc((var(--x) + 7) * var(--cd) / 2 + var(--W) / 2); top: calc((var(--r) - 1) * var(--p) + var(--H) + 0.9rem); transform: translateX(-50%); margin: 0; width: max-content; font-size: 15px; line-height: 1.3; }
 
 /* People, slanted (PeopleSlant.astro; "peopleLayout": "slant"). Every row steps

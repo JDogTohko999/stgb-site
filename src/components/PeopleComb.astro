@@ -8,8 +8,9 @@
 // so neighbours differ by (x +- 2, r) or (x +- 1, r +- 1). On a phone each cluster
 // gets its own box (it starts at its own smallest x and r) and they stack.
 //
-// Each person shows their photo and name; hover or focus swaps the photo for a
-// line of background. A person with a "url" is a link (new tab). The wake-up
+// Each person looks and behaves as in the rosette: the photo fills the cell, with
+// the first name and a chevron on a white plate at the foot; hover or focus raises
+// the plate to show the last name and a line of background. A person with a "url" is a link (new tab). The wake-up
 // wave is in src/scripts/people-wake.ts.
 import T from './Todo.astro';
 const { groups } = Astro.props;
@@ -22,6 +23,10 @@ const LAYOUT = {
   organizers: { title: [0, 1], slots: [[-1, 2], [1, 2], [-2, 3], [0, 3], [2, 3]] },
 };
 const ORDER = ['teachers', 'speakers', 'organizers'];
+const split = (name) => {
+  const i = name.indexOf(' ');
+  return i < 0 ? [name, ''] : [name.slice(0, i), name.slice(i + 1)];
+};
 
 const clusters = ORDER.map((id) => groups.find((g) => g.id === id))
   .filter((g) => g && LAYOUT[g.id])
@@ -48,15 +53,18 @@ const clusters = ORDER.map((id) => groups.find((g) => g.id === id))
         <h3 class="cb cblabel" style={`--x:${c.L.title[0]};--r:${c.L.title[1]}`}>{c.g.title}</h3>
         {c.cells.map((x) => {
           const pos = `--x:${x.x};--r:${x.r}`;
-          if (!x.p) return <div class="cb cbperson wk empty" style={pos} aria-hidden="true"><span class="face"></span></div>;
+          if (!x.p) return <div class="cb rperson wk empty" style={pos} aria-hidden="true"><span class="face"></span></div>;
           const p = x.p;
+          const [first, last] = split(p.name);
           const Tag = p.url ? 'a' : 'div';
           const link = p.url ? { href: p.url, target: '_blank', rel: 'noopener' } : { tabindex: 0 };
           return (
-            <Tag class="cb cbperson wk" style={pos} {...link}>
+            <Tag class="cb rperson wk" style={pos} {...link}>
               <span class="face">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
-              <span class="org">{p.org ? p.org : <T text="TODO: organization or background" />}</span>
-              <span class="nm">{p.name}</span>
+              <span class="plate">
+                <span class="nm"><span class="first">{first}</span>{last && <span class="last"> {last}</span>}<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></span>
+                <span class="org">{p.org ? p.org : <T text="TODO: organization or background" />}</span>
+              </span>
             </Tag>
           );
         })}
