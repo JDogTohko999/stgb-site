@@ -1,13 +1,13 @@
 {
   "name": "T-Minus: Generalist Bootcamp",
   "shortName": "T-Minus",
-  "headline": "AI capabilities are accelerating.",
-  "headlineAccent": "We’re here to respond.",
-  "tagline": "A 12-day intensive for concerned university students orienting to shorter AI timelines.",
+  "headline": "T-Minus",
+  "headlineAccent": "",
+  "tagline": "A 12-day intensive for university students orienting to shorter AI timelines.",
   "dates": "January 4th to 15th, 2027",
   "arrival": "Sunday, January 3, 2027",
-  "location": "Berkeley, CA",
-  "cohortSize": "15 to 20 university students",
+  "location": "Bodega Bay, CA",
+  "cohortSize": "~15 students",
   "length": "12 days",
   "cost": "All expenses covered",
   "applyUrl": "#",
@@ -18,5 +18,7 @@
   "hostUrl": "#",
   "referUrl": "",
   "closingTitle": "Two weeks in January.",
-  "closingText": "Come back to campus with a project ready to run."
+  "closingText": "Come back to campus with a project ready to run.",
+  "heroWhen": "Bodega Bay, January 2027",
+  "datesShort": "Jan 4th to 15th"
 }

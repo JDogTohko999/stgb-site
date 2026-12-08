@@ -44,7 +44,7 @@
   /* A pale, see-through hexagon: the key facts and the FAQ. Its edge is a thin wash of
      plum laid over the fill, so it is always a step darker than the body of the hexagon,
      whatever is behind: grayish pink over the empty page, a deeper mauve over the dark field. Whatever uses it also blurs what is
-     behind it, like the nav bar (see .facts li, .faq-face). The second one is the
+     behind it, like the nav bar (see .faq-hex, .faq-face). The second one is the
      keyboard-focus look. */
   --glass-hex: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 173.2' preserveAspectRatio='none'><polygon points='50,0 150,0 200,86.6 150,173.2 50,173.2 0,86.6' fill='rgb(251,249,255)' fill-opacity='.8'/><polygon points='51.15,2 148.85,2 197.69,86.6 148.85,171.2 51.15,171.2 2.31,86.6' fill='none' stroke='rgb(49,0,29)' stroke-opacity='.2' stroke-width='4'/></svg>");
   --glass-hex-focus: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 173.2' preserveAspectRatio='none'><polygon points='50,0 150,0 200,86.6 150,173.2 50,173.2 0,86.6' fill='rgb(251,249,255)' fill-opacity='.8'/><polygon points='52.02,3.5 147.98,3.5 195.96,86.6 147.98,169.7 52.02,169.7 4.04,86.6' fill='none' stroke='rgb(123,43,86)' stroke-width='7'/></svg>");
@@ -124,7 +124,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 8.2rem var(--gutter) 9rem;
 }
 .hero-text { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; }
-.hero h1 { font-size: var(--step-4); line-height: 1.04; letter-spacing: -0.01em; max-width: 11em; }
+.hero h1 { font-size: 6.25rem; line-height: 1.04; letter-spacing: -0.01em; max-width: 11em; }
 /* The second sentence of the headline: same size and upright, set apart in bold berry.
    Hoefler Text only has a very heavy Black, so this line uses EB Garamond's bold on every device. */
 .hero h1 em { display: block; font-family: 'EB Garamond Variable', var(--serif); font-style: normal; font-weight: 600; color: var(--berry); }
@@ -163,34 +163,33 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--pink); clip-path: var(--hex);
 }
 
-/* Key facts: four pale frosted-glass hexagons in letter-spaced capitals, the first
-   thing under the hero's clean bottom edge. */
+/* Key facts: one even row of four, centered, in letter-spaced capitals, with thin
+   dividers between them and one straight line underneath. */
 .facts { position: relative; z-index: 3; padding: 1.5rem var(--gutter) 9rem; }
 .facts ul {
   list-style: none; max-width: var(--wrap); margin: 0 auto; padding: 0;
-  display: flex; justify-content: space-between; gap: 1rem;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--hairline);
 }
-/* Frosted glass, the same look on both rows: a see-through pale fill over a blur of
-   whatever is behind (as on the nav bar), cut to the hexagon. To change how
-   see-through they are, change fill-opacity in --glass-hex; it applies to both.
-   The key facts blur live, because the graph moves behind them. The FAQ hexagons
-   fake it (see .faq-hex): nothing moves behind them, so a fixed color gives the same result. */
-.facts li, .faq-hex {
+.facts li {
+  padding: 0 0.5rem 1.4rem; text-align: center;
+  font-family: 'EB Garamond Variable', var(--serif); font-weight: 600; color: var(--plum);
+  font-size: 1.125rem; line-height: 1.3; letter-spacing: 0.07em; text-transform: uppercase;
+}
+.facts li + li { border-left: 1px solid var(--hairline); }
+.facts small { display: block; margin-top: 0.25rem; font-size: 0.875rem; font-weight: 400; color: var(--berry); }
+/* Frosted glass for the FAQ hexagons: a see-through pale fill, cut to the hexagon.
+   To change how see-through they are, change fill-opacity in --glass-hex. */
+.faq-hex {
   background: var(--glass-hex) center / 100% 100% no-repeat;
   clip-path: var(--hex-flat);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   font-family: 'EB Garamond Variable', var(--serif); font-weight: 600; color: var(--plum);
 }
-.facts li {
-  flex: none; width: 13.5rem; aspect-ratio: 1.1547;
-  display: grid; place-items: center; text-align: center;
-  padding: 0 2.1rem;
-  font-size: 1.14rem; line-height: 1.26; letter-spacing: 0.07em; text-transform: uppercase;
-}
 @media (max-width: 1000px) {
-  .facts ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; gap: 0.9rem 1.2rem; }
-  .facts li { width: min(13.5rem, 44vw); padding: 0 12%; font-size: clamp(0.78rem, 3.5vw, 1.14rem); }
+  .facts ul { grid-template-columns: repeat(2, 1fr); row-gap: 1.2rem; border-bottom: 0; }
+  .facts li:nth-child(3) { border-left: 0; }
 }
 
 /* The rest of the page sits in .page, over HexField.astro: the hero's grid brought
@@ -227,8 +226,8 @@ a:hover { text-decoration-thickness: 2px; }
   grid-area: 1 / 1;
   --g: 2.2rem;
   --hw: clamp(52rem, calc((100cqw - var(--g) * 0.866) / 1.25), 84rem);
-  --hh: calc(var(--hw) * 0.866);
-  --b: calc((var(--hw) * 1.75 + var(--g) * 0.866 - 100cqw) / 2);
+  --hh: calc(var(--hw) * 0.866 * 0.68); /* cut flat top and bottom to 68% of a full hexagon */
+  --b: calc((var(--hw) * 1.83 + var(--g) * 0.866 - 100cqw) / 2); /* a little more sideways spread keeps the slanted edges parallel */
 }
 .cell {
   position: relative;
@@ -242,7 +241,7 @@ a:hover { text-decoration-thickness: 2px; }
 .c2 { margin-top: calc((var(--hh) + var(--g)) / 2); }
 .c3 { margin-top: calc(var(--hh) + var(--g)); }
 /* A panel is two layers of the same shape: a thin edge color, and the fill 1.5px inside it. */
-.panel { --shape: var(--hex-flat); background: var(--edge, transparent); clip-path: var(--shape); }
+.panel { --shape: polygon(17% 0, 83% 0, 100% 50%, 83% 100%, 17% 100%, 0 50%); background: var(--edge, transparent); clip-path: var(--shape); }
 .panel::before { content: ''; position: absolute; inset: 1.5px; background: var(--fill); clip-path: var(--shape); }
 .panel > * { position: relative; z-index: 1; }
 .panel-lilac { --fill: var(--lilac); --edge: color-mix(in srgb, var(--pink) 45%, var(--paper)); }

@@ -45,8 +45,8 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
       <HexClimb />
       <section class="hero">
         <div class="hero-text">
-          <h1>{site.headline} <em>{site.headlineAccent}</em></h1>
-          <p class="hero-sub">{site.tagline} {site.dates}.</p>
+          <h1>{site.headline}{site.headlineAccent && <em>{site.headlineAccent}</em>}</h1>
+          <p class="hero-sub">{site.tagline} {site.heroWhen}.</p>
           <a class="btn" href={site.applyUrl}>{applyLabel}</a>
           <p class="hero-deadline">Deadline to apply: <T text={site.deadline} /></p>
         </div>
@@ -55,10 +55,10 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 
     <section class="facts" aria-label="Key facts">
       <ul>
-        <li><span><T text={site.length} /></span></li>
-        <li><span><T text={site.cohortSize} /></span></li>
-        <li><span><T text={site.location} /></span></li>
-        <li><span><T text={site.cost} /></span></li>
+        <li><T text={site.length} /><small><T text={site.datesShort} /></small></li>
+        <li><T text={site.location} /></li>
+        <li><T text={site.cohortSize} /></li>
+        <li><T text={site.cost} /></li>
       </ul>
     </section>
 
