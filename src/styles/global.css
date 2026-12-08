@@ -116,6 +116,10 @@ a:hover { text-decoration-thickness: 2px; }
      of the fade shows on the first screen, the rest just below it. */
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
           mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
+  /* Washes from gallery draft 12: sky blue rising from the bottom right, a little berry below the middle. */
+  background:
+    radial-gradient(1000px 760px at 100% 100%, rgba(203,225,255,.95), rgba(203,225,255,0) 70%),
+    radial-gradient(760px 520px at 56% 112%, rgba(123,43,86,.2), rgba(123,43,86,0) 70%);
 }
 .climb::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;

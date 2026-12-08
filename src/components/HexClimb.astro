@@ -31,9 +31,15 @@
     const HOLD = 1.12; // pause at the end before starting again
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; s: number; on: string; off: string };
+    type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; front: string; s: number; on: string; off: string };
     const GROW = 2.6; // how many rows below the curve a hexagon takes to reach full size
-    const PINK = [192, 100, 154];
+    // Palette from gallery drafts 12 and 15: slate to berry to plum across the
+    // page, with a rim of pale blue to pink to light berry. MID is where berry sits.
+    const FILL = [[49, 72, 102], [123, 43, 86], [49, 0, 29]];
+    const RIM = [[142, 166, 204], [192, 100, 154], [160, 74, 120]];
+    const MID = 0.68;
+    const mixC = (A: number[], B: number[], k: number) => A.map((v, i) => v + (B[i] - v) * k);
+    const across = (C: number[][], u: number) => u < MID ? mixC(C[0], C[1], u / MID) : mixC(C[1], C[2], (u - MID) / (1 - MID));
     let live: Cell[] = [];
     let W = 0, H = 0, Hs = 0, R = 13, w = 0;
     let base = 0, amp = 0, narrow = false;
@@ -131,12 +137,16 @@
         // edge is a smooth halftone line instead of whole hexagons stepping.
         const g = clamp(depth / (R * 1.5 * GROW), 0, 1);
         const r = Math.max(1, (R - 0.9) * g * g * (3 - 2 * g));
-        // One continuous shade: pink at the curve, deepening to plum lower down.
-        const dn = clamp((y - tp) / ((Hs - tp) * 0.7 + 1), 0, 1);
-        const shade = 'rgb(' + PINK.map((v, k) => Math.round(dn < 0.35
-          ? v + (HI[k] - v) * (dn / 0.35)
-          : HI[k] + (LO[k] - HI[k]) * ((dn - 0.35) / 0.65))).join(',') + ')';
-        live.push({ x, el: polys[n], rim: false, shade, s: 0, on: hex(x, y, r), off: hex(x, y, R - 0.9) });
+        // Colors run across the page (slate, berry, plum), with a lighter rim
+        // (pale blue, pink, light berry) at the curve that deepens into the fill.
+        const u = clamp(x / W, 0, 1);
+        const fillC = mixC(across(FILL, u), [0, 0, 0], clamp((y - tp) / (Hs - tp + 1), 0, 1) * 0.15);
+        const rimC = across(RIM, u);
+        // The rim holds for about the first two rows under the curve, then deepens into the fill.
+        const k = clamp((depth - R * 3) / (R * 3), 0, 1);
+        const shade = 'rgb(' + mixC(rimC, fillC, k * k * (3 - 2 * k)).map(Math.round).join(',') + ')';
+        const front = 'rgb(' + rimC.map(Math.round).join(',') + ')';
+        live.push({ x, el: polys[n], rim: false, shade, front, s: 0, on: hex(x, y, r), off: hex(x, y, R - 0.9) });
       });
       draw();
     }
@@ -152,7 +162,7 @@
           c.el.setAttribute('stroke', LINE);
           c.el.setAttribute('points', c.off);
         } else {
-          c.el.setAttribute('fill', s === 2 ? EDGE : c.shade);
+          c.el.setAttribute('fill', s === 2 ? c.front : c.shade);
           c.el.setAttribute('stroke', 'none');
           c.el.setAttribute('points', c.on);
         }
