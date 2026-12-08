@@ -12,14 +12,12 @@ import people from '../content/people.json';
 import groups from '../content/people-groups.json';
 import { Content as About } from '../content/about.md';
 
-// People are sorted into their groups. Groups marked "side" sit beside the big
-// hexagons; groups marked "wide" get a full-width row underneath.
+// People are sorted into their groups. All groups sit together under the big
+// hexagons; global.css places each one by its id (.pg-<id>).
 const peopleGroups = groups.map((g) => ({
   ...g,
   members: people.filter((p) => (p.confirmed || p.placeholder) && p.group === g.id),
 }));
-const sideGroups = peopleGroups.filter((g) => g.place === 'side');
-const wideGroups = peopleGroups.filter((g) => g.place !== 'side');
 const applyLabel = site.applyOpen ? 'Apply for January' : 'Applications open soon';
 const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 ---
@@ -88,15 +86,9 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
       </section>
       <section id="people" class="people people-side">
         <h2>People</h2>
-        {sideGroups.map((g) => <PeopleGroup group={g} />)}
+        {peopleGroups.map((g) => <PeopleGroup group={g} />)}
       </section>
     </div>
-
-    {wideGroups.length > 0 && (
-      <section class="people people-wide">
-        {wideGroups.map((g) => <PeopleGroup group={g} />)}
-      </section>
-    )}
 
     <section id="faq" class="faq">
       <h2>FAQ</h2>

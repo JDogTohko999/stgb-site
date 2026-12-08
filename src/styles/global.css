@@ -315,25 +315,19 @@ a:hover { text-decoration-thickness: 2px; }
 .people-todo { margin-top: 0.6rem; font-size: 0.95rem; }
 .people-side {
   justify-self: stretch; align-self: start;
-  margin: calc(var(--hh) * 1.5 + var(--g) * 2.5) 0 1rem;
+  margin: calc(var(--hh) * 1.5 + var(--g) + 6rem) 0 1rem;
   padding: 0 var(--gutter);
   scroll-margin-top: 5rem;
+  /* Teachers on the left and Speakers on the right, Organizers centered below;
+     they stack when there is no room. */
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.5rem 6rem;
 }
-.people-side h2 { margin-bottom: 1rem; flex-basis: 100%; text-align: center; }
-/* The two groups sit side by side under the heading, and stack when there is no room. */
-.people-side { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 5rem; }
+.people-side h2 { margin-bottom: -1.5rem; flex-basis: 100%; text-align: center; }
 .people-side .people-row { --face: 6.6rem; }
-.people-wide { padding: 3.5rem var(--gutter) 1rem; }
-.people-wide .people-row { --face: 10rem; gap: 1.4rem 1.8rem; margin-top: 1.2rem; }
-.people-wide h3 { font-size: 1.9rem; }
-.people-wide .person { font-size: 1.15rem; }
+.pg-teachers { order: 1; }
+.pg-speakers { order: 2; }
+.pg-organizers { order: 3; flex-basis: 100%; }
 
-/* Tablets and small laptops: the hexagons stop shrinking (see the clamp on --hw) and
-   run further off the sides instead. The notch is too small for People, so it goes below. */
-@media (max-width: 1179px) {
-  .people-side { justify-self: stretch; width: auto; margin: calc(var(--hh) * 1.5 + var(--g) + 3rem) 0 0; padding: 0 var(--gutter); }
-  .people-side .people-row { --face: 6.6rem; }
-}
 /* Phones: too narrow for a regular hexagon to hold the text, so the shape is
    stretched: still six sides, pointed at the top and bottom, and all on screen. */
 @media (max-width: 759px) {
@@ -343,7 +337,7 @@ a:hover { text-decoration-thickness: 2px; }
   .panel { --shape: polygon(50% 0, 100% 3.2rem, 100% calc(100% - 3.2rem), 50% 100%, 0 calc(100% - 3.2rem), 0 3.2rem); }
   .cell h2 { font-size: 2.1em; }
   .people-side { margin-top: 3rem; }
-  .people-row, .people-side .people-row, .people-wide .people-row { --face: 5.6rem; gap: 0.9rem 1rem; }
+  .people-row, .people-side .people-row { --face: 5.6rem; gap: 0.9rem 1rem; }
 }
 
 /* FAQ: the foot of the page. The dark hexagons grow in behind the last People row
