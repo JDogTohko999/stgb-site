@@ -265,7 +265,7 @@ a:hover { text-decoration-thickness: 2px; }
      enough in that the steps, a third of the way down, clear the slanted left
      edge; its right side lines up with the nav. */
   .c4 { justify-content: space-evenly; align-items: center; text-align: center; padding-top: 0; padding-bottom: 0; padding-left: calc(var(--hw) * 0.15); padding-right: calc(var(--b) + var(--g) * 0.577 + var(--gutter)); }
-  .cell.c4 h2 { font-size: 1.9em; margin: 0; }
+  .cell.c4 h2 { margin: 0; }
 }
 /* Apply: the title, the steps as a numbered row, then the button. */
 /* The button is a parallelogram whose sides lean at the same 60 degrees as the
