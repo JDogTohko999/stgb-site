@@ -6,6 +6,7 @@
   serif, and hexagons at every size, from bullets to the big section panels.
 */
 :root {
+  --hero-fade: clamp(7rem, 22svh, 12rem); /* how far the hero artwork fades out at the bottom of the first screen */
   /* The palette, dark to light. Plums and pinks only: no light blue. */
   --plum: #31001d;       /* headings, buttons, dark panels */
   --berry: #7b2b56;      /* links and accents */
@@ -110,7 +111,12 @@ a:hover { text-decoration-thickness: 2px; }
   height: var(--screen);
   display: flex; flex-direction: column;
 }
-.climb { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.climb { position: absolute; inset: 0; z-index: 1; overflow: hidden; 
+  /* The artwork fades into the page over the last stretch of the first screen,
+     instead of stopping at a hard edge. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
+          mask-image: linear-gradient(to bottom, #000 calc(100% - var(--hero-fade)), transparent);
+}
 .climb::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background-image: var(--grain); opacity: 0.3; mix-blend-mode: multiply;
