@@ -328,7 +328,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .fit li { padding: 0.4em 0 0.4em 1.5em; border-top: 1px solid var(--rule); line-height: 1.32; }
 .fit li:last-child { border-bottom: 1px solid var(--rule); }
-.fit li::before { top: 0.82em; width: 0.62em; height: 0.72em; background: var(--berry); }
+.fit li::before { top: 0.64em; width: 0.62em; height: 0.72em; background: var(--berry); }
 
 /* Program */
 /* Program: the two weeks hang off a thin rail, each marked by a small rose
