@@ -269,10 +269,11 @@ a:hover { text-decoration-thickness: 2px; }
    panel's slanted left edge (offset 0.577 of its height), raised a little above
    the centre of the box. */
 .apply-btn { align-self: flex-start; font-size: 1.15em; line-height: 1.2em; padding: 0.85em 2.9em; letter-spacing: 0.01em; clip-path: polygon(1.674em 0, 100% 0, calc(100% - 1.674em) 100%, 0 100%); position: relative; top: -0.7em; }
-/* Its left edge lines up with the steps below (which start 4.2 of their em further left). */
+/* It stays clear of the panel's slanted left edge; the steps sit lower, where the
+   panel is wider, so they start further left (5.4 of their em). */
 @media (min-width: 760px) { .apply-btn { margin-left: calc(-4.2em * 0.76 / 1.15); } }
 /* Five steps in one row, joined by a thin pink line, each numbered in a small berry hexagon. */
-.apply-steps { list-style: none; counter-reset: step; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 0.9em; margin: 1.7em 0 0 -4.2em; padding: 0; max-width: 36em; font-size: 0.76em; }
+.apply-steps { list-style: none; counter-reset: step; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 0.9em; margin: 2.3em 0 0 -5.4em; padding: 0; max-width: 36em; font-size: 0.86em; }
 /* The line runs from the centre of each numbered hexagon to the centre of the next. */
 .apply-steps li:not(:last-child)::after { content: ''; position: absolute; left: 0.53em; top: calc(0.612em - 0.75px); width: calc(100% + 0.9em); height: 1.5px; background: color-mix(in srgb, var(--pink) 60%, var(--paper)); }
 .apply-steps li { counter-increment: step; position: relative; line-height: 1.2; }
