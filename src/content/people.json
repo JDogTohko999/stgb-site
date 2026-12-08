@@ -2,5 +2,6 @@
   { "name": "Roman Ross", "role": "Organizer", "group": "organizers", "photo": "/people/roman-ross.jpg", "url": "", "confirmed": true },
   { "name": "Alice Cai", "role": "", "group": "organizers", "photo": "/people/alice-cai.jpg", "url": "", "confirmed": true },
   { "name": "Jason Chin", "role": "Organizer", "group": "organizers", "photo": "/people/jason-chin.jpg", "url": "", "confirmed": true },
-  { "name": "John Lennon", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-1.jpg", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" }
+  { "name": "John Lennon", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-1.jpg", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" },
+  { "name": "Ronald Reagan", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-2.jpg", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" }
 ]
