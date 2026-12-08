@@ -121,20 +121,20 @@ a:hover { text-decoration-thickness: 2px; }
 .hero {
   position: relative;
   height: 100svh; min-height: 40rem;
-  padding: 8.2rem var(--gutter) 9rem;
+  padding: 9.2rem var(--gutter) 9rem;
 }
 .hero-text { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; }
 .hero h1 { font-size: 6.25rem; line-height: 1.04; letter-spacing: -0.01em; max-width: 11em; }
 /* The second sentence of the headline: same size and upright, set apart in bold berry.
    Hoefler Text only has a very heavy Black, so this line uses EB Garamond's bold on every device. */
 .hero h1 em { display: block; font-family: 'EB Garamond Variable', var(--serif); font-style: normal; font-weight: 600; color: var(--berry); }
-.hero-sub { font-size: 1.42rem; line-height: 1.45; margin-top: 2rem; max-width: 23.5em; }
+.hero-sub { font-size: 1.42rem; line-height: 1.45; margin-top: 1rem; max-width: 23.5em; }
 .hero .btn { margin-top: 1.3rem; }
 .hero-deadline { margin-top: 0.9rem; font-family: var(--sans); font-weight: 700; font-size: 1.4rem; color: var(--plum); font-variant-numeric: normal; }
 
 @media (max-width: 759px) {
-  .hero { padding-top: 7rem; padding-bottom: 12rem; min-height: 36rem; }
-  .hero-sub { margin-top: 1.5rem; font-size: 1.25rem; }
+  .hero { padding-top: 7.6rem; padding-bottom: 12rem; min-height: 36rem; }
+  .hero-sub { margin-top: 0.9rem; font-size: 1.25rem; }
   .hero .btn { margin-top: 1.1rem; }
   .hero-deadline { font-size: 1.2rem; }
 }
