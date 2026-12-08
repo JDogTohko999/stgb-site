@@ -3,6 +3,7 @@ import Layout from '../components/Layout.astro';
 import HexClimb from '../components/HexClimb.astro';
 import HexField from '../components/HexField.astro';
 import PeopleGroup from '../components/PeopleGroup.astro';
+import PeopleRosette from '../components/PeopleRosette.astro';
 import T from '../components/Todo.astro';
 import site from '../content/site.json';
 import who from '../content/who.json';
@@ -18,6 +19,9 @@ const peopleGroups = groups.map((g) => ({
   ...g,
   members: people.filter((p) => (p.confirmed || p.placeholder) && p.group === g.id),
 }));
+// Which People layout: "side" (groups in rows, the default) or "rosette" (hexagon
+// flowers). site.json sets it; /people-rosette shows the other one for comparison.
+const peopleLayout = Astro.props.peopleLayout ?? site.peopleLayout ?? 'side';
 const applyLabel = site.applyOpen ? 'Apply for January' : 'Applications open soon';
 const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 ---
@@ -90,10 +94,12 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
           ))}
         </ol>
       </section>
-      <section id="people" class="people people-side">
-        <h2>People</h2>
-        {peopleGroups.map((g) => <PeopleGroup group={g} />)}
-      </section>
+      {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : (
+        <section id="people" class="people people-side">
+          <h2>People</h2>
+          {peopleGroups.map((g) => <PeopleGroup group={g} />)}
+        </section>
+      )}
     </div>
 
     <section id="faq" class="faq">

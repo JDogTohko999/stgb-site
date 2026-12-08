@@ -1,0 +1,140 @@
+---
+// People as three hexagon "flowers" on one flat-top honeycomb lattice:
+// Teachers upper left, Speakers upper right, Organizers dropped into the V
+// between them, and the "People" heading in the notch above Organizers.
+// The other People layout is PeopleGroup.astro; site.json "peopleLayout" picks one.
+//
+// Every cell sits on the lattice at a column c and a half-row k:
+//   left = c * (0.75 w + 0.866 gap), top = k * (h + gap) / 2
+// so neighbours differ by (c, k +- 2) or (c +- 1, k +- 1). Nothing is placed in
+// px: change --w (cell width) and the whole thing scales.
+//
+// When the section scrolls into view, the three title cells are already there;
+// the leftmost and the rightmost person wake first, then their neighbours, one
+// ring at a time across the lattice (script below). Hover or focus shows the last
+// name and a line of background. A person with a "url" is a link (new tab).
+import T from './Todo.astro';
+const { groups } = Astro.props;
+
+// Where each group sits: its title cell, then the places for its people, in the
+// order people.json lists them. Empty places take the slots that are left.
+const LAYOUT = {
+  teachers: { title: [1, 1], tone: 'plum', slots: [[0, 2], [1, 3], [2, 2], [0, 0], [2, 0], [1, -1]] },
+  speakers: { title: [7, 1], tone: 'plum', slots: [[6, 0], [8, 0], [8, 2], [6, 2], [7, 3], [7, -1]] },
+  organizers: { title: [4, 4], tone: 'berry', slots: [[3, 3], [4, 6], [5, 3], [3, 5], [5, 5]] },
+};
+
+const split = (name) => {
+  const i = name.indexOf(' ');
+  return i < 0 ? [name, ''] : [name.slice(0, i), name.slice(i + 1)];
+};
+
+const flowers = groups
+  .filter((g) => LAYOUT[g.id])
+  .map((g) => {
+    const L = LAYOUT[g.id];
+    const n = Math.min(L.slots.length, Math.max(g.placeholders, g.members.length));
+    const cells = [{ kind: 'title', c: L.title[0], k: L.title[1] }];
+    for (let i = 0; i < n; i++) {
+      const p = g.members[i];
+      const [c, k] = L.slots[i];
+      cells.push(p ? { kind: 'person', c, k, p, first: split(p.name)[0], last: split(p.name)[1] } : { kind: 'empty', c, k });
+    }
+    const c0 = Math.min(...cells.map((x) => x.c)), k0 = Math.min(...cells.map((x) => x.k));
+    const c1 = Math.max(...cells.map((x) => x.c)), k1 = Math.max(...cells.map((x) => x.k));
+    const showTodo = g.members.length < g.placeholders || g.members.some((p) => p.placeholder);
+    return { g, L, cells, c0, k0, cols: c1 - c0, rows: k1 - k0, showTodo };
+  });
+// The lattice as a whole starts at the smallest c and k of any cell.
+const C0 = Math.min(...flowers.map((f) => f.c0));
+const K0 = Math.min(...flowers.map((f) => f.k0));
+const cols = Math.max(...flowers.map((f) => f.c0 + f.cols)) - C0;
+const rows = Math.max(...flowers.map((f) => f.k0 + f.rows)) - K0;
+---
+<section id="people" class="people people-rosette" style={`--cols:${cols};--rows:${rows}`}>
+  <div class="rosette-field">
+    <h2>People</h2>
+    {flowers.map((f) => (
+      <div class={`rflower pg-${f.g.id}`} style={`--c0:${f.c0 - C0};--k0:${f.k0 - K0};--fc:${f.cols};--fr:${f.rows}`}>
+        {f.cells.map((x) => {
+          const pos = `--c:${x.c - f.c0};--k:${x.k - f.k0}`;
+          const at = { 'data-c': x.c, 'data-k': x.k };
+          if (x.kind === 'title') return (
+            <h3 class={`rx rtitle rtitle-${f.L.tone}`} style={pos} {...at}>
+              <span class="rt">{f.g.title}</span>
+              {f.showTodo && <span class="people-todo"><T text={f.g.todo} /></span>}
+            </h3>
+          );
+          if (x.kind === 'empty') return <div class="rx rperson empty" style={pos} {...at} aria-hidden="true"><span class="face"></span></div>;
+          const p = x.p;
+          const Tag = p.url ? 'a' : 'div';
+          const link = p.url ? { href: p.url, target: '_blank', rel: 'noopener' } : { tabindex: 0 };
+          return (
+            <Tag class="rx rperson" style={pos} {...at} {...link}>
+              <span class="face">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
+              <span class="plate">
+                <span class="nm"><span class="first">{x.first}</span>{x.last && <span class="last"> {x.last}</span>}<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></span>
+                <span class="org">{p.org ? p.org : <T text="TODO: organization or background" />}</span>
+              </span>
+            </Tag>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Wake-up: titles first (they never hide), then the leftmost and rightmost
+  // people, then their neighbours ring by ring across the lattice. Runs once.
+  // Without JS, or with reduced motion, everyone is simply there.
+  const sec = document.querySelector<HTMLElement>('.people-rosette');
+  if (sec && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const cells = Array.from(sec.querySelectorAll<HTMLElement>('.rx'));
+    const at = (el: HTMLElement) => [Number(el.dataset.c), Number(el.dataset.k)];
+    const near = (a: HTMLElement, b: HTMLElement) => {
+      const [ac, ak] = at(a), [bc, bk] = at(b);
+      const dc = Math.abs(ac - bc), dk = Math.abs(ak - bk);
+      return (dc === 0 && dk === 2) || (dc === 1 && dk === 1);
+    };
+    const people = cells.filter((c) => c.classList.contains('rperson'));
+    if (people.length) {
+      const cs = people.map((c) => at(c)[0]);
+      const lo = Math.min(...cs), hi = Math.max(...cs);
+      // Breadth-first from the seeds; title cells pass the wave along too.
+      const dist = new Map<HTMLElement, number>();
+      let ring = people.filter((c) => at(c)[0] === lo || at(c)[0] === hi);
+      ring.forEach((c) => dist.set(c, 0));
+      for (let d = 1; ring.length; d++) {
+        const next: HTMLElement[] = [];
+        ring.forEach((a) => cells.forEach((b) => {
+          if (!dist.has(b) && near(a, b)) { dist.set(b, d); next.push(b); }
+        }));
+        ring = next;
+      }
+      const STEP = 170; // ms between rings
+      people.forEach((c) => c.style.setProperty('--d', `${(dist.get(c) ?? 0) * STEP}ms`));
+      sec.classList.add('asleep');
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        requestAnimationFrame(() => sec.classList.add('awake'));
+      }, { threshold: 0.35 });
+      io.observe(sec);
+    }
+  }
+
+  // Touch screens have no hover: the first tap on a person shows the details,
+  // a second tap follows the link.
+  if (sec && matchMedia('(hover: none)').matches) {
+    sec.querySelectorAll<HTMLElement>('.rperson:not(.empty)').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (!el.classList.contains('open')) {
+          e.preventDefault();
+          sec.querySelectorAll('.rperson.open').forEach((o) => o.classList.remove('open'));
+          el.classList.add('open');
+        }
+      });
+    });
+  }
+</script>

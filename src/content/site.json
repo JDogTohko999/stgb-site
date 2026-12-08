@@ -43,5 +43,6 @@
       "step": "Cohort finalized",
       "date": "TODO: date"
     }
-  ]
+  ],
+  "peopleLayout": "side"
 }
