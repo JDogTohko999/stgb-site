@@ -28,10 +28,10 @@
     const EDGE = '#c0649a';
     const LINE = 'rgba(49,0,29,.13)';
 
-    const K = 3.4; // how sharply the curve bends
+    const K = 4.6; // how sharply the curve bends: flat for most of the way, then nearly straight up
     const E = Math.exp(K) - 1;
-    const SWEEP_MS = 9000; // one pass, left to right
-    const HOLD = 1.12; // pause at the end before starting again
+    const SWEEP_MS = 6500; // one pass, left to right
+    const HOLD = 1.5; // hold the finished curve for a while before starting again
     const VEIL = 120; // how far the fade at the bottom of the hero runs, in px. Matches .climb-veil in global.css
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -39,7 +39,7 @@
     let live: Cell[] = [];
     let W = 0, H = 0, heroH = 0, R = 13, w = 0;
     let base = 0, amp = 0, solidEnd = 0, narrow = false;
-    let t = 0.66, last = 0, onScreen = true;
+    let t = 1, last = 0, onScreen = true;
 
     const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
     const rise = (u: number) => (Math.exp(K * u) - 1) / E;
@@ -83,7 +83,7 @@
 
       // Keep the curve clear of the hero text: it may rise to about a fifth
       // from the top, but never into the bottom right corner of any text block.
-      amp = base - Math.max(150, heroH * 0.21);
+      amp = base - Math.max(105, heroH * 0.13); // the curve climbs almost to the nav at the right edge
       let textBottom = 0;
       if (text) {
         for (const c of Array.from(text.children) as HTMLElement[]) {
