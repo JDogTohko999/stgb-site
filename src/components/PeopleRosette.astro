@@ -112,7 +112,7 @@ const rows = Math.max(...flowers.map((f) => f.k0 + f.rows)) - K0;
         }));
         ring = next;
       }
-      const STEP = 170; // ms between rings
+      const STEP = 340; // ms between rings
       people.forEach((c) => c.style.setProperty('--d', `${(dist.get(c) ?? 0) * STEP}ms`));
       sec.classList.add('asleep');
       const io = new IntersectionObserver((es) => {
