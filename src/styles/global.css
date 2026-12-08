@@ -368,8 +368,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* Wide screens: the six nest in one honeycomb row, every second one half a step down. */
 @media (min-width: 1320px) {
   .faq-hexes { flex-wrap: nowrap; gap: 0; align-items: flex-start; }
-  .faq-hexes li + li { margin-left: calc(15rem * -0.25 + 1rem); }
-  .faq-hexes li:nth-child(even) { margin-top: calc(15rem * 0.433 + 0.58rem); }
+  .faq-hexes li + li { margin-left: calc(15rem * -0.25 + 2rem); }
+  .faq-hexes li:nth-child(even) { margin-top: calc(15rem * 0.433 + 1.15rem); }
 }
 
 /* Footer, on the dark foot of the page. */
