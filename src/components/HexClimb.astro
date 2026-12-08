@@ -31,7 +31,9 @@
     const HOLD = 1.12; // pause at the end before starting again
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; s: number };
+    type Cell = { x: number; el: SVGPolygonElement; rim: boolean; shade: string; s: number; on: string; off: string };
+    const GROW = 2.6; // how many rows below the curve a hexagon takes to reach full size
+    const PINK = [192, 100, 154];
     let live: Cell[] = [];
     let W = 0, H = 0, Hs = 0, R = 13, w = 0;
     let base = 0, amp = 0, narrow = false;
@@ -120,17 +122,21 @@
       const polys = Array.from(svg.children) as SVGPolygonElement[];
       live = [];
       spots.forEach((p, n) => {
-        if (!present(p.i, p.j)) return;
         const x = px(p.i, p.j);
         const y = py(p.j);
         const tp = curve(x);
-        // Lighter near the curve, darkest at the foot of the artwork.
-        const dn = clamp((y - tp) / (Hs - tp + 1), 0, 1);
-        const shade = 'rgb(' + LO.map((v, k) => Math.round(v + (HI[k] - v) * (1 - dn))).join(',') + ')';
-        // A hexagon is in the lighter outside layer when it is near the top of
-        // the curve or touches an empty one.
-        const rim = y - tp < R * 1.9 || touchesEmpty(p.i, p.j);
-        live.push({ x, el: polys[n], rim, shade, s: 0 });
+        const depth = y - tp + R * 0.4;
+        if (depth <= 0) return;
+        // Under the curve each hexagon grows in with its depth below it, so the
+        // edge is a smooth halftone line instead of whole hexagons stepping.
+        const g = clamp(depth / (R * 1.5 * GROW), 0, 1);
+        const r = Math.max(1, (R - 0.9) * g * g * (3 - 2 * g));
+        // One continuous shade: pink at the curve, deepening to plum lower down.
+        const dn = clamp((y - tp) / ((Hs - tp) * 0.7 + 1), 0, 1);
+        const shade = 'rgb(' + PINK.map((v, k) => Math.round(dn < 0.35
+          ? v + (HI[k] - v) * (dn / 0.35)
+          : HI[k] + (LO[k] - HI[k]) * ((dn - 0.35) / 0.65))).join(',') + ')';
+        live.push({ x, el: polys[n], rim: false, shade, s: 0, on: hex(x, y, r), off: hex(x, y, R - 0.9) });
       });
       draw();
     }
@@ -138,15 +144,17 @@
     function draw() {
       const X = W * t;
       for (const c of live) {
-        const s = c.x > X ? 0 : c.rim || X - c.x < w * 1.3 ? 2 : 1;
+        const s = c.x > X ? 0 : X - c.x < w * 1.3 ? 2 : 1;
         if (s === c.s) continue;
         c.s = s;
         if (!s) {
           c.el.setAttribute('fill', 'none');
           c.el.setAttribute('stroke', LINE);
+          c.el.setAttribute('points', c.off);
         } else {
           c.el.setAttribute('fill', s === 2 ? EDGE : c.shade);
           c.el.setAttribute('stroke', 'none');
+          c.el.setAttribute('points', c.on);
         }
       }
     }
