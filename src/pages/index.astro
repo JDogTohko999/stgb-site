@@ -125,7 +125,7 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
 
   <footer class="footer">
     <div class="wrap">
-      <p>A program by <a href={site.hostUrl}><T text={site.hostName} /></a></p>
+      <p>{site.hostLabel} {site.hostUrl && site.hostUrl !== '#' ? <a href={site.hostUrl}><T text={site.hostName} /></a> : <T text={site.hostName} />}</p>
       <p><a href={`mailto:${site.contactEmail}`}><T text={site.contactEmail} /></a></p>
     </div>
   </footer>
