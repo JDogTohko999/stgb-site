@@ -44,7 +44,7 @@
     let live: Cell[] = [];
     let W = 0, H = 0, heroH = 0, R = 13, w = 0;
     let base = 0, amp = 0, solidEnd = 0, narrow = false;
-    let t = 1, last = 0, onScreen = true;
+    let t = 0, last = 0, onScreen = true; // start the sweep from the left as soon as the page opens
 
     const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
     const mix = (a: number[], b: number[], u: number) => a.map((v, k) => v + (b[k] - v) * u);
