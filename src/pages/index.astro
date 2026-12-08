@@ -81,13 +81,15 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
       </section>
       <section id="program" class="cell cell-left panel panel-plum c3">
         <h2>Program</h2>
-        {program.weeks.map((w) => (
-          <article class="week">
-            <p class="week-dates">{w.label}, {w.dates}</p>
-            <h3>{w.title}</h3>
-            <p>{w.summary}</p>
-          </article>
-        ))}
+        <div class="weeks">
+          {program.weeks.map((w) => (
+            <article class="week">
+              <p class="week-when"><span class="week-n">{w.label}</span> <span class="week-dates">{w.dates}</span></p>
+              <h3>{w.title}</h3>
+              <p>{w.summary}</p>
+            </article>
+          ))}
+        </div>
       </section>
       <section id="apply" class="cell cell-right panel panel-lilac c4">
         <h2 class="sr-only">{site.applyTitle}</h2>
