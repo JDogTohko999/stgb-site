@@ -641,6 +641,27 @@ a.pr-pair { outline: none; }
   .pr-pair { left: 0; top: calc(var(--mr) * var(--ph)); }
 }
 
+/* Pairs, nested (/people-pairs-nest): every second row sits half a cell to the
+   right and rises, so its hexagons nestle into the notches of the row above with the
+   same gap (--pg) along the slanted edges as between pairs. --rs is the row step:
+   0.866 of a cell's width, plus the gap measured across a slanted edge. --n is 1
+   when a block has more than one row, for the extra half cell of width. */
+.pr-nest { --w: min(140px, calc((100cqw - 2 * var(--gutter)) / 10.1)); --rs: calc(var(--w) * 0.866 + var(--pg) * 1.155); }
+.pr-nest .pr-group { --n: var(--dn); --o: var(--do); --r: var(--dr); --c: var(--dc); }
+.pr-nest .pr-block, .pr-nest .pg-speakers .pr-title, .pr-nest .pg-speakers .pr-todo { width: calc(var(--cols) * var(--pw) - var(--pg) + var(--n) * var(--w) / 2); }
+.pr-nest .pr-block { height: calc((var(--rows) - 1) * var(--rs) + var(--H)); }
+.pr-nest .pr-pair { left: calc(var(--dc) * var(--pw) + var(--do) * var(--w) / 2); top: calc(var(--dr) * var(--rs)); }
+@media (min-width: 760px) and (max-width: 1199px) {
+  .pr-nest { --w: min(140px, calc((100cqw - 2 * var(--gutter)) / 7.4)); }
+  .pr-nest .pr-group { --n: var(--tn); }
+  .pr-nest .pr-pair { left: calc(var(--tc) * var(--pw) + var(--to) * var(--w) / 2); top: calc(var(--tr) * var(--rs)); }
+}
+@media (max-width: 759px) {
+  .pr-nest { --w: min(140px, calc((100cqw - 2.5rem) / 2.55)); }
+  .pr-nest .pr-group { --n: var(--mn); }
+  .pr-nest .pr-pair { left: calc(var(--mo) * var(--w) / 2); top: calc(var(--mr) * var(--rs)); }
+}
+
 /* FAQ: the foot of the page. The dark hexagons grow in behind the last People row
    (the portraits sit on top of them) and through the top of this section
    (HexField.astro). They are packed solid a little before the heading, so the

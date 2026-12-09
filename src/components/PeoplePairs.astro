@@ -12,7 +12,9 @@
 import T from './Todo.astro';
 import PersonText from './PersonText.astro';
 import { withPlaces } from '../scripts/people-places';
-const { groups } = Astro.props;
+// nest: every second row moves half a cell to the right and up, so its hexagons sit
+// in the notches of the row above (preview at /people-pairs-nest).
+const { groups, nest = false } = Astro.props;
 
 // Pairs per row: desktop, then tablet. A phone always has one.
 const PER = { speakers: [4, 3], teachers: [2, 2], organizers: [2, 2] };
@@ -22,13 +24,13 @@ const blocks = withPlaces(groups, ['speakers', 'teachers', 'organizers']).map((b
   const [dp, tp] = PER[b.g.id] ?? [2, 2];
   return { ...b, d: shape(dp), t: shape(tp), m: shape(1), dp, tp };
 });
-const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)}`;
+const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)};--${p}o:${Math.floor(k / per) % 2}`;
 ---
-<section id="people" class="people people-pairs">
+<section id="people" class:list={['people people-pairs', { 'pr-nest': nest }]}>
   <h2>People</h2>
   <div class="pr-groups">
     {blocks.map((b) => (
-      <div class={`pr-group pg-${b.g.id} g-${b.g.id}`} style={`--dw:${b.d.w};--dh:${b.d.rows};--tw:${b.t.w};--th:${b.t.rows};--mw:${b.m.w};--mh:${b.m.rows}`}>
+      <div class={`pr-group pg-${b.g.id} g-${b.g.id}`} style={`--dw:${b.d.w};--dh:${b.d.rows};--dn:${b.d.rows > 1 ? 1 : 0};--tw:${b.t.w};--th:${b.t.rows};--tn:${b.t.rows > 1 ? 1 : 0};--mw:${b.m.w};--mh:${b.m.rows};--mn:${b.m.rows > 1 ? 1 : 0}`}>
         <h3 class="pr-title">{b.g.title}</h3>
         {b.showTodo && <p class="people-todo pr-todo"><T text={b.g.todo} /></p>}
         <div class="pr-block">
