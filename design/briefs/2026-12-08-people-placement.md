@@ -1,6 +1,6 @@
 # People placement: three more options (Dec 8)
 
-Strips and Frames were also built, then dropped on Dec 9; they are in git history. Pairs has since changed: each pair is now one joined double hexagon in straight rows, with no half-cell offset.
+Strips and Frames were also built, then dropped on Dec 9; they are in git history. Pairs has since changed: each pair is now one joined double hexagon in straight rows, with no half-cell offset. Later on Dec 9 the rows were nested (every second row half a cell over, rows nestling with an even gap), and that is now the only Pairs layout.
 
 Jason asked for People layouts with more tasteful, dynamic hexagon placement, where the group (organizer, teacher or advisor, speaker) is obvious, name and bio sit where the eye expects them, everything is visible without hover where possible, and mobile is solid.
 
