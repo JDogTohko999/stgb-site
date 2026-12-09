@@ -421,7 +421,10 @@ a:hover { text-decoration-thickness: 2px; }
 .nm .last { display: none; }
 .chev { display: inline-block; width: 0.62em; height: 0.42em; margin-left: 0.3em; vertical-align: 0.12em; fill: none; stroke: var(--berry); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.28s ease; }
 .org { max-width: 76%; margin-top: 0.35em; font-size: max(12px, calc(var(--w) * 0.074)); line-height: 1.25; text-align: center; color: var(--gray); opacity: 0; transition: opacity 0.2s ease; }
-.rperson:not(.empty):is(:hover, :focus-visible, .open) .plate { height: 58%; }
+/* Open, the plate grows only as tall as its words, with the same room above the
+   name as below the last line (--pad). */
+.rperson { interpolate-size: allow-keywords; --pad: calc(var(--w) * 0.07); }
+.rperson:not(.empty):is(:hover, :focus-visible, .open) .plate { height: auto; padding-top: var(--pad); padding-bottom: var(--pad); }
 .rperson:not(.empty):is(:hover, :focus-visible, .open) .nm .last { display: inline; }
 .rperson:not(.empty):is(:hover, :focus-visible, .open) .chev { transform: rotate(180deg); }
 .rperson:not(.empty):is(:hover, :focus-visible, .open) .org { opacity: 1; transition-delay: 0.1s; }
@@ -472,7 +475,7 @@ a.rperson { cursor: pointer; }
 .people-comb .rperson .face img { height: 80%; }
 .people-comb .rperson.empty .face { background: var(--paper) var(--silhouette) center 50% / 40% no-repeat; }
 .people-comb .plate { height: 26%; padding-top: calc(var(--W) * 0.025); }
-.people-comb .rperson:not(.empty):is(:hover, :focus-visible, .open) .plate { height: 56%; }
+.people-comb .rperson { --pad: calc(var(--W) * 0.07); }
 .cbtodo { position: absolute; left: calc((var(--x) + 9) * var(--cd) / 2 + var(--W) / 2); top: calc((var(--r) - 1) * var(--p) + var(--H) + 0.9rem); transform: translateX(-50%); margin: 0; width: max-content; font-size: 15px; line-height: 1.3; }
 
 /* People, slanted (PeopleSlant.astro; "peopleLayout": "slant"). Every row steps
