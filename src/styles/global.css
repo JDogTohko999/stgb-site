@@ -603,7 +603,9 @@ a.pr-pair { outline: none; }
   --pt-bio: max(12px, calc(var(--w) * 0.088));
 }
 .people-pairs h2 { text-align: center; margin-bottom: 1.6rem; }
-.pr-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.6rem calc(var(--w) * 0.8); }
+/* Teachers and advisors and Organizers share the row under Speakers, set the same
+   pair gap apart, so the two blocks together are as wide as four speaker pairs. */
+.pr-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.6rem var(--pg); }
 .people-pairs .pr-group { --cols: var(--dw); --rows: var(--dh); order: 0; flex-basis: auto; display: flex; flex-direction: column; align-items: center; }
 .people-pairs .pr-group.pg-speakers { flex-basis: 100%; }
 .people-pairs .pr-title { align-self: stretch; width: auto; margin: 0 0 0.15rem; font-size: 1.55rem; line-height: 1.2; color: var(--gc); text-align: left; }
