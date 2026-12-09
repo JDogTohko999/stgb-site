@@ -1,5 +1,5 @@
 [
   { "id": "teachers", "title": "Teachers and advisors", "place": "side", "placeholders": 3, "todo": "TODO: confirm teachers and advisors" },
-  { "id": "organizers", "title": "Organizers and TAs", "place": "side", "placeholders": 5, "todo": "TODO: confirm organizers and TAs" },
+  { "id": "organizers", "title": "Organizers", "place": "side", "placeholders": 5, "todo": "TODO: confirm organizers" },
   { "id": "speakers", "title": "Speakers", "place": "wide", "placeholders": 4, "todo": "TODO: confirm speakers" }
 ]

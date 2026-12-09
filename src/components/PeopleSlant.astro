@@ -1,25 +1,30 @@
 ---
-// People as three slanted columns: Teachers, Speakers, Organizers, left to right.
+// People as three slanted columns: Organizers, Teachers, Speakers, left to right.
 // Every row steps left by one shear (row pitch * tan 30), so each column's left
 // edge is a 60 degree line, parallel to the slanted edges of the big hexagons
 // above. All columns share one row grid and end on the same bottom row; a short
 // column starts lower, so the tops rise from left to right.
 // One of the People layouts; site.json "peopleLayout" picks which (see index.astro).
 //
-// Each person shows their photo and full name; hover or focus adds a line of
-// background under the name. A person with a "url" is a link (new tab). The
+// Each person shows their photo (a flat-top hexagon, one side parallel to the
+// column's slanted line), full name, and their background line in italics under it. A person with a "url" is a link (new tab). The
 // wake-up wave is in src/scripts/people-wake.ts. On a phone the columns stack
 // and stand upright.
 import T from './Todo.astro';
 const { groups } = Astro.props;
 
-const ORDER = ['teachers', 'speakers', 'organizers'];
+const ORDER = ['organizers', 'teachers', 'speakers'];
+// Places each column keeps open in this layout, whatever "placeholders" says in
+// people-groups.json (that number is for the other layouts). Organizers show only
+// the people listed. More people than this simply add rows (see global.css).
+const MIN = { organizers: 0, teachers: 4, speakers: 6 };
 const cols = ORDER.map((id) => groups.find((g) => g.id === id))
   .filter(Boolean)
   .map((g) => {
-    const n = Math.max(g.placeholders, g.members.length);
+    const min = MIN[g.id] ?? g.placeholders;
+    const n = Math.max(min, g.members.length);
     const places = Array.from({ length: n }, (_, i) => g.members[i] ?? null);
-    const showTodo = g.members.length < g.placeholders || g.members.some((p) => p.placeholder);
+    const showTodo = g.members.length < min || g.members.some((p) => p.placeholder);
     return { g, n, places, showTodo };
   });
 // Rows run 0 .. NB - 1; a column with n people starts at row NB - n.
