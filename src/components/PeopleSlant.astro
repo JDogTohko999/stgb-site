@@ -14,6 +14,12 @@ import T from './Todo.astro';
 const { groups } = Astro.props;
 
 const ORDER = ['organizers', 'teachers', 'speakers'];
+// A background line like "MAIA exec, prev @ Generator Residency" shows as two
+// lines: where they are now, then the "prev" part under it.
+const orgLines = (org) => {
+  const m = org.match(/^(.*?),\s*(prev\b.*)$/i);
+  return m ? [m[1], m[2]] : [org];
+};
 // Places each column keeps open in this layout, whatever "placeholders" says in
 // people-groups.json (that number is for the other layouts). Organizers show only
 // the people listed. More people than this simply add rows (see global.css).
@@ -45,7 +51,7 @@ const NB = Math.max(...cols.map((c) => c.n));
               const inner = (
                 <>
                   <span class="face">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
-                  <span class="sd-text"><span class="nm">{p.name}</span><span class="org">{p.org ? p.org : <T text="TODO: organization or background" />}</span></span>
+                  <span class="sd-text"><span class="nm">{p.name}</span><span class="org">{p.org ? orgLines(p.org).map((l) => <span class="ln">{l}</span>) : <T text="TODO: organization or background" />}</span></span>
                 </>
               );
               return (

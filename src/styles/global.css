@@ -526,7 +526,8 @@ a.sd-hit { cursor: pointer; }
 .sdperson.empty .face::before { content: ''; position: absolute; inset: 2px; background: var(--paper) var(--silhouette) center 60% / 52% no-repeat; clip-path: var(--hex-flat); }
 .sd-text { position: relative; text-align: left; }
 .sdperson .nm { font-size: max(16px, calc(22 * var(--u))); line-height: 1.2; white-space: nowrap; }
-.sdperson .org { display: block; opacity: 1; margin-top: 2px; font-size: max(13px, calc(15 * var(--u))); font-style: italic; line-height: 1.25; color: var(--gray); width: max-content; max-width: 11em; text-align: left; }
+.sdperson .org { display: block; opacity: 1; margin-top: 2px; font-size: max(13px, calc(15 * var(--u))); font-style: italic; line-height: 1.25; color: var(--gray); width: max-content; max-width: 12em; text-align: left; }
+.sdperson .org .ln { display: block; }
 .sd-hit:focus-visible .nm { text-decoration: underline; text-decoration-color: var(--pink); }
 .sd-todo { position: absolute; margin: 0; width: max-content; white-space: nowrap; font-size: max(13px, calc(15.2 * var(--u))); line-height: 1.7; top: calc(var(--yc0) + (var(--i) - var(--kk)) * var(--P) - 13 * var(--u)); left: calc(-1 * var(--i) * var(--s)); }
 
