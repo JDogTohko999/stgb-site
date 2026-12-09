@@ -4,7 +4,7 @@
 // One of the People layouts; site.json "peopleLayout" picks which (see index.astro).
 //
 // A cell sits at a half-column x and a row r:
-//   left = (x + 7) * cd / 2, top = r * p, where cd = cell width + gap, p = cd * sin 60
+//   left = (x + 9) * cd / 2, top = r * p, where cd = cell width + gap, p = cd * sin 60
 // so neighbours differ by (x +- 2, r) or (x +- 1, r +- 1). On a phone each cluster
 // gets its own box (it starts at its own smallest x and r) and they stack.
 //
@@ -17,11 +17,15 @@ const { groups } = Astro.props;
 
 // Each group: its title cell, then the places for its people in people.json order.
 // Empty places take the slots that are left.
+// The grid is ten cells wide (x runs -9 .. 9), so Speakers has room for eight.
 const LAYOUT = {
-  teachers: { title: [-3, 0], slots: [[-5, 0], [-6, 1], [-4, 1]] },
-  speakers: { title: [3, 0], slots: [[5, 0], [7, 0], [4, 1], [6, 1]] },
+  teachers: { title: [-4, 0], slots: [[-6, 0], [-5, 1], [-3, 1], [-7, 1], [-8, 0], [-9, 1]] },
+  speakers: { title: [4, 0], slots: [[6, 0], [5, 1], [3, 1], [7, 1], [8, 0], [9, 1], [6, 2], [8, 2]] },
   organizers: { title: [0, 1], slots: [[-1, 2], [1, 2], [-2, 3], [0, 3], [2, 3]] },
 };
+// Places each cluster keeps open in this layout, whatever "placeholders" says in
+// people-groups.json; a group not listed here uses that number.
+const MIN = { teachers: 4, speakers: 8 };
 const ORDER = ['teachers', 'speakers', 'organizers'];
 const split = (name) => {
   const i = name.indexOf(' ');
@@ -32,7 +36,8 @@ const clusters = ORDER.map((id) => groups.find((g) => g.id === id))
   .filter((g) => g && LAYOUT[g.id])
   .map((g) => {
     const L = LAYOUT[g.id];
-    const n = Math.min(L.slots.length, Math.max(g.placeholders, g.members.length));
+    const min = MIN[g.id] ?? g.placeholders;
+    const n = Math.min(L.slots.length, Math.max(min, g.members.length));
     const cells = [];
     for (let i = 0; i < n; i++) cells.push({ x: L.slots[i][0], r: L.slots[i][1], p: g.members[i] });
     const all = [L.title, ...cells.map((c) => [c.x, c.r])];
@@ -41,7 +46,7 @@ const clusters = ORDER.map((id) => groups.find((g) => g.id === id))
     // The TODO line goes under the cluster's lowest row, centred on the cells there.
     const low = cells.filter((c) => c.r === Math.max(...all.map((a) => a[1])));
     const tx = low.length ? (Math.min(...low.map((c) => c.x)) + Math.max(...low.map((c) => c.x))) / 2 : L.title[0];
-    const showTodo = g.members.length < g.placeholders || g.members.some((p) => p.placeholder);
+    const showTodo = g.members.length < min || g.members.some((p) => p.placeholder);
     return { g, L, cells, gx, gr, gw, gh, tx, ty: gr + gh + 1, showTodo };
   });
 ---

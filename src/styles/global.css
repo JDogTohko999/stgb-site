@@ -452,15 +452,15 @@ a.rperson { cursor: pointer; }
   padding: 0 var(--gutter) 9rem;
   scroll-margin-top: 5rem;
   --g6: 6px;
-  --W: min(158px, calc((100cqw - 2 * var(--gutter) + var(--g6)) / 8 - var(--g6)));
+  --W: min(128px, calc((100cqw - 2 * var(--gutter) + var(--g6)) / 10 - var(--g6)));
   --cd: calc(var(--W) + var(--g6));
   --H: calc(var(--W) * 1.1547);
   --p: calc(var(--cd) * 0.866);
 }
-.comb { position: relative; width: calc(var(--cd) * 8 - var(--g6)); height: calc(var(--p) * 4 + var(--H) * 0.25 + 2.4rem); margin: 0 auto; }
+.comb { position: relative; width: calc(var(--cd) * 10 - var(--g6)); height: calc(var(--p) * 4 + var(--H) * 0.25 + 2.4rem); margin: 0 auto; }
 .people-comb h2 { position: absolute; left: 50%; top: calc(var(--H) / 2); transform: translate(-50%, -56%); margin: 0; width: max-content; line-height: 1; }
 .people-comb .cb {
-  position: absolute; left: calc((var(--x) + 7) * var(--cd) / 2); top: calc(var(--r) * var(--p));
+  position: absolute; left: calc((var(--x) + 9) * var(--cd) / 2); top: calc(var(--r) * var(--p));
   width: var(--W); height: var(--H); margin: 0; clip-path: var(--hex);
   display: flex; flex-direction: column; align-items: center; text-decoration: none; outline: none;
 }
@@ -473,7 +473,7 @@ a.rperson { cursor: pointer; }
 .people-comb .rperson.empty .face { background: var(--paper) var(--silhouette) center 50% / 40% no-repeat; }
 .people-comb .plate { height: 26%; padding-top: calc(var(--W) * 0.025); }
 .people-comb .rperson:not(.empty):is(:hover, :focus-visible, .open) .plate { height: 56%; }
-.cbtodo { position: absolute; left: calc((var(--x) + 7) * var(--cd) / 2 + var(--W) / 2); top: calc((var(--r) - 1) * var(--p) + var(--H) + 0.9rem); transform: translateX(-50%); margin: 0; width: max-content; font-size: 15px; line-height: 1.3; }
+.cbtodo { position: absolute; left: calc((var(--x) + 9) * var(--cd) / 2 + var(--W) / 2); top: calc((var(--r) - 1) * var(--p) + var(--H) + 0.9rem); transform: translateX(-50%); margin: 0; width: max-content; font-size: 15px; line-height: 1.3; }
 
 /* People, slanted (PeopleSlant.astro; "peopleLayout": "slant"). Every row steps
    left by --s = row pitch * tan 30, so each column's left edge runs at 60 degrees,
@@ -551,9 +551,10 @@ a.sd-hit { cursor: pointer; }
   .people-rosette h2 { position: static; transform: none; margin-bottom: -0.6rem; }
   .rflower { position: relative; left: auto; top: auto; }
   /* Clusters: each cluster gets its own box and they stack. */
-  .people-comb { margin-top: 3rem; --W: min(132px, calc((100cqw - 2.5rem + 6px) / 3 - 6px)); }
+  .people-comb { margin-top: 3rem; --W: min(132px, calc((100cqw - 2.5rem + 6px) / 4 - 6px)); }
   .comb { width: auto; height: auto; display: flex; flex-direction: column; align-items: center; gap: 2.4rem; }
   .people-comb h2 { position: static; transform: none; }
+  .people-comb .cbgroup { flex-basis: auto; }
   .cbgroup { position: relative; width: calc((var(--gw) + 2) * var(--cd) / 2 - var(--g6)); height: calc(var(--gh) * var(--p) + var(--H) + 2.2rem); }
   .people-comb .cb, .cbtodo { left: calc((var(--x) - var(--gx)) * var(--cd) / 2); top: calc((var(--r) - var(--gr)) * var(--p)); }
   .cbtodo { left: calc((var(--x) - var(--gx)) * var(--cd) / 2 + var(--W) / 2); top: calc((var(--r) - var(--gr) - 1) * var(--p) + var(--H) + 0.7rem); }
