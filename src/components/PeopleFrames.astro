@@ -1,0 +1,64 @@
+---
+// People in frames: each group sits inside one large outlined pointy-top hexagon,
+// drawn in the group's color, like the four big section hexagons above. Inside, the
+// people stand in rows that widen and narrow with the frame (for 8 speakers: 3, 2,
+// 3), each a small hexagon with the name and bio under it. Teachers and advisors on
+// the left, Organizers in the middle, Speakers on the right; a tablet puts Speakers
+// on a row of their own, a phone stacks the three frames.
+// One of the People layouts; site.json "peopleLayout" picks which (see index.astro).
+// Places per group: src/scripts/people-places.ts. Wake-up: src/scripts/people-wake.ts.
+import T from './Todo.astro';
+import PersonText from './PersonText.astro';
+import { withPlaces } from '../scripts/people-places';
+const { groups } = Astro.props;
+
+// People per row inside a frame, by how many places the group has. Past 10 the
+// rows run 3, 4, 3, 4... and the frame grows taller.
+const ROWS = { 1: [1], 2: [2], 3: [2, 1], 4: [1, 2, 1], 5: [2, 1, 2], 6: [2, 3, 1], 7: [2, 3, 2], 8: [3, 2, 3], 9: [2, 3, 2, 2], 10: [3, 4, 3] };
+const rowsFor = (n) => {
+  if (ROWS[n]) return ROWS[n];
+  const out = [];
+  for (let i = 0, left = n; left > 0; i++) { const k = Math.min(left, i % 2 ? 4 : 3); out.push(k); left -= k; }
+  return out;
+};
+const blocks = withPlaces(groups, ['teachers', 'organizers', 'speakers']).map((b) => {
+  const rows = rowsFor(b.places.length);
+  let k = 0;
+  return { ...b, cols: Math.max(...rows), rows: rows.map((m) => b.places.slice(k, (k += m))) };
+});
+---
+<section id="people" class="people people-frames">
+  <h2>People</h2>
+  <div class="fr-frames">
+    {blocks.map((b) => (
+      <div class={`fr-frame pg-${b.g.id} g-${b.g.id}`} style={`--cols:${b.cols}`}>
+        <svg class="fr-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="50,0.6 99.4,25 99.4,75 50,99.4 0.6,75 0.6,25" vector-effect="non-scaling-stroke" /></svg>
+        <div class="fr-in">
+          <h3 class="fr-title">{b.g.title}</h3>
+          {b.showTodo && <p class="people-todo fr-todo"><T text={b.g.todo} /></p>}
+          {b.rows.map((row) => (
+            <div class="fr-row">
+              {row.map((p) => {
+                if (!p) return <div class="fr-person wk empty" aria-hidden="true"><span class="fr-hx"></span></div>;
+                const inner = (
+                  <>
+                    <span class="fr-hx"><img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} /></span>
+                    <span class="fr-tx"><PersonText p={p} /></span>
+                  </>
+                );
+                return p.url
+                  ? <a class="fr-person wk" href={p.url} target="_blank" rel="noopener">{inner}</a>
+                  : <div class="fr-person wk">{inner}</div>;
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { wake } from '../scripts/people-wake';
+  wake(document.querySelector<HTMLElement>('.people-frames'));
+</script>

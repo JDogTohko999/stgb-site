@@ -1,0 +1,61 @@
+---
+// People as pairs: each person is two pointy-top hexagons that share a vertical
+// edge, the photo and, beside it, a hexagon in the group's color with the name and
+// bio. Pairs sit in brick rows, every second row half a cell to the right, so a
+// group is one small honeycomb. The cell color tells the group even before the
+// title does. Speakers sit on top; Teachers and advisors and Organizers side by
+// side below. On a tablet the groups stack; on a phone each pair is a row of its
+// own, still offset half a cell from the one above.
+// One of the People layouts; site.json "peopleLayout" picks which (see index.astro).
+// Places per group: src/scripts/people-places.ts. Wake-up: src/scripts/people-wake.ts.
+import T from './Todo.astro';
+import PersonText from './PersonText.astro';
+import { withPlaces } from '../scripts/people-places';
+const { groups } = Astro.props;
+
+// Pairs per row: desktop, then tablet. A phone always has one.
+const PER = { speakers: [4, 3], teachers: [2, 2], organizers: [2, 2] };
+const blocks = withPlaces(groups, ['speakers', 'teachers', 'organizers']).map((b) => {
+  const n = b.places.length;
+  const shape = (per) => {
+    const rows = Math.ceil(n / per);
+    return { w: Math.min(per, n) * 2 + (rows > 1 ? 0.5 : 0), rows };
+  };
+  const [dp, tp] = PER[b.g.id] ?? [2, 2];
+  return { ...b, d: shape(dp), t: shape(tp), m: shape(1), dp, tp };
+});
+const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)};--${p}o:${Math.floor(k / per) % 2}`;
+---
+<section id="people" class="people people-pairs">
+  <h2>People</h2>
+  <div class="pr-groups">
+    {blocks.map((b) => (
+      <div class={`pr-group pg-${b.g.id} g-${b.g.id}`} style={`--dw:${b.d.w};--dh:${b.d.rows};--tw:${b.t.w};--th:${b.t.rows};--mw:${b.m.w};--mh:${b.m.rows}`}>
+        <h3 class="pr-title">{b.g.title}</h3>
+        {b.showTodo && <p class="people-todo pr-todo"><T text={b.g.todo} /></p>}
+        <div class="pr-block">
+          {b.places.map((p, k) => {
+            const style = [pos(k, b.dp, 'd'), pos(k, b.tp, 't'), pos(k, 1, 'm')].join(';');
+            if (!p) return (
+              <div class="pr-pair wk empty" style={style} aria-hidden="true"><span class="pr-photo"></span><span class="pr-text"></span></div>
+            );
+            const inner = (
+              <>
+                <span class="pr-photo"><img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} /></span>
+                <span class="pr-text"><span class="pr-words"><PersonText p={p} /></span></span>
+              </>
+            );
+            return p.url
+              ? <a class="pr-pair wk" style={style} href={p.url} target="_blank" rel="noopener">{inner}</a>
+              : <div class="pr-pair wk" style={style}>{inner}</div>;
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { wake } from '../scripts/people-wake';
+  wake(document.querySelector<HTMLElement>('.people-pairs'));
+</script>

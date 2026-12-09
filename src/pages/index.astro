@@ -6,6 +6,9 @@ import PeopleGroup from '../components/PeopleGroup.astro';
 import PeopleRosette from '../components/PeopleRosette.astro';
 import PeopleComb from '../components/PeopleComb.astro';
 import PeopleSlant from '../components/PeopleSlant.astro';
+import PeopleStrips from '../components/PeopleStrips.astro';
+import PeoplePairs from '../components/PeoplePairs.astro';
+import PeopleFrames from '../components/PeopleFrames.astro';
 import T from '../components/Todo.astro';
 import site from '../content/site.json';
 import who from '../content/who.json';
@@ -100,7 +103,7 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
         </ol>
         <a class="btn apply-btn" href={site.applyUrl}>{site.applyTitle}</a>
       </section>
-      {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : peopleLayout === 'comb' ? <PeopleComb groups={peopleGroups} /> : peopleLayout === 'slant' ? <PeopleSlant groups={peopleGroups} /> : (
+      {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : peopleLayout === 'comb' ? <PeopleComb groups={peopleGroups} /> : peopleLayout === 'slant' ? <PeopleSlant groups={peopleGroups} /> : peopleLayout === 'strips' ? <PeopleStrips groups={peopleGroups} /> : peopleLayout === 'pairs' ? <PeoplePairs groups={peopleGroups} /> : peopleLayout === 'frames' ? <PeopleFrames groups={peopleGroups} /> : (
         <section id="people" class="people people-side">
           <h2>People</h2>
           {peopleGroups.map((g) => <PeopleGroup group={g} />)}

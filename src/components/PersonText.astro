@@ -1,0 +1,9 @@
+---
+// Name, then the background line in italics under it (the "prev" part on its own
+// line). Used by the Strips, Pairs and Frames People layouts.
+import T from './Todo.astro';
+import { orgLines } from '../scripts/people-places';
+const { p } = Astro.props;
+---
+<span class="pt-name">{p.name}</span>
+<span class="pt-bio">{p.org ? orgLines(p.org).map((l) => <span class="pt-ln">{l}</span>) : <T text="TODO: organization or background" />}</span>
