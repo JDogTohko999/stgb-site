@@ -101,7 +101,7 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
         </ol>
         <a class="btn apply-btn" href={site.applyUrl}>{site.applyTitle}</a>
       </section>
-      {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : peopleLayout === 'comb' ? <PeopleComb groups={peopleGroups} /> : peopleLayout === 'slant' ? <PeopleSlant groups={peopleGroups} /> : peopleLayout === 'pairs' ? <PeoplePairs groups={peopleGroups} /> : peopleLayout === 'pairs-nest' ? <PeoplePairs groups={peopleGroups} nest /> : (
+      {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : peopleLayout === 'comb' ? <PeopleComb groups={peopleGroups} /> : peopleLayout === 'slant' ? <PeopleSlant groups={peopleGroups} /> : peopleLayout === 'pairs' ? <PeoplePairs groups={peopleGroups} /> : (
         <section id="people" class="people people-side">
           <h2>People</h2>
           {peopleGroups.map((g) => <PeopleGroup group={g} />)}

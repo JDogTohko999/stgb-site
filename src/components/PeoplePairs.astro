@@ -1,9 +1,8 @@
 ---
 // People as pairs: each person is two pointy-top hexagons joined along a vertical
 // edge with no gap, the photo on the left and, on its right, a hexagon in the
-// group's color with the name and bio, so the two read as one shape. Pairs sit in
-// straight rows with a clear gap all round, so a bio never touches anyone else's
-// face. The cell color tells the group even before the
+// group's color with the name and bio, so the two read as one shape, with a clear
+// gap all round between pairs. The cell color tells the group even before the
 // title does. Speakers sit on top; Teachers and advisors and Organizers side by
 // side below. On a tablet the groups stack; on a phone each pair is a row of its
 // own.
@@ -12,9 +11,9 @@
 import T from './Todo.astro';
 import PersonText from './PersonText.astro';
 import { withPlaces } from '../scripts/people-places';
-// nest: every second row moves half a cell to the right and up, so its hexagons sit
-// in the notches of the row above (preview at /people-pairs-nest).
-const { groups, nest = false } = Astro.props;
+// Every second row moves half a cell to the right and up, so its hexagons sit in
+// the notches of the row above (the pr-nest rules in global.css).
+const { groups } = Astro.props;
 
 // Pairs per row: desktop, then tablet. A phone always has one.
 const PER = { speakers: [4, 3], teachers: [2, 2], organizers: [2, 2] };
@@ -26,7 +25,7 @@ const blocks = withPlaces(groups, ['speakers', 'teachers', 'organizers']).map((b
 });
 const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)};--${p}o:${Math.floor(k / per) % 2}`;
 ---
-<section id="people" class:list={['people people-pairs', { 'pr-nest': nest }]}>
+<section id="people" class="people people-pairs pr-nest">
   <h2>People</h2>
   <div class="pr-groups">
     {blocks.map((b) => (

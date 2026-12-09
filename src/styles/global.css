@@ -647,7 +647,7 @@ a.pr-pair { outline: none; }
   .pr-pair { left: 0; top: calc(var(--mr) * var(--ph)); }
 }
 
-/* Pairs, nested (/people-pairs-nest): every second row sits half a cell to the
+/* Pairs, nested rows (always on; PeoplePairs.astro sets pr-nest): every second row sits half a cell to the
    right and rises, so its hexagons nestle into the notches of the row above with the
    same gap (--pg) along the slanted edges as between pairs. --rs is the row step:
    0.866 of a cell's width, plus the gap measured across a slanted edge. --n is 1
