@@ -609,7 +609,10 @@ a.pr-pair { outline: none; }
 .people-pairs .pr-group { --cols: var(--dw); --rows: var(--dh); order: 0; flex-basis: auto; display: flex; flex-direction: column; align-items: center; }
 .people-pairs .pr-group.pg-speakers { flex-basis: 100%; }
 .people-pairs .pr-title { align-self: stretch; width: auto; margin: 0 0 0.15rem; font-size: 1.55rem; line-height: 1.2; color: var(--gc); text-align: left; }
-.people-pairs .pr-todo { align-self: stretch; width: auto; margin: 0 0 0.7rem; text-align: left; font-size: 0.95rem; }
+.people-pairs .pr-todo { align-self: stretch; width: auto; margin: 0 0 0.7rem; text-align: left; font-size: 0.95rem; height: 1.35rem; line-height: 1.35rem; white-space: nowrap; }
+/* A group with no TODO line keeps its room, so blocks side by side start their
+   hexagons at the same height. */
+.people-pairs .pr-group:not(:has(.pr-todo)) .pr-title { margin-bottom: calc(0.15rem + 1.35rem + 0.7rem); }
 .pg-speakers .pr-title, .pg-speakers .pr-todo { width: calc(var(--cols) * var(--pw) - var(--pg)); margin-inline: auto; }
 .pr-block { position: relative; width: calc(var(--cols) * var(--pw) - var(--pg)); height: calc(var(--rows) * var(--ph) - var(--pg)); }
 .pr-pair { position: absolute; left: calc(var(--dc) * var(--pw)); top: calc(var(--dr) * var(--ph)); width: calc(2 * var(--w)); height: var(--H); color: var(--plum); text-decoration: none; }
