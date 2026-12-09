@@ -571,7 +571,7 @@ a.sd-hit { cursor: pointer; }
   .sd-col::before { transform: none; height: calc(var(--yb) - var(--ya)); }
 }
 
-/* The newer People layouts (Strips, Pairs, Frames) share these: one color per group,
+/* The pairs People layout uses these: one color per group,
    taken from the palette (plum for organizers, berry for speakers, pink for teachers
    and advisors), and the name with its bio in italics under it (PersonText.astro). */
 .g-organizers { --gc: var(--plum); }
@@ -580,57 +580,8 @@ a.sd-hit { cursor: pointer; }
 .pt-name { display: block; font-size: var(--pt-name, 17px); line-height: 1.2; color: var(--plum); }
 .pt-bio { display: block; margin-top: 0.15em; font-size: var(--pt-bio, 13.5px); font-style: italic; line-height: 1.25; color: var(--gray); }
 .pt-ln { display: block; }
-a:is(.st-item, .pr-pair, .fr-person):is(:hover, :focus-visible) .pt-name { text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 0.18em; }
-a:is(.st-item, .pr-pair, .fr-person) { outline: none; }
-
-/* People, strips (PeopleStrips.astro; "peopleLayout": "strips"). Each group is a row
-   of flat-top hexagons that zigzag by half a cell; --P is the step from one cell to
-   the next and --dy the drop of every second cell, so neighbours share a slanted edge
-   with a --gp gap. --th is the room above and below the row for names. */
-.people-strips {
-  justify-self: stretch; align-self: start;
-  margin: calc(var(--hh) * 1.5 + var(--g) + 3.5rem) 0 0;
-  padding: 0 var(--gutter) 9rem;
-  scroll-margin-top: 5rem; text-align: center;
-  --w: min(150px, calc((100cqw - 2 * var(--gutter)) / 7.8));
-  --h: calc(var(--w) * 0.866);
-  --gp: calc(var(--w) * 0.06);
-  --P: calc(var(--w) * 0.75 + var(--gp));
-  --dy: calc((var(--h) + var(--gp)) / 2);
-  --tw: calc(var(--w) * 1.55);
-  --th: 78px;
-  --pt-name: max(15px, calc(var(--w) * 0.118));
-  --pt-bio: max(13px, calc(var(--w) * 0.09));
-}
-.people-strips h2 { margin-bottom: 0.4rem; }
-.st-rows { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; margin: 0 auto; row-gap: 0.9rem; }
-.st-strip { position: relative; width: calc((var(--n) - 1) * var(--P) + var(--w)); height: calc(2 * var(--th) + var(--h) + var(--dy)); }
-.st-item { position: absolute; top: 0; left: calc(var(--i) * var(--P)); width: var(--w); height: 100%; margin: 0; color: var(--plum); text-decoration: none; }
-.people-strips .st-hx { position: absolute; left: 0; top: var(--th); width: var(--w); height: var(--h); margin: 0; clip-path: var(--hex-flat); background: var(--gc); }
-.st-item:nth-child(even) .st-hx { top: calc(var(--th) + var(--dy)); }
-.st-hx img { position: absolute; inset: 3px 3.5px; width: calc(100% - 7px); height: calc(100% - 6px); object-fit: cover; object-position: 50% 25%; clip-path: var(--hex-flat); }
-.st-item.empty .st-hx { background: color-mix(in srgb, var(--gc) 45%, var(--paper)); }
-.st-item.empty .st-hx::after { content: ''; position: absolute; inset: 2px 2.3px; clip-path: var(--hex-flat); background: var(--paper) var(--silhouette) center 58% / 40% no-repeat; }
-.st-title .st-hx { display: flex; align-items: center; justify-content: center; padding: 0 calc(var(--w) * 0.12) 2px; font-size: max(15px, calc(var(--w) * 0.128)); line-height: 1.1; font-weight: 400; color: var(--lavender); text-align: center; text-wrap: balance; }
-.st-tx { position: absolute; left: calc((var(--w) - var(--tw)) / 2); top: 0; width: var(--tw); height: var(--th); margin: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 7px; text-align: center; }
-.st-item:nth-child(even) .st-tx { top: calc(var(--th) + var(--dy) + var(--h)); justify-content: flex-start; padding: 7px 0 0; }
-.st-title .people-todo { font-size: 14px; line-height: 1.3; }
-
-@media (max-width: 759px) {
-  /* Strips on a phone: each strip turns on its side and runs down the page. The
-     hexagons swap sides from one row to the next, as the cells zigzag on wider
-     screens, and each name sits beside its own hexagon, on the open side. */
-  .people-strips { margin-top: 3rem; --w: min(120px, calc((100cqw - 2.5rem) * 0.34)); }
-  .st-rows { flex-direction: column; align-items: stretch; row-gap: 2.6rem; width: auto; max-width: 26rem; margin: 0 auto; }
-  .st-strip { display: flex; flex-direction: column; gap: 0.7rem; width: auto; height: auto; margin: 0; }
-  .st-item { position: relative; left: auto; width: auto; height: auto; display: flex; align-items: center; gap: 1rem; }
-  .st-item:nth-child(even) { flex-direction: row-reverse; }
-  .people-strips .st-hx, .st-item:nth-child(even) .st-hx { position: relative; top: auto; flex: none; }
-  .st-tx, .st-item:nth-child(even) .st-tx { position: static; flex: 1; width: auto; height: auto; padding: 0; align-items: flex-start; text-align: left; }
-  .st-item:nth-child(even) .st-tx { align-items: flex-end; text-align: right; }
-  .st-title { flex-direction: row-reverse; justify-content: flex-end; }
-  .st-title .st-tx { align-items: flex-start; text-align: left; }
-}
+a.pr-pair:is(:hover, :focus-visible) .pt-name { text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 0.18em; }
+a.pr-pair { outline: none; }
 
 /* People, pairs (PeoplePairs.astro; "peopleLayout": "pairs"). Pointy-top cells
    --w wide and --H tall. A pair is the photo and its text cell side by side with no
@@ -686,52 +637,6 @@ a:is(.st-item, .pr-pair, .fr-person) { outline: none; }
   .people-pairs .pr-group { --cols: var(--mw); --rows: var(--mh); }
   .pr-groups { flex-direction: column; align-items: center; }
   .pr-pair { left: 0; top: calc(var(--mr) * var(--ph)); }
-}
-
-/* People, frames (PeopleFrames.astro; "peopleLayout": "frames"). Each group is a
-   tall outlined hexagon (an SVG stretched to the box, the line kept thin) with its
-   people in rows inside. --pw is one person's column: the hexagon (--w wide) and
-   the text under it. The frame's top and bottom quarters are kept clear of text
-   by --pad, since the sides slope in there. */
-.people-frames {
-  justify-self: stretch; align-self: start;
-  margin: calc(var(--hh) * 1.5 + var(--g) + 3.5rem) 0 0;
-  padding: 0 var(--gutter) 9rem;
-  scroll-margin-top: 5rem; text-align: center;
-  --w: min(100px, calc((100cqw - 2 * var(--gutter)) / 15.4));
-  --pw: calc(var(--w) * 1.42);
-  --pt-name: max(15px, calc(var(--w) * 0.15));
-  --pt-bio: max(12.5px, calc(var(--w) * 0.117));
-}
-.people-frames h2 { margin-bottom: 1rem; }
-.fr-frames { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem calc(var(--w) * 0.25); }
-.people-frames .fr-frame { order: 0; flex-basis: auto; position: relative; --fw: max(19rem, calc(var(--cols) * var(--pw) + var(--w) * 1.6)); width: var(--fw); }
-.fr-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.fr-line polygon { fill: color-mix(in srgb, var(--gc) 6%, transparent); stroke: var(--gc); stroke-width: 1.5px; }
-.fr-in { position: relative; padding: calc(var(--fw) * 0.24) calc(var(--w) * 0.8) calc(var(--cols) * var(--pw) * 0.32 + 1rem); display: flex; flex-direction: column; align-items: center; }
-.people-frames .fr-title { width: auto; margin: 0 0 0.1rem; font-size: 1.55rem; line-height: 1.15; color: var(--gc); }
-.people-frames .fr-todo { margin: 0 0 0.4rem; font-size: 0.9rem; }
-.fr-row { display: flex; justify-content: center; margin-top: 0.5rem; }
-.fr-person { width: var(--pw); display: flex; flex-direction: column; align-items: center; color: var(--plum); text-decoration: none; }
-.fr-hx { position: relative; width: var(--w); height: calc(var(--w) * 1.1547); clip-path: var(--hex); background: var(--gc); }
-.fr-hx img { position: absolute; inset: 3.5px 3px; width: calc(100% - 6px); height: calc(100% - 7px); object-fit: cover; object-position: 50% 22%; clip-path: var(--hex); }
-.fr-person.empty .fr-hx { background: color-mix(in srgb, var(--gc) 45%, var(--paper)); }
-.fr-person.empty .fr-hx::after { content: ''; position: absolute; inset: 2.3px 2px; clip-path: var(--hex); background: var(--paper) var(--silhouette) center 58% / 46% no-repeat; }
-.fr-tx { display: block; padding: 0.35rem 0.2rem 0; min-height: 3.6em; }
-
-@media (min-width: 760px) and (max-width: 1279px) {
-  /* Frames on a tablet: Speakers on a row of their own above the other two. */
-  .people-frames { --w: min(112px, calc((100cqw - 2 * var(--gutter)) / 7.4)); }
-  .people-frames .fr-frame.pg-speakers { order: -1; flex-basis: 100%; max-width: calc(var(--cols) * var(--pw) + var(--w) * 1.6); }
-  .fr-frames { justify-content: center; }
-}
-@media (max-width: 759px) {
-  /* Frames on a phone: the three frames stack, Organizers first. */
-  .people-frames { margin-top: 3rem; --w: min(72px, calc((100cqw - 2.5rem) / 6)); --pw: calc(var(--w) * 1.8); }
-  .fr-frames { flex-direction: column; gap: 1rem; }
-  .people-frames .fr-frame.pg-organizers { order: -1; }
-  .people-frames .fr-frame { --fw: min(24rem, 100cqw - 2.5rem); }
-  .fr-in { padding: calc(var(--fw) * 0.24) calc(var(--w) * 0.3) calc(var(--cols) * var(--pw) * 0.3 + 1rem); }
 }
 
 /* FAQ: the foot of the page. The dark hexagons grow in behind the last People row

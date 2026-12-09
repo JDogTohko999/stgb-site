@@ -1,4 +1,4 @@
-// Shared by the newer People layouts (Strips, Pairs, Frames): how many places each
+// Used by the Pairs People layout: how many places each
 // group shows, and how a background line splits.
 
 // Places each group keeps open, whatever "placeholders" says in people-groups.json
