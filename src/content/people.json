@@ -1,9 +1,6 @@
 [
-  { "name": "Roman Ross", "role": "Organizer", "group": "organizers", "photo": "/people/roman-ross.jpg", "org": "", "url": "", "confirmed": true },
-  { "name": "Alice Cai", "role": "", "group": "organizers", "photo": "/people/alice-cai.jpg", "org": "", "url": "", "confirmed": true },
-  { "name": "Jason Chin", "role": "Organizer", "group": "organizers", "photo": "/people/jason-chin.jpg", "org": "", "url": "", "confirmed": true },
-  { "name": "Nikola Jurkovic", "role": "", "group": "speakers", "photo": "/people/nikola-jurkovic.jpg", "org": "TODO: organization or background line", "url": "", "confirmed": true },
-  { "name": "Gwern", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-2.jpg", "org": "", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" },
-  { "name": "Nixon Hanner", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-3.jpg", "org": "", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" },
-  { "name": "Eliezer Yudkowsky", "role": "", "group": "speakers", "photo": "/people/placeholder-speaker-4.jpg", "org": "", "url": "", "confirmed": false, "placeholder": true, "todo": "TODO: stand-in for layout only, replace with a real speaker or delete" }
+  { "name": "Roman Ross", "role": "Organizer", "group": "organizers", "photo": "/people/roman-ross.jpg", "org": "MAIA exec, prev @ Generator Residency", "url": "", "confirmed": true },
+  { "name": "Alice Cai", "role": "", "group": "organizers", "photo": "/people/alice-cai.jpg", "org": "Co-President @ UChicago EA", "url": "", "confirmed": true },
+  { "name": "Jason Chin", "role": "Organizer", "group": "organizers", "photo": "/people/jason-chin.jpg", "org": "MAIA exec, prev founder of VAISI and AISSI", "url": "", "confirmed": true },
+  { "name": "Nikola Jurkovic", "role": "", "group": "speakers", "photo": "/people/nikola-jurkovic.jpg", "org": "Nightingale, prev @ METR and AIST", "url": "", "confirmed": true }
 ]
