@@ -619,7 +619,10 @@ a.pr-pair { outline: none; }
 .pr-photo, .pr-text { position: absolute; top: 0; width: var(--w); height: var(--H); clip-path: var(--hex); }
 .pr-photo { left: 0; background: var(--gc); }
 .pr-photo img { position: absolute; inset: 3.5px 3px; width: calc(100% - 6px); height: calc(100% - 7px); object-fit: cover; object-position: 50% 22%; clip-path: var(--hex); }
-.pr-text { left: var(--w); background: var(--gc); display: flex; align-items: center; justify-content: center; }
+/* The text cell tucks 1.5px under the photo's edge, so no hairline of page shows
+   through the seam where the two clipped shapes meet. */
+.people-pairs .pr-text { left: calc(var(--w) - 1.5px); width: calc(var(--w) + 1.5px); }
+.pr-text { background: var(--gc); display: flex; align-items: center; justify-content: center; }
 .pr-words { width: 84%; text-align: center; }
 .g-speakers .pr-text, .g-organizers .pr-text { --pt-c: var(--lavender); --pt-b: var(--rose); }
 .g-teachers .pr-text { --pt-c: var(--plum); --pt-b: var(--plum); }
