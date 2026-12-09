@@ -589,19 +589,19 @@ a:is(.st-item, .pr-pair, .fr-person) { outline: none; }
   margin: calc(var(--hh) * 1.5 + var(--g) + 3.5rem) 0 0;
   padding: 0 var(--gutter) 9rem;
   scroll-margin-top: 5rem; text-align: center;
-  --w: min(150px, calc((100cqw - 2 * var(--gutter)) / 9.3));
+  --w: min(150px, calc((100cqw - 2 * var(--gutter)) / 7.8));
   --h: calc(var(--w) * 0.866);
   --gp: calc(var(--w) * 0.06);
   --P: calc(var(--w) * 0.75 + var(--gp));
   --dy: calc((var(--h) + var(--gp)) / 2);
-  --tw: calc(var(--w) * 1.42);
-  --th: max(80px, calc(var(--w) * 0.56));
+  --tw: calc(var(--w) * 1.55);
+  --th: 78px;
   --pt-name: max(15px, calc(var(--w) * 0.118));
   --pt-bio: max(13px, calc(var(--w) * 0.09));
 }
 .people-strips h2 { margin-bottom: 0.4rem; }
-.st-rows { display: flex; flex-wrap: wrap; justify-content: center; column-gap: calc(var(--w) * 0.7); row-gap: calc(var(--w) * 0.1); }
-.st-strip { position: relative; width: calc((var(--n) - 1) * var(--P) + var(--w)); height: calc(2 * var(--th) + var(--h) + var(--dy)); margin: 0 calc(var(--w) * 0.21); }
+.st-rows { display: flex; flex-direction: column; align-items: flex-start; width: fit-content; margin: 0 auto; row-gap: 0.9rem; }
+.st-strip { position: relative; width: calc((var(--n) - 1) * var(--P) + var(--w)); height: calc(2 * var(--th) + var(--h) + var(--dy)); }
 .st-item { position: absolute; top: 0; left: calc(var(--i) * var(--P)); width: var(--w); height: 100%; margin: 0; color: var(--plum); text-decoration: none; }
 .people-strips .st-hx { position: absolute; left: 0; top: var(--th); width: var(--w); height: var(--h); margin: 0; clip-path: var(--hex-flat); background: var(--gc); }
 .st-item:nth-child(even) .st-hx { top: calc(var(--th) + var(--dy)); }
@@ -613,16 +613,12 @@ a:is(.st-item, .pr-pair, .fr-person) { outline: none; }
 .st-item:nth-child(even) .st-tx { top: calc(var(--th) + var(--dy) + var(--h)); justify-content: flex-start; padding: 7px 0 0; }
 .st-title .people-todo { font-size: 14px; line-height: 1.3; }
 
-@media (min-width: 760px) and (max-width: 1100px) {
-  /* Strips on a tablet: bigger cells, so Teachers and advisors and Organizers each get a row. */
-  .people-strips { --w: min(150px, calc((100cqw - 2 * var(--gutter)) / 7.9)); }
-}
 @media (max-width: 759px) {
   /* Strips on a phone: each strip turns on its side and runs down the page. The
      hexagons swap sides from one row to the next, as the cells zigzag on wider
      screens, and each name sits beside its own hexagon, on the open side. */
   .people-strips { margin-top: 3rem; --w: min(120px, calc((100cqw - 2.5rem) * 0.34)); }
-  .st-rows { flex-direction: column; align-items: stretch; row-gap: 2.6rem; max-width: 26rem; margin: 0 auto; }
+  .st-rows { flex-direction: column; align-items: stretch; row-gap: 2.6rem; width: auto; max-width: 26rem; margin: 0 auto; }
   .st-strip { display: flex; flex-direction: column; gap: 0.7rem; width: auto; height: auto; margin: 0; }
   .st-item { position: relative; left: auto; width: auto; height: auto; display: flex; align-items: center; gap: 1rem; }
   .st-item:nth-child(even) { flex-direction: row-reverse; }
@@ -633,38 +629,38 @@ a:is(.st-item, .pr-pair, .fr-person) { outline: none; }
   .st-title .st-tx { align-items: flex-start; text-align: left; }
 }
 
-/* People, pairs (PeoplePairs.astro; "peopleLayout": "pairs"). Pointy-top cells:
-   --w wide and --H tall; --sx is the step from one cell to the next in a row and
-   --sy from one row to the next, so rows interlock with a --gp gap all round. A pair
-   is two cells, so it steps by 2 --sx; every second row starts half a cell in.
-   Positions come from the component as --dc/--dr/--do (desktop), --tc/--tr/--to
-   (tablet) and --mc/--mr/--mo (phone). */
+/* People, pairs (PeoplePairs.astro; "peopleLayout": "pairs"). Pointy-top cells
+   --w wide and --H tall. A pair is the photo and its text cell side by side with no
+   gap, so they make one double hexagon; --pg is the gap between pairs, the same
+   across and down, so a pair always sits closer to its own half than to anyone
+   else. Positions come from the component as --dc/--dr (desktop), --tc/--tr
+   (tablet) and --mc/--mr (phone); --dw, --tw, --mw count pairs per row. */
 .people-pairs {
   justify-self: stretch; align-self: start;
   margin: calc(var(--hh) * 1.5 + var(--g) + 3.5rem) 0 0;
   padding: 0 var(--gutter) 9rem;
   scroll-margin-top: 5rem;
-  --w: min(150px, calc((100cqw - 2 * var(--gutter)) / 9.9));
+  --w: min(146px, calc((100cqw - 2 * var(--gutter)) / 9.1));
   --H: calc(var(--w) * 1.1547);
-  --gp: calc(var(--w) * 0.05);
-  --sx: calc(var(--w) + var(--gp));
-  --sy: calc(var(--H) * 0.75 + var(--gp) * 0.866);
+  --pg: calc(var(--w) * 0.32);
+  --pw: calc(2 * var(--w) + var(--pg));
+  --ph: calc(var(--H) + var(--pg));
   --pt-name: max(14px, calc(var(--w) * 0.112));
   --pt-bio: max(12px, calc(var(--w) * 0.088));
 }
 .people-pairs h2 { text-align: center; margin-bottom: 1.6rem; }
 .pr-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.6rem calc(var(--w) * 0.8); }
-.people-pairs .pr-group { order: 0; flex-basis: auto; }
-.people-pairs .pr-group.pg-speakers { flex-basis: 100%; display: flex; flex-direction: column; align-items: center; }
-.people-pairs .pr-title { width: auto; margin: 0 0 0.15rem; font-size: 1.55rem; line-height: 1.2; color: var(--gc); text-align: left; }
-.people-pairs .pr-todo { width: auto; margin: 0 0 0.7rem; text-align: left; font-size: 0.95rem; }
-.pg-speakers .pr-title, .pg-speakers .pr-todo { align-self: stretch; width: calc(var(--dw) * var(--sx) - var(--gp)); margin-inline: auto; }
-.pr-block { position: relative; width: calc(var(--dw) * var(--sx) - var(--gp)); height: calc((var(--dh) - 1) * var(--sy) + var(--H)); }
-.pr-pair { position: absolute; left: calc(var(--dc) * 2 * var(--sx) + var(--do) * var(--sx) / 2); top: calc(var(--dr) * var(--sy)); width: calc(2 * var(--w) + var(--gp)); height: var(--H); color: var(--plum); text-decoration: none; }
+.people-pairs .pr-group { --cols: var(--dw); --rows: var(--dh); order: 0; flex-basis: auto; display: flex; flex-direction: column; align-items: center; }
+.people-pairs .pr-group.pg-speakers { flex-basis: 100%; }
+.people-pairs .pr-title { align-self: stretch; width: auto; margin: 0 0 0.15rem; font-size: 1.55rem; line-height: 1.2; color: var(--gc); text-align: left; }
+.people-pairs .pr-todo { align-self: stretch; width: auto; margin: 0 0 0.7rem; text-align: left; font-size: 0.95rem; }
+.pg-speakers .pr-title, .pg-speakers .pr-todo { width: calc(var(--cols) * var(--pw) - var(--pg)); margin-inline: auto; }
+.pr-block { position: relative; width: calc(var(--cols) * var(--pw) - var(--pg)); height: calc(var(--rows) * var(--ph) - var(--pg)); }
+.pr-pair { position: absolute; left: calc(var(--dc) * var(--pw)); top: calc(var(--dr) * var(--ph)); width: calc(2 * var(--w)); height: var(--H); color: var(--plum); text-decoration: none; }
 .pr-photo, .pr-text { position: absolute; top: 0; width: var(--w); height: var(--H); clip-path: var(--hex); }
 .pr-photo { left: 0; background: var(--gc); }
 .pr-photo img { position: absolute; inset: 3.5px 3px; width: calc(100% - 6px); height: calc(100% - 7px); object-fit: cover; object-position: 50% 22%; clip-path: var(--hex); }
-.pr-text { left: var(--sx); background: var(--gc); display: flex; align-items: center; justify-content: center; }
+.pr-text { left: var(--w); background: var(--gc); display: flex; align-items: center; justify-content: center; }
 .pr-words { width: 84%; text-align: center; }
 .g-speakers .pr-text, .g-organizers .pr-text { --pt-c: var(--lavender); --pt-b: var(--rose); }
 .g-teachers .pr-text { --pt-c: var(--plum); --pt-b: var(--plum); }
@@ -672,27 +668,21 @@ a:is(.st-item, .pr-pair, .fr-person) { outline: none; }
 .pr-text .pt-bio { color: var(--pt-b); }
 .pr-pair.empty .pr-photo { background: color-mix(in srgb, var(--gc) 45%, var(--paper)); }
 .pr-pair.empty .pr-photo::after { content: ''; position: absolute; inset: 2.3px 2px; clip-path: var(--hex); background: var(--paper) var(--silhouette) center 58% / 46% no-repeat; }
-.pr-pair.empty .pr-text { background: color-mix(in srgb, var(--gc) 16%, var(--paper)); }
+.pr-pair.empty .pr-text { background: color-mix(in srgb, var(--gc) 20%, var(--paper)); }
 
 @media (min-width: 760px) and (max-width: 1199px) {
   /* Pairs on a tablet: the groups stack, Speakers three pairs to a row. */
-  .people-pairs { --w: min(150px, calc((100cqw - 2 * var(--gutter)) / 6.6)); }
+  .people-pairs { --w: min(146px, calc((100cqw - 2 * var(--gutter)) / 6.8)); }
+  .people-pairs .pr-group { --cols: var(--tw); --rows: var(--th); }
   .pr-groups { flex-direction: column; align-items: center; }
-  .pr-block, .pg-speakers .pr-title, .pg-speakers .pr-todo { width: calc(var(--tw) * var(--sx) - var(--gp)); }
-  .pr-block { height: calc((var(--th) - 1) * var(--sy) + var(--H)); }
-  .pr-pair { left: calc(var(--tc) * 2 * var(--sx) + var(--to) * var(--sx) / 2); top: calc(var(--tr) * var(--sy)); }
-  .pr-group { display: flex; flex-direction: column; align-items: center; }
-  .people-pairs .pr-title, .people-pairs .pr-todo { align-self: stretch; }
+  .pr-pair { left: calc(var(--tc) * var(--pw)); top: calc(var(--tr) * var(--ph)); }
 }
 @media (max-width: 759px) {
-  /* Pairs on a phone: one pair to a row, each row half a cell off the one above. */
-  .people-pairs { margin-top: 3rem; --w: min(140px, calc((100cqw - 2.5rem) / 2.62)); }
+  /* Pairs on a phone: one pair to a row. */
+  .people-pairs { margin-top: 3rem; --w: min(150px, calc((100cqw - 2.5rem) / 2.05)); --pg: calc(var(--w) * 0.22); }
+  .people-pairs .pr-group { --cols: var(--mw); --rows: var(--mh); }
   .pr-groups { flex-direction: column; align-items: center; }
-  .pr-block, .pg-speakers .pr-title, .pg-speakers .pr-todo { width: calc(var(--mw) * var(--sx) - var(--gp)); }
-  .pr-block { height: calc((var(--mh) - 1) * var(--sy) + var(--H)); }
-  .pr-pair { left: calc(var(--mo) * var(--sx) / 2); top: calc(var(--mr) * var(--sy)); }
-  .pr-group { display: flex; flex-direction: column; align-items: center; }
-  .people-pairs .pr-title, .people-pairs .pr-todo { align-self: stretch; }
+  .pr-pair { left: 0; top: calc(var(--mr) * var(--ph)); }
 }
 
 /* People, frames (PeopleFrames.astro; "peopleLayout": "frames"). Each group is a

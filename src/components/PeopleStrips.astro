@@ -3,9 +3,10 @@
 // down by half a cell, so neighbours share their slanted edges. The row starts with
 // a solid title cell in the group's color. A raised cell has its name and bio above
 // it, a lowered cell below it, so the words sit in the open space beside their own
-// hexagon. Speakers get the top row; Teachers and advisors and Organizers share the
-// second. On a phone each strip folds into two columns, the right one half a cell
-// lower, with every name under its hexagon.
+// hexagon. The strips stack, Speakers first, their title cells lined up on one left
+// edge. The room for words above and below a row (--th in global.css) holds a name
+// and three short lines of bio. On a phone each strip runs down the page, the
+// hexagons swapping sides, with every name beside its hexagon.
 // One of the People layouts; site.json "peopleLayout" picks which (see index.astro).
 // Places per group: src/scripts/people-places.ts. Wake-up: src/scripts/people-wake.ts.
 import T from './Todo.astro';

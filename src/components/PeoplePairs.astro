@@ -1,11 +1,12 @@
 ---
-// People as pairs: each person is two pointy-top hexagons that share a vertical
-// edge, the photo and, beside it, a hexagon in the group's color with the name and
-// bio. Pairs sit in brick rows, every second row half a cell to the right, so a
-// group is one small honeycomb. The cell color tells the group even before the
+// People as pairs: each person is two pointy-top hexagons joined along a vertical
+// edge with no gap, the photo on the left and, on its right, a hexagon in the
+// group's color with the name and bio, so the two read as one shape. Pairs sit in
+// straight rows with a clear gap all round, so a bio never touches anyone else's
+// face. The cell color tells the group even before the
 // title does. Speakers sit on top; Teachers and advisors and Organizers side by
 // side below. On a tablet the groups stack; on a phone each pair is a row of its
-// own, still offset half a cell from the one above.
+// own.
 // One of the People layouts; site.json "peopleLayout" picks which (see index.astro).
 // Places per group: src/scripts/people-places.ts. Wake-up: src/scripts/people-wake.ts.
 import T from './Todo.astro';
@@ -17,14 +18,11 @@ const { groups } = Astro.props;
 const PER = { speakers: [4, 3], teachers: [2, 2], organizers: [2, 2] };
 const blocks = withPlaces(groups, ['speakers', 'teachers', 'organizers']).map((b) => {
   const n = b.places.length;
-  const shape = (per) => {
-    const rows = Math.ceil(n / per);
-    return { w: Math.min(per, n) * 2 + (rows > 1 ? 0.5 : 0), rows };
-  };
+  const shape = (per) => ({ w: Math.min(per, n), rows: Math.ceil(n / per) });
   const [dp, tp] = PER[b.g.id] ?? [2, 2];
   return { ...b, d: shape(dp), t: shape(tp), m: shape(1), dp, tp };
 });
-const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)};--${p}o:${Math.floor(k / per) % 2}`;
+const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)}`;
 ---
 <section id="people" class="people people-pairs">
   <h2>People</h2>
