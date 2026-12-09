@@ -36,7 +36,6 @@
     const K = 4.6; // how sharply the curve bends: flat for most of the way, then nearly straight up
     const E = Math.exp(K) - 1;
     const SWEEP_MS = 6500; // one pass, left to right
-    const HOLD = 1.5; // hold the finished curve for a while before starting again
     const VEIL = 160; // how far the fade runs, in px: a quarter of it on the first screen, the rest just below. Matches .climb-veil and .top in global.css
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -44,7 +43,10 @@
     let live: Cell[] = [];
     let W = 0, H = 0, heroH = 0, R = 13, w = 0;
     let base = 0, amp = 0, solidEnd = 0, narrow = false;
-    let t = 0, last = 0, onScreen = true; // start the sweep from the left as soon as the page opens
+    // The sweep ends past the right edge (END > 1), so the last columns, even the
+    // one half off screen, fill dark instead of staying pink or empty.
+    let END = 1.2;
+    let t = 0, last = 0, onScreen = true, done = still; // start the sweep from the left as soon as the page opens
 
     const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
     const mix = (a: number[], b: number[], u: number) => a.map((v, k) => v + (b[k] - v) * u);
@@ -88,6 +90,8 @@
       narrow = W < 760;
       R = narrow ? 10 : 13;
       w = Math.sqrt(3) * R;
+      END = 1 + (w * 3.5) / W;
+      if (done) t = END; // after the one sweep, a resize redraws the finished curve
 
       // The hero is one screen tall; the artwork runs 120px past it. The fade
       // starts 40px above the bottom of the screen and ends 120px below it.
@@ -164,13 +168,14 @@
     }
 
     function loop(ts: number) {
+      // One sweep only: the curve fills in once and then stays finished.
       if (onScreen) {
-        t += Math.min(60, ts - last) / SWEEP_MS;
-        if (t > HOLD) t = 0;
+        t = Math.min(END, t + Math.min(60, ts - last) / SWEEP_MS);
         draw();
       }
       last = ts;
-      requestAnimationFrame(loop);
+      if (t < END) requestAnimationFrame(loop);
+      else done = true;
     }
 
     let timer = 0;
@@ -187,6 +192,6 @@
     document.fonts?.ready.then(build);
 
     build();
-    if (still) { t = 0.92; draw(); } else requestAnimationFrame(loop);
+    if (still) { t = END; draw(); } else requestAnimationFrame(loop);
   }
 </script>
