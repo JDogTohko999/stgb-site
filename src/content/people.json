@@ -3,5 +3,7 @@
   { "name": "Alice Cai", "role": "", "group": "organizers", "photo": "/people/alice-cai.jpg", "org": "UChicago EA", "url": "", "confirmed": true },
   { "name": "Jason Chin", "role": "Organizer", "group": "organizers", "photo": "/people/jason-chin.jpg", "org": "MIT AI Alignment", "url": "", "confirmed": true },
   { "name": "Nikola Jurkovic", "role": "", "group": "speakers", "photo": "/people/nikola-jurkovic.jpg", "org": "Nightingale, prev @ METR", "url": "", "confirmed": true },
-  { "name": "Spencer Kitts", "role": "", "group": "speakers", "photo": "/people/spencer-kitts.jpg", "org": "Redwood Research", "url": "", "confirmed": true }
+  { "name": "Spencer Kitts", "role": "", "group": "speakers", "photo": "/people/spencer-kitts.jpg", "org": "Redwood Research", "url": "", "confirmed": true },
+  { "name": "Parv Mahajan", "role": "", "group": "speakers", "photo": "/people/parv-mahajan.jpg", "org": "METR", "url": "", "confirmed": true },
+  { "name": "Sebastian Prasanna", "role": "", "group": "speakers", "photo": "/people/sebastian-prasanna.jpg", "org": "TODO: Sebastian's organization or background", "url": "", "confirmed": true }
 ]
