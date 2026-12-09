@@ -51,7 +51,7 @@ const NB = Math.max(...cols.map((c) => c.n));
               const inner = (
                 <>
                   <span class="face">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
-                  <span class="sd-text"><span class="nm">{p.name}</span><span class="org">{p.org ? orgLines(p.org).map((l) => <span class="ln">{l}</span>) : <T text="TODO: organization or background" />}</span></span>
+                  <span class="sd-text"><span class="nm">{p.name}</span><span class="org">{p.org ? orgLines(p.org).map((l) => <span class="ln">{l}</span>) : null}</span></span>
                 </>
               );
               return (
@@ -61,7 +61,7 @@ const NB = Math.max(...cols.map((c) => c.n));
               );
             })}
           </ul>
-          {c.showTodo && <p class="people-todo sd-todo" style={`--i:${NB}`}><T text={c.g.todo} /></p>}
+          {c.showTodo && c.g.todo && <p class="people-todo sd-todo" style={`--i:${NB}`}><T text={c.g.todo} /></p>}
         </div>
       );
     })}

@@ -31,19 +31,19 @@
     },
     {
       "step": "Work test",
-      "date": "TODO: date"
+      "date": ""
     },
     {
       "step": "Interview",
-      "date": "TODO: date"
+      "date": ""
     },
     {
       "step": "Offers extended",
-      "date": "TODO: date"
+      "date": ""
     },
     {
       "step": "Cohort finalized",
-      "date": "TODO: date"
+      "date": ""
     }
   ],
   "peopleLayout": "rosette"

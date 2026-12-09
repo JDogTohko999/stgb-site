@@ -96,7 +96,7 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
         <h2>{site.applyProcessTitle}</h2>
         <ol class="apply-steps">
           {site.applySteps.map((s) => (
-            <li><span class="step-name">{s.step}</span><span class="step-date"><T text={s.date} /></span></li>
+            <li><span class="step-name">{s.step}</span>{s.date && <span class="step-date"><T text={s.date} /></span>}</li>
           ))}
         </ol>
         <a class="btn apply-btn" href={site.applyUrl}>{site.applyTitle}</a>

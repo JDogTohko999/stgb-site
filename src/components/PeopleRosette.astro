@@ -63,7 +63,7 @@ import { orgLines } from '../scripts/people-places';
           if (x.kind === 'title') return (
             <h3 class={`rx rtitle rtitle-${f.L.tone}`} style={pos} {...at}>
               <span class="rt">{f.g.title}</span>
-              {f.showTodo && <span class="people-todo"><T text={f.g.todo} /></span>}
+              {f.showTodo && f.g.todo && <span class="people-todo"><T text={f.g.todo} /></span>}
             </h3>
           );
           if (x.kind === 'empty') return <div class="rx rperson empty" style={pos} {...at} aria-hidden="true"><span class="face"></span></div>;
@@ -75,7 +75,7 @@ import { orgLines } from '../scripts/people-places';
               <span class="face">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
               <span class="plate">
                 <span class="nm"><span class="first">{x.first}</span>{x.last && <span class="last"> {x.last}</span>}<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></span>
-                <span class="org">{p.org ? orgLines(p.org).map((l) => <span class="ln">{l}</span>) : <T text="TODO: organization or background" />}</span>
+                <span class="org">{p.org ? orgLines(p.org).map((l) => <span class="ln">{l}</span>) : null}</span>
               </span>
             </Tag>
           );

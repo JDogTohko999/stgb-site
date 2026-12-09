@@ -1,8 +1,8 @@
 [
   { "q": "How much does it cost?", "a": "All expenses are covered." },
   { "q": "Where is it held?", "a": "Bodega Bay, California." },
-  { "q": "Will I miss class?", "a": "We chose January 4 so most students at schools with strong AI safety groups miss little or no class. TODO: confirm wording." },
+  { "q": "Will I miss class?", "a": "We chose January 4 so most students at schools with strong AI safety groups miss little or no class." },
   { "q": "Do I need a technical background?", "a": "No. The first day covers technical basics and is optional." },
-  { "q": "Who runs this?", "a": "TODO: host organization. The bootcamp is organized by university group organizers from MAIA and AIST." },
+  { "q": "Who runs this?", "a": "The bootcamp is organized by university group organizers from MAIA and AIST." },
   { "q": "What if I have other questions?", "a": "Email us at the address below." }
 ]

@@ -24,6 +24,7 @@ This is the one-page site for T-Minus: Generalist Bootcamp (called the Short-Tim
 - A missing fact stays as a string starting with `TODO:`. The site highlights it in yellow so it shows up on previews.
 - People in `people.json` render only when `"confirmed": true`. Do not flip that flag unless the person has agreed to be listed.
 - Before launch, search for `TODO` and resolve every hit.
+- For now (Jason, Dec 9, 2026): open items are tracked in `OPEN-TODOS.md` at the repo root and are not shown on the page. Leave a missing fact out of the content (empty string or no line) and add it to that file, instead of writing a `TODO:` string the site would highlight.
 
 ## Writing style
 - No em dashes. Use commas, colons, periods or parentheses.

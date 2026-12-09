@@ -31,7 +31,7 @@ const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)};--
     {blocks.map((b) => (
       <div class={`pr-group pg-${b.g.id} g-${b.g.id}`} style={`--dw:${b.d.w};--dh:${b.d.rows};--dn:${b.d.rows > 1 ? 1 : 0};--tw:${b.t.w};--th:${b.t.rows};--tn:${b.t.rows > 1 ? 1 : 0};--mw:${b.m.w};--mh:${b.m.rows};--mn:${b.m.rows > 1 ? 1 : 0}`}>
         <h3 class="pr-title">{b.g.title}</h3>
-        {b.showTodo && <p class="people-todo pr-todo"><T text={b.g.todo} /></p>}
+        {b.showTodo && b.g.todo && <p class="people-todo pr-todo"><T text={b.g.todo} /></p>}
         <div class="pr-block">
           {b.places.map((p, k) => {
             const style = [pos(k, b.dp, 'd'), pos(k, b.tp, 't'), pos(k, 1, 'm')].join(';');

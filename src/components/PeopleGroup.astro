@@ -20,5 +20,5 @@ const { group } = Astro.props;
       <li class="person empty" aria-hidden="true"><span class="face"></span></li>
     ))}
   </ul>
-  {(group.members.length < group.placeholders || group.members.some((p) => p.placeholder)) && <p class="people-todo"><T text={group.todo} /></p>}
+  {(group.members.length < group.placeholders || group.members.some((p) => p.placeholder)) && group.todo && <p class="people-todo"><T text={group.todo} /></p>}
 </div>

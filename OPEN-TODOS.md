@@ -1,0 +1,26 @@
+# Open items
+
+Facts the site still needs. None of these show on the page: each spot is left out (or left as it is) until the fact is known. When you fill one in, delete its line here.
+
+## Removed from the page on Dec 9, 2026
+
+- `src/content/faq.json`, "Who runs this?" answer. Shows in the FAQ hexagon of that name. Old text: `TODO: host organization.` (before "The bootcamp is organized by university group organizers from MAIA and AIST."). Needs: the host organization, if it should be named here (the footer already says "Fiscally sponsored by Kairos").
+- `src/content/faq.json`, "Will I miss class?" answer. Shows in the FAQ hexagon of that name. Old text: `TODO: confirm wording.` (after the answer). Needs: someone to confirm the answer's wording ("We chose January 4 so most students at schools with strong AI safety groups miss little or no class.").
+- `src/content/who.json`, last item. Shows in the Who should apply list. Old text: `TODO: confirm eligibility details (year of study, non-US students, prior Generator applicants).` Needs: the eligibility rules for year of study, non-US students and prior Generator applicants.
+- `src/content/site.json`, `applySteps[1].date` (Work test). Shows under "Work test" in Application process. Old text: `TODO: date`. Needs: the work test date.
+- `src/content/site.json`, `applySteps[2].date` (Interview). Shows under "Interview" in Application process. Old text: `TODO: date`. Needs: the interview dates.
+- `src/content/site.json`, `applySteps[3].date` (Offers extended). Shows under "Offers extended" in Application process. Old text: `TODO: date`. Needs: when offers go out.
+- `src/content/site.json`, `applySteps[4].date` (Cohort finalized). Shows under "Cohort finalized" in Application process. Old text: `TODO: date`. Needs: when the cohort is final.
+- `src/content/people-groups.json`, `teachers.todo`. Showed in the Teachers and advisors title (rosette) or under the group (other layouts). Old text: `TODO: confirm teachers and advisors`. Needs: who the teachers and advisors are (none listed yet; the group shows empty places).
+- `src/content/people-groups.json`, `organizers.todo`. Same spots for Organizers. Old text: `TODO: confirm organizers`. Needs: the full organizer list (Roman, Alice and Jason are listed; the group shows empty places for more).
+- `src/content/people-groups.json`, `speakers.todo`. Same spots for Speakers. Old text: `TODO: confirm speakers`. Needs: the full speaker list (Nikola, Spencer, Parv and Sebastian are listed). Spencer has not filled in the speaker form, so there is no recorded yes from him to being on the site.
+- People components (`PeopleRosette`, `PeopleComb`, `PeopleSlant`, `PersonText`): a person with an empty `org` used to show `TODO: organization or background`. Now nothing shows. Nobody listed has an empty `org` today.
+- `astro.config.mjs`: comment `TODO: set site to the real domain once one is chosen.` Resolved: `site` is now `https://tminusbootcamp.org`.
+
+## Placeholders that were never marked TODO (left as they are)
+
+- `src/content/site.json`, `applyUrl: "#"`. The Apply here and Applications open soon buttons link nowhere. Needs: the application form URL.
+- `src/content/site.json`, `applyOpen: false`. The buttons say applications open soon. Needs: flip to true when applications open.
+- `src/content/site.json`, `hostName: "Kairos"` (with `hostLabel` "Fiscally sponsored by" and `hostUrl`). Shows in the footer. Roman flagged it to confirm before launch.
+- `src/content/people.json`, every person's `url` is empty (Roman, Alice, Jason, Nikola, Spencer, Parv, Sebastian). Their hexagons don't link anywhere. Needs: a website or LinkedIn for each, if wanted.
+- `src/content/timeline.json`, first entry date `TODO: Dec 8, 2026`. Not on the page (the timeline isn't shown).

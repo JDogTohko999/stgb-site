@@ -69,12 +69,12 @@ import { orgLines } from '../scripts/people-places';
               <span class="face">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
               <span class="plate">
                 <span class="nm"><span class="first">{first}</span>{last && <span class="last"> {last}</span>}<svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></span>
-                <span class="org">{p.org ? orgLines(p.org).map((l) => <span class="ln">{l}</span>) : <T text="TODO: organization or background" />}</span>
+                <span class="org">{p.org ? orgLines(p.org).map((l) => <span class="ln">{l}</span>) : null}</span>
               </span>
             </Tag>
           );
         })}
-        {c.showTodo && <p class="people-todo cbtodo" style={`--x:${c.tx};--r:${c.ty}`}><T text={c.g.todo} /></p>}
+        {c.showTodo && c.g.todo && <p class="people-todo cbtodo" style={`--x:${c.tx};--r:${c.ty}`}><T text={c.g.todo} /></p>}
       </div>
     ))}
   </div>

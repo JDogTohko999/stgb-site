@@ -6,4 +6,4 @@ import { orgLines } from '../scripts/people-places';
 const { p } = Astro.props;
 ---
 <span class="pt-name">{p.name}</span>
-<span class="pt-bio">{p.org ? orgLines(p.org).map((l) => <span class="pt-ln">{l}</span>) : <T text="TODO: organization or background" />}</span>
+<span class="pt-bio">{p.org ? orgLines(p.org).map((l) => <span class="pt-ln">{l}</span>) : null}</span>
