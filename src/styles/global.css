@@ -280,7 +280,11 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 759px) { .apply-steps-last .apply-note { margin: 0 0 1em; } }
 @media (max-width: 759px) { .apply-steps-last .apply-steps { margin: 1.6em 0 0.4em; } }
 @media (max-width: 759px) { .apply-btn + .apply-note { margin-top: 1em; } .apply-head { display: flex; flex-direction: column; gap: 0.6em; margin-bottom: 0.4em; } }
-.apply-note-line { display: block; } .apply-note strong { font-weight: 700; }
+.apply-note-line { display: block; }
+/* The second sentence never wraps on tablet and desktop. */
+@media (min-width: 760px) { .cell.c4 .apply-note { max-width: none; } .apply-note-2 { white-space: nowrap; } }
+/* On tablet the box is narrow, so the one-line sentence shrinks with the screen to stay inside the steps' width. */
+@media (min-width: 760px) and (max-width: 999px) { .cell.c4 .apply-note { font-size: min(0.85em, calc(1.73cqw - 3.4px)); } }
 @media (max-width: 759px) { .apply-head .apply-note { margin-bottom: 0.6em; } }
 .apply-note { margin: 0; max-width: 30em; font-size: 0.85em; line-height: 1.35; font-style: italic; color: var(--gray); text-wrap: balance; }
 .apply-btn { font-size: 0.85em; line-height: 1.2em; padding: 0.6em 2.2em; letter-spacing: 0.02em; clip-path: polygon(1.5em 0, 100% 0, calc(100% - 1.5em) 100%, 0 100%); }

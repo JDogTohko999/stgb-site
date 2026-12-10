@@ -101,7 +101,7 @@ const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', re
       <section id="apply" class={`cell cell-right panel panel-lilac c4${notePlace === 'steps-last' ? ' apply-steps-last' : ''}${Astro.props.c4Low ? ' c4-low' : ''}`}>
         <div class="apply-head">
           <h2>{site.applyProcessTitle}</h2>
-          {site.applyNote && notePlace === 'top' && <p class="apply-note"><span class="apply-note-line">{site.applyNote}</span><span class="apply-note-line"><strong>{site.applyNoteBold}</strong>{site.applyNoteRest}</span></p>}
+          {site.applyNote && notePlace === 'top' && <p class="apply-note"><span class="apply-note-line">{site.applyNote}</span><span class="apply-note-line apply-note-2">{site.applyNote2}</span></p>}
         </div>
         <ol class="apply-steps">
           {site.applySteps.map((s) => (
@@ -109,7 +109,7 @@ const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', re
           ))}
         </ol>
         <a class="btn apply-btn" href={site.applyUrl} {...applyOut}>{site.applyTitle}</a>
-        {site.applyNote && notePlace !== 'top' && <p class="apply-note"><span class="apply-note-line">{site.applyNote}</span><span class="apply-note-line"><strong>{site.applyNoteBold}</strong>{site.applyNoteRest}</span></p>}
+        {site.applyNote && notePlace !== 'top' && <p class="apply-note"><span class="apply-note-line">{site.applyNote}</span><span class="apply-note-line apply-note-2">{site.applyNote2}</span></p>}
       </section>
       {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : peopleLayout === 'comb' ? <PeopleComb groups={peopleGroups} /> : peopleLayout === 'slant' ? <PeopleSlant groups={peopleGroups} /> : peopleLayout === 'pairs' ? <PeoplePairs groups={peopleGroups} /> : (
         <section id="people" class="people people-side">
