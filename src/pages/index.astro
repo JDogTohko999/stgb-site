@@ -98,7 +98,7 @@ const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', re
           ))}
         </div>
       </section>
-      <section id="apply" class={`cell cell-right panel panel-lilac c4${notePlace === 'steps-last' ? ' apply-steps-last' : ''}`}>
+      <section id="apply" class={`cell cell-right panel panel-lilac c4${notePlace === 'steps-last' ? ' apply-steps-last' : ''}${Astro.props.c4Low ? ' c4-low' : ''}`}>
         <div class="apply-head">
           <h2>{site.applyProcessTitle}</h2>
           {site.applyNote && notePlace === 'top' && <p class="apply-note">{site.applyNote}</p>}
