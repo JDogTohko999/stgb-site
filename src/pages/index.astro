@@ -28,7 +28,8 @@ const peopleGroups = groups.map((g) => ({
 // first layout) still works as a plain fallback.
 const peopleLayout = Astro.props.peopleLayout ?? site.peopleLayout ?? 'rosette';
 // Where the rolling-review note sits in Application process: "below" the Apply
-// button, or "top" (under the title). /apply-note-top previews "top".
+// button, "top" (under the title), or "steps-last" (button and note first, the
+// steps at the bottom). /apply-note-top and /apply-timeline-bottom preview them.
 const notePlace = Astro.props.applyNotePlace ?? site.applyNotePlace ?? 'below';
 const applyLabel = site.applyOpen ? site.applyLabels.heroOpen : site.applyLabels.heroSoon;
 const navApplyLabel = site.applyOpen ? site.applyLabels.navOpen : site.applyLabels.navSoon;
@@ -97,7 +98,7 @@ const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', re
           ))}
         </div>
       </section>
-      <section id="apply" class="cell cell-right panel panel-lilac c4">
+      <section id="apply" class={`cell cell-right panel panel-lilac c4${notePlace === 'steps-last' ? ' apply-steps-last' : ''}`}>
         <div class="apply-head">
           <h2>{site.applyProcessTitle}</h2>
           {site.applyNote && notePlace === 'top' && <p class="apply-note">{site.applyNote}</p>}
