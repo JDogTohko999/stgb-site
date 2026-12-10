@@ -27,8 +27,10 @@ const peopleGroups = groups.map((g) => ({
 // and /people-slant show the other two for comparison. "side" (groups in rows, the
 // first layout) still works as a plain fallback.
 const peopleLayout = Astro.props.peopleLayout ?? site.peopleLayout ?? 'rosette';
-const applyLabel = site.applyOpen ? 'Apply for January' : 'Applications open soon';
-const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
+const applyLabel = site.applyOpen ? site.applyLabels.heroOpen : site.applyLabels.heroSoon;
+const navApplyLabel = site.applyOpen ? site.applyLabels.navOpen : site.applyLabels.navSoon;
+// Every apply button reads site.applyUrl; a real link opens the form in a new tab.
+const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', rel: 'noopener' } : {};
 ---
 <Layout>
   <header class="nav">
@@ -41,7 +43,7 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
       <a href="#program">Program</a>
       <a href="#people">People</a>
       <a href="#faq">FAQ</a>
-      <a class="nav-apply" href={site.applyUrl}>{navApplyLabel}</a>
+      <a class="nav-apply" href={site.applyUrl} {...applyOut}>{navApplyLabel}</a>
     </nav>
   </header>
 
@@ -54,7 +56,7 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
         <div class="hero-text">
           <h1>{site.headline}{site.headlineAccent && <em>{site.headlineAccent}</em>}</h1>
           <p class="hero-sub">{site.tagline} {site.heroWhen}.</p>
-          <a class="btn" href={site.applyUrl}>{applyLabel}</a>
+          <a class="btn" href={site.applyUrl} {...applyOut}>{applyLabel}</a>
           <p class="hero-deadline">Deadline to apply: <T text={site.deadline} /></p>
         </div>
       </section>
@@ -99,7 +101,8 @@ const navApplyLabel = site.applyOpen ? 'Apply' : 'Opening soon';
             <li><span class="step-name">{s.step}</span>{s.date && <span class="step-date"><T text={s.date} /></span>}</li>
           ))}
         </ol>
-        <a class="btn apply-btn" href={site.applyUrl}>{site.applyTitle}</a>
+        <a class="btn apply-btn" href={site.applyUrl} {...applyOut}>{site.applyTitle}</a>
+        {site.applyNote && <p class="apply-note">{site.applyNote}</p>}
       </section>
       {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : peopleLayout === 'comb' ? <PeopleComb groups={peopleGroups} /> : peopleLayout === 'slant' ? <PeopleSlant groups={peopleGroups} /> : peopleLayout === 'pairs' ? <PeoplePairs groups={peopleGroups} /> : (
         <section id="people" class="people people-side">

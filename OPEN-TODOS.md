@@ -17,10 +17,12 @@ Facts the site still needs. None of these show on the page: each spot is left ou
 - People components (`PeopleRosette`, `PeopleComb`, `PeopleSlant`, `PersonText`): a person with an empty `org` used to show `TODO: organization or background`. Now nothing shows. Nobody listed has an empty `org` today.
 - `astro.config.mjs`: comment `TODO: set site to the real domain once one is chosen.` Resolved: `site` is now `https://tminusbootcamp.org`.
 
+## Resolved
+
+- Apply link (Dec 10, 2026): `applyUrl` is the Airtable application form and `applyOpen` is true. The nav button reads "Apply now", the hero button "Apply for January" and the Application process button "Apply here"; all three open the form in a new tab.
+
 ## Placeholders that were never marked TODO (left as they are)
 
-- `src/content/site.json`, `applyUrl: "#"`. The Apply here and Applications open soon buttons link nowhere. Needs: the application form URL.
-- `src/content/site.json`, `applyOpen: false`. The buttons say applications open soon. Needs: flip to true when applications open.
 - `src/content/site.json`, `hostName: "Kairos"` (with `hostLabel` "Fiscally sponsored by" and `hostUrl`). Shows in the footer. Roman flagged it to confirm before launch.
 - `src/content/people.json`, every person's `url` is empty (Roman, Alice, Jason, Nikola, Spencer, Parv, Sebastian). Their hexagons don't link anywhere. Needs: a website or LinkedIn for each, if wanted.
 - `src/content/timeline.json`, first entry date `TODO: Dec 8, 2026`. Not on the page (the timeline isn't shown).

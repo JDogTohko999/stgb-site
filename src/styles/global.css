@@ -270,6 +270,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* The button is a parallelogram whose sides lean at the same 60 degrees as the
    panel's slanted edge (offset 0.577 of its 2.6em height). Sized like the hero
    button, not larger. */
+/* Between phone and wide desktop the Apply half-hexagon is short, so its words shrink with it. */
+@media (min-width: 760px) and (max-width: 999px) { .cell.c4 { font-size: 0.8em; } .cell.c4 h2 { font-size: 2.1em; } }
+.apply-note { margin: 0; max-width: 30em; font-size: 0.85em; line-height: 1.35; color: var(--gray); text-wrap: balance; }
 .apply-btn { font-size: 1em; line-height: 1.2em; padding: 0.7em 2.6em; letter-spacing: 0.02em; clip-path: polygon(1.5em 0, 100% 0, calc(100% - 1.5em) 100%, 0 100%); }
 /* Five steps in one row, each numbered in a small berry hexagon centred over its
    label, joined by a thin pink line from centre to centre. */

@@ -10,8 +10,8 @@
   "cohortSize": "~15 students",
   "length": "12 days",
   "cost": "All expenses covered",
-  "applyUrl": "#",
-  "applyOpen": false,
+  "applyUrl": "https://airtable.com/app0At3BmzIcOLmbC/pagmubv2LyI6EmEb4/form",
+  "applyOpen": true,
   "deadline": "December 18th",
   "contactEmail": "contact@tminusbootcamp.org",
   "hostLabel": "Fiscally sponsored by",
@@ -23,6 +23,8 @@
   "heroWhen": "Bodega Bay, January 2027",
   "datesShort": "Jan 4th to 15th",
   "applyTitle": "Apply here",
+  "applyLabels": { "navOpen": "Apply now", "navSoon": "Opening soon", "heroOpen": "Apply for January", "heroSoon": "Applications open soon" },
+  "applyNote": "Applications are reviewed on a rolling basis. Apply as soon as you can, and we will get back to you as soon as we can.",
   "applyProcessTitle": "Application process",
   "applySteps": [
     {
