@@ -397,6 +397,7 @@ a:hover { text-decoration-thickness: 2px; }
 .pg-teachers { order: 1; }
 .pg-speakers { order: 2; }
 .pg-organizers { order: 3; flex-basis: 100%; }
+.pg-advisors { order: 4; flex-basis: 100%; }
 
 /* People, the other layout (PeopleRosette.astro; site.json "peopleLayout": "rosette"):
    three hexagon flowers on one flat-top lattice. --w is a cell's width and
@@ -610,6 +611,7 @@ a.sd-hit { cursor: pointer; }
 .g-organizers { --gc: var(--plum); }
 .g-speakers { --gc: var(--berry); }
 .g-teachers { --gc: var(--pink); }
+.g-advisors { --gc: var(--pink); }
 .pt-name { display: block; font-size: var(--pt-name, 17px); line-height: 1.2; color: var(--plum); }
 .pt-bio { display: block; margin-top: 0.15em; font-size: var(--pt-bio, 13.5px); font-style: italic; line-height: 1.25; color: var(--gray); }
 .pt-ln { display: block; }
@@ -658,7 +660,7 @@ a.pr-pair { outline: none; }
 .pr-text { background: var(--gc); display: flex; align-items: center; justify-content: center; }
 .pr-words { width: 84%; text-align: center; }
 .g-speakers .pr-text, .g-organizers .pr-text { --pt-c: var(--lavender); --pt-b: var(--rose); }
-.g-teachers .pr-text { --pt-c: var(--plum); --pt-b: var(--plum); }
+.g-teachers .pr-text, .g-advisors .pr-text { --pt-c: var(--plum); --pt-b: var(--plum); }
 .pr-text .pt-name { color: var(--pt-c); }
 .pr-text .pt-bio { color: var(--pt-b); }
 .pr-pair.empty .pr-photo { background: color-mix(in srgb, var(--gc) 45%, var(--paper)); }
@@ -704,7 +706,7 @@ a.pr-pair { outline: none; }
   .pr-nest.pr-stack .pr-group { --cols: var(--tmax); --n: var(--tnmax); }
 }
 @media (max-width: 759px) {
-  .pr-nest.pr-stack .pr-group { --cols: var(--mw); --n: var(--mn); }
+  .pr-nest.pr-stack .pr-group { --cols: var(--mw); --n: 1; } /* every group as wide as a nested column, so a group of one lines up with the others */
   .pr-nest { --w: min(140px, calc((100cqw - 2.5rem) / 2.55)); }
   .pr-nest .pr-group { --n: var(--mn); }
   .pr-nest .pr-pair { left: calc(var(--mo) * var(--w) / 2); top: calc(var(--mr) * var(--rs)); }

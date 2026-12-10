@@ -41,3 +41,7 @@ On Dec 10, 2026 the home page switched to a temporary People setup (Jason): the 
 Roman's full wording, kept for reference (too long for the back of a hexagon, so the site uses a shorter version):
 "Students will use their knowledge to execute short-timelines projects at their universities. They will also have the opportunity to apply for funding from programs like BlueDot Rapid Grants."
 
+
+## People: Project advisors (Dec 10)
+- Noah Birnbaum: org line needed from Jason (left empty for now). No sign-up form entry for Noah.
+- Sophie Kim: entry ready in people.json (group advisors, org "The Counterfactual", wording not confirmed by Jason) but "confirmed": false until her photo arrives at public/people/sophie-kim.jpg. Then set confirmed to true.

@@ -1,9 +1,83 @@
 [
-  { "name": "Roman Ross", "role": "Organizer", "group": "organizers", "photo": "/people/roman-ross.jpg", "org": "MIT AI Alignment", "url": "", "confirmed": true },
-  { "name": "Alice Cai", "role": "", "group": "organizers", "photo": "/people/alice-cai.jpg", "org": "UChicago EA", "url": "", "confirmed": true },
-  { "name": "Jason Chin", "role": "Organizer", "group": "organizers", "photo": "/people/jason-chin.jpg", "org": "MIT AI Alignment", "url": "", "confirmed": true },
-  { "name": "Nikola Jurkovic", "role": "", "group": "speakers", "photo": "/people/nikola-jurkovic.jpg", "org": "Nightingale Collective, prev @ METR", "url": "", "confirmed": true },
-  { "name": "Parv Mahajan", "role": "", "group": "speakers", "photo": "/people/parv-mahajan.jpg", "org": "METR", "url": "", "confirmed": true },
-  { "name": "Spencer Kitts", "role": "", "group": "speakers", "photo": "/people/spencer-kitts.jpg", "org": "Nightingale Collective", "url": "", "confirmed": true },
-  { "name": "Sebastian Prasanna", "role": "", "group": "speakers", "photo": "/people/sebastian-prasanna.jpg", "org": "Redwood Research", "url": "", "confirmed": true }
+  {
+    "name": "Roman Ross",
+    "role": "Organizer",
+    "group": "organizers",
+    "photo": "/people/roman-ross.jpg",
+    "org": "MIT AI Alignment",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Alice Cai",
+    "role": "",
+    "group": "organizers",
+    "photo": "/people/alice-cai.jpg",
+    "org": "UChicago EA",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Jason Chin",
+    "role": "Organizer",
+    "group": "organizers",
+    "photo": "/people/jason-chin.jpg",
+    "org": "MIT AI Alignment",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Nikola Jurkovic",
+    "role": "",
+    "group": "speakers",
+    "photo": "/people/nikola-jurkovic.jpg",
+    "org": "Nightingale Collective, prev @ METR",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Parv Mahajan",
+    "role": "",
+    "group": "speakers",
+    "photo": "/people/parv-mahajan.jpg",
+    "org": "METR",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Spencer Kitts",
+    "role": "",
+    "group": "speakers",
+    "photo": "/people/spencer-kitts.jpg",
+    "org": "Nightingale Collective",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Sebastian Prasanna",
+    "role": "",
+    "group": "speakers",
+    "photo": "/people/sebastian-prasanna.jpg",
+    "org": "Redwood Research",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Noah Birnbaum",
+    "role": "",
+    "group": "advisors",
+    "photo": "/people/noah-birnbaum.jpg",
+    "org": "",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Sophie Kim",
+    "role": "",
+    "group": "advisors",
+    "photo": "/people/sophie-kim.jpg",
+    "org": "The Counterfactual",
+    "url": "",
+    "confirmed": false
+  }
 ]

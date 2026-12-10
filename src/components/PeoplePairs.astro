@@ -17,12 +17,12 @@ import site from '../content/site.json';
 const { groups } = Astro.props;
 
 // Pairs per row: desktop, then tablet. A phone always has one.
-const PER = { speakers: [4, 3], teachers: [2, 2], organizers: [2, 2] };
+const PER = { speakers: [4, 3], teachers: [2, 2], organizers: [2, 2], advisors: [2, 2] };
 // site.json "pairsStack": every group gets a full-width row band of its own, as
 // many pairs to a row as Speakers, left aligned, so each group's first row sits
 // straight under the one above (Organizers under the first speakers).
 const stack = !!site.pairsStack;
-const blocks = withPlaces(groups, ['speakers', 'teachers', 'organizers']).map((b) => {
+const blocks = withPlaces(groups, ['speakers', 'teachers', 'organizers', 'advisors']).map((b) => {
   const n = b.places.length;
   const shape = (per) => ({ w: Math.min(per, n), rows: Math.ceil(n / per) });
   const [dp, tp] = (stack ? PER.speakers : PER[b.g.id]) ?? [2, 2];

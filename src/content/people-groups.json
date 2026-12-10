@@ -1,5 +1,6 @@
 [
   { "id": "teachers", "title": "Teachers and advisors", "place": "side", "placeholders": 3, "pairsOpen": 4, "hidden": true, "todo": "" },
   { "id": "organizers", "title": "Organizers", "place": "side", "placeholders": 5, "pairsOpen": 0, "todo": "" },
+  { "id": "advisors", "title": "Project advisors", "place": "side", "placeholders": 0, "pairsOpen": 0, "todo": "" },
   { "id": "speakers", "title": "Speakers", "place": "wide", "placeholders": 4, "pairsOpen": 0, "todo": "" }
 ]
