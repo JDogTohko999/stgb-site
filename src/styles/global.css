@@ -773,3 +773,9 @@ a.pr-pair { outline: none; }
 .footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.6rem; padding-bottom: 2.6rem; border-top: 1px solid var(--rule-dark); }
 
 mark.todo { background: var(--todo); color: var(--plum); padding: 0 0.25em; border-radius: 3px; font-style: normal; }
+/* Application process spacing previews (Dec 10), /apply-b1 /apply-b2 /apply-b3. Not used on the home page. */
+@media (min-width: 760px) {
+  .cell.c4.c4-b1 .apply-steps { margin-top: 0; } /* B1: the steps sit closer to the note, so the free space spreads out and the title moves down */
+  .cell.c4.c4-b2 .apply-note-line:first-child { display: none; } /* B2: the note is one line */
+  .cell.c4.c4-b3 .apply-note-line:first-child { display: none; } .cell.c4.c4-b3 .apply-steps { margin-top: 0; } /* B3: B1 and B2 together */
+}

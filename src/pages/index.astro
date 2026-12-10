@@ -99,7 +99,7 @@ const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', re
           ))}
         </div>
       </section>
-      <section id="apply" class={`cell cell-right panel panel-lilac c4${notePlace === 'steps-last' ? ' apply-steps-last' : ''}${Astro.props.c4Low ? ' c4-low' : ''}`}>
+      <section id="apply" class={`cell cell-right panel panel-lilac c4${notePlace === 'steps-last' ? ' apply-steps-last' : ''}${Astro.props.c4Low ? ' c4-low' : ''}${Astro.props.applyVariant ? ` c4-${Astro.props.applyVariant}` : ''}`}>
         <div class="apply-head">
           <h2>{site.applyProcessTitle}</h2>
           {site.applyNote && notePlace === 'top' && <p class="apply-note"><span class="apply-note-line">{site.applyNote}</span><span class="apply-note-line apply-note-2">{site.applyNote2}</span></p>}
