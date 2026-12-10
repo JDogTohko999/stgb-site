@@ -22,7 +22,7 @@ const PER = { speakers: [4, 3], teachers: [2, 2], organizers: [2, 2], advisors: 
 // many pairs to a row as Speakers, left aligned, so each group's first row sits
 // straight under the one above (Organizers under the first speakers).
 const stack = !!site.pairsStack;
-const blocks = withPlaces(groups, ['speakers', 'teachers', 'organizers', 'advisors']).map((b) => {
+const blocks = withPlaces(groups, ['speakers', 'teachers', 'advisors', 'organizers']).map((b) => {
   const n = b.places.length;
   const shape = (per) => ({ w: Math.min(per, n), rows: Math.ceil(n / per) });
   const [dp, tp] = (stack ? PER.speakers : PER[b.g.id]) ?? [2, 2];
@@ -47,13 +47,13 @@ const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)};--
             );
             const inner = (
               <>
-                <span class="pr-photo"><img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} /></span>
+                <span class="pr-photo">{p.photo && <img src={p.photo} alt="" loading="lazy" style={p.focus ? `object-position:${p.focus}` : undefined} />}</span>
                 <span class="pr-text"><span class="pr-words"><PersonText p={p} /></span></span>
               </>
             );
             return p.url
-              ? <a class="pr-pair wk" style={style} href={p.url} target="_blank" rel="noopener">{inner}</a>
-              : <div class="pr-pair wk" style={style}>{inner}</div>;
+              ? <a class={`pr-pair wk${p.photo ? '' : ' no-photo'}`} style={style} href={p.url} target="_blank" rel="noopener">{inner}</a>
+              : <div class={`pr-pair wk${p.photo ? '' : ' no-photo'}`} style={style}>{inner}</div>;
           })}
         </div>
       </div>

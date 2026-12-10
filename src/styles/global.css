@@ -396,8 +396,8 @@ a:hover { text-decoration-thickness: 2px; }
 .people-side .people-row { --face: 6.6rem; }
 .pg-teachers { order: 1; }
 .pg-speakers { order: 2; }
-.pg-organizers { order: 3; flex-basis: 100%; }
-.pg-advisors { order: 4; flex-basis: 100%; }
+.pg-organizers { order: 4; flex-basis: 100%; }
+.pg-advisors { order: 3; flex-basis: 100%; }
 
 /* People, the other layout (PeopleRosette.astro; site.json "peopleLayout": "rosette"):
    three hexagon flowers on one flat-top lattice. --w is a cell's width and
@@ -664,6 +664,7 @@ a.pr-pair { outline: none; }
 .pr-text .pt-name { color: var(--pt-c); }
 .pr-text .pt-bio { color: var(--pt-b); }
 .pr-pair.empty .pr-photo { background: color-mix(in srgb, var(--gc) 45%, var(--paper)); }
+.pr-pair.no-photo .pr-photo::after { content: ''; position: absolute; inset: 2.3px 2px; clip-path: var(--hex); background: var(--paper) var(--silhouette) center 58% / 46% no-repeat; } /* a listed person whose photo has not come yet */
 .pr-pair.empty .pr-photo::after { content: ''; position: absolute; inset: 2.3px 2px; clip-path: var(--hex); background: var(--paper) var(--silhouette) center 58% / 46% no-repeat; }
 .pr-pair.empty .pr-text { background: color-mix(in srgb, var(--gc) 20%, var(--paper)); }
 

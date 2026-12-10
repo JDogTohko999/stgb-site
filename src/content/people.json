@@ -63,6 +63,15 @@
     "confirmed": true
   },
   {
+    "name": "Sophie Kim",
+    "role": "",
+    "group": "advisors",
+    "photo": "",
+    "org": "The Counterfactual",
+    "url": "",
+    "confirmed": true
+  },
+  {
     "name": "Noah Birnbaum",
     "role": "",
     "group": "advisors",
@@ -70,14 +79,5 @@
     "org": "",
     "url": "",
     "confirmed": true
-  },
-  {
-    "name": "Sophie Kim",
-    "role": "",
-    "group": "advisors",
-    "photo": "/people/sophie-kim.jpg",
-    "org": "The Counterfactual",
-    "url": "",
-    "confirmed": false
   }
 ]
