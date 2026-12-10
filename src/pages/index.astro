@@ -57,7 +57,7 @@ const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', re
           <h1>{site.headline}{site.headlineAccent && <em>{site.headlineAccent}</em>}</h1>
           <p class="hero-sub">{site.tagline} {site.heroWhen}.</p>
           <a class="btn" href={site.applyUrl} {...applyOut}>{applyLabel}</a>
-          <p class="hero-deadline">Deadline to apply: <T text={site.deadline} /></p>
+          <p class="hero-deadline"><T text={site.deadlineNote} /></p>
         </div>
       </section>
     </div>

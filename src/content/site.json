@@ -12,7 +12,8 @@
   "cost": "All expenses covered",
   "applyUrl": "https://airtable.com/app0At3BmzIcOLmbC/pagmubv2LyI6EmEb4/form",
   "applyOpen": true,
-  "deadline": "December 18th",
+  "deadline": "December 19th",
+  "deadlineNote": "Applications are due December 19th at 11:59 PM, anywhere in the world.",
   "contactEmail": "contact@tminusbootcamp.org",
   "hostLabel": "Fiscally sponsored by",
   "hostName": "Kairos",
@@ -29,7 +30,7 @@
   "applySteps": [
     {
       "step": "Application",
-      "date": "Due Dec 18th"
+      "date": "Due Dec 19th"
     },
     {
       "step": "Work test",
