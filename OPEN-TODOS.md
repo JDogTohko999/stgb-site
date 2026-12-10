@@ -48,4 +48,3 @@ Roman's full wording, kept for reference (too long for the back of a hexagon, so
 
 ## Location (Dec 10)
 - Public location is "Berkeley, California" for now, per Jason Dec 10 (was Bodega Bay). Do not name Bodega Bay on the site until he says.
-- Isa Alexander (organizer, added Dec 10): org line needed from Jason (left empty for now).
