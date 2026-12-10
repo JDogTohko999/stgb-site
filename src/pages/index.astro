@@ -27,6 +27,9 @@ const peopleGroups = groups.map((g) => ({
 // and /people-slant show the other two for comparison. "side" (groups in rows, the
 // first layout) still works as a plain fallback.
 const peopleLayout = Astro.props.peopleLayout ?? site.peopleLayout ?? 'rosette';
+// Where the rolling-review note sits in Application process: "below" the Apply
+// button, or "top" (under the title). /apply-note-top previews "top".
+const notePlace = Astro.props.applyNotePlace ?? site.applyNotePlace ?? 'below';
 const applyLabel = site.applyOpen ? site.applyLabels.heroOpen : site.applyLabels.heroSoon;
 const navApplyLabel = site.applyOpen ? site.applyLabels.navOpen : site.applyLabels.navSoon;
 // Every apply button reads site.applyUrl; a real link opens the form in a new tab.
@@ -95,14 +98,17 @@ const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', re
         </div>
       </section>
       <section id="apply" class="cell cell-right panel panel-lilac c4">
-        <h2>{site.applyProcessTitle}</h2>
+        <div class="apply-head">
+          <h2>{site.applyProcessTitle}</h2>
+          {site.applyNote && notePlace === 'top' && <p class="apply-note">{site.applyNote}</p>}
+        </div>
         <ol class="apply-steps">
           {site.applySteps.map((s) => (
             <li><span class="step-name">{s.step}</span>{s.date && <span class="step-date"><T text={s.date} /></span>}</li>
           ))}
         </ol>
         <a class="btn apply-btn" href={site.applyUrl} {...applyOut}>{site.applyTitle}</a>
-        {site.applyNote && <p class="apply-note">{site.applyNote}</p>}
+        {site.applyNote && notePlace !== 'top' && <p class="apply-note">{site.applyNote}</p>}
       </section>
       {peopleLayout === 'rosette' ? <PeopleRosette groups={peopleGroups} /> : peopleLayout === 'comb' ? <PeopleComb groups={peopleGroups} /> : peopleLayout === 'slant' ? <PeopleSlant groups={peopleGroups} /> : peopleLayout === 'pairs' ? <PeoplePairs groups={peopleGroups} /> : (
         <section id="people" class="people people-side">

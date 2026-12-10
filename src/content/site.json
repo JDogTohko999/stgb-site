@@ -25,7 +25,8 @@
   "datesShort": "Jan 4th to 15th",
   "applyTitle": "Apply here",
   "applyLabels": { "navOpen": "Apply now", "navSoon": "Opening soon", "heroOpen": "Apply for January", "heroSoon": "Applications open soon" },
-  "applyNote": "Applications are reviewed on a rolling basis. Apply as soon as you can, and we will get back to you as soon as we can.",
+  "applyNote": "Applications are reviewed on a rolling basis. Apply as soon as you can, and we'll get back to you in the next few days.",
+  "applyNotePlace": "below",
   "applyProcessTitle": "Application process",
   "applySteps": [
     {
