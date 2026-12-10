@@ -11,21 +11,28 @@
 import T from './Todo.astro';
 import PersonText from './PersonText.astro';
 import { withPlaces } from '../scripts/people-places';
+import site from '../content/site.json';
 // Every second row moves half a cell to the right and up, so its hexagons sit in
 // the notches of the row above (the pr-nest rules in global.css).
 const { groups } = Astro.props;
 
 // Pairs per row: desktop, then tablet. A phone always has one.
 const PER = { speakers: [4, 3], teachers: [2, 2], organizers: [2, 2] };
+// site.json "pairsStack": every group gets a full-width row band of its own, as
+// many pairs to a row as Speakers, left aligned, so each group's first row sits
+// straight under the one above (Organizers under the first speakers).
+const stack = !!site.pairsStack;
 const blocks = withPlaces(groups, ['speakers', 'teachers', 'organizers']).map((b) => {
   const n = b.places.length;
   const shape = (per) => ({ w: Math.min(per, n), rows: Math.ceil(n / per) });
-  const [dp, tp] = PER[b.g.id] ?? [2, 2];
+  const [dp, tp] = (stack ? PER.speakers : PER[b.g.id]) ?? [2, 2];
   return { ...b, d: shape(dp), t: shape(tp), m: shape(1), dp, tp };
 });
+const most = (f) => Math.max(...blocks.map(f));
+const band = `--dmax:${most((b) => b.d.w)};--tmax:${most((b) => b.t.w)};--dnmax:${most((b) => (b.d.rows > 1 ? 1 : 0))};--tnmax:${most((b) => (b.t.rows > 1 ? 1 : 0))}`;
 const pos = (k, per, p) => `--${p}c:${k % per};--${p}r:${Math.floor(k / per)};--${p}o:${Math.floor(k / per) % 2}`;
 ---
-<section id="people" class="people people-pairs pr-nest">
+<section id="people" class={`people people-pairs pr-nest${stack ? ' pr-stack' : ''}`} style={stack ? band : undefined}>
   <h2>People</h2>
   <div class="pr-groups">
     {blocks.map((b) => (

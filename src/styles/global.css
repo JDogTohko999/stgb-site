@@ -668,7 +668,16 @@ a.pr-pair { outline: none; }
   .pr-nest .pr-group { --n: var(--tn); }
   .pr-nest .pr-pair { left: calc(var(--tc) * var(--pw) + var(--to) * var(--w) / 2); top: calc(var(--tr) * var(--rs)); }
 }
+/* Stacked (site.json "pairsStack"): each group takes a full-width band as wide as
+   the widest group, left aligned, so every group's first row lines up under the
+   row above it, and its title sits over its first pair. */
+.pr-nest.pr-stack .pr-group { flex-basis: 100%; --cols: var(--dmax); --n: var(--dnmax); }
+.pr-nest.pr-stack .pr-title { width: calc(var(--cols) * var(--pw) - var(--pg) + var(--n) * var(--w) / 2); margin-inline: auto; align-self: auto; }
+@media (min-width: 760px) and (max-width: 1199px) {
+  .pr-nest.pr-stack .pr-group { --cols: var(--tmax); --n: var(--tnmax); }
+}
 @media (max-width: 759px) {
+  .pr-nest.pr-stack .pr-group { --cols: var(--mw); --n: var(--mn); }
   .pr-nest { --w: min(140px, calc((100cqw - 2.5rem) / 2.55)); }
   .pr-nest .pr-group { --n: var(--mn); }
   .pr-nest .pr-pair { left: calc(var(--mo) * var(--w) / 2); top: calc(var(--mr) * var(--rs)); }

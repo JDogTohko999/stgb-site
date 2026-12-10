@@ -17,6 +17,16 @@ Facts the site still needs. None of these show on the page: each spot is left ou
 - People components (`PeopleRosette`, `PeopleComb`, `PeopleSlant`, `PersonText`): a person with an empty `org` used to show `TODO: organization or background`. Now nothing shows. Nobody listed has an empty `org` today.
 - `astro.config.mjs`: comment `TODO: set site to the real domain once one is chosen.` Resolved: `site` is now `https://tminusbootcamp.org`.
 
+## People: how to restore the full layout
+
+On Dec 10, 2026 the home page switched to a temporary People setup (Jason): the Pairs layout, Speakers in one row and Organizers in the row under them, no empty places, and Teachers and advisors not shown. The setup before it is saved as the git tag `people-full-2026-12-10` (home page layout "rosette", with "comb", "slant" and "pairs" as previews).
+
+- To bring back Teachers and advisors: in `src/content/people-groups.json` remove `"hidden": true` from the teachers group.
+- To show empty places again in Pairs: set `pairsOpen` in `people-groups.json` (before: teachers 4, speakers 8, organizers 0).
+- To put Teachers and advisors and Organizers side by side again in Pairs: set `"pairsStack": false` in `src/content/site.json`.
+- To go back to the rosette on the home page: set `"peopleLayout": "rosette"` in `site.json`. The rosette, comb and slant layouts ignore `hidden` and `pairsOpen`.
+- Adding a person is a content edit: add them to `src/content/people.json` with `"confirmed": true`.
+
 ## Resolved
 
 - Apply link (Dec 10, 2026): `applyUrl` is the Airtable application form and `applyOpen` is true. The nav button reads "Apply now", the hero button "Apply for January" and the Application process button "Apply here"; all three open the form in a new tab.

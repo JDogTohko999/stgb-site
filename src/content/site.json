@@ -48,5 +48,6 @@
       "date": ""
     }
   ],
-  "peopleLayout": "rosette"
+  "peopleLayout": "pairs",
+  "pairsStack": true
 }
