@@ -45,3 +45,6 @@ Roman's full wording, kept for reference (too long for the back of a hexagon, so
 ## People: Project advisors (Dec 10)
 - Noah Birnbaum: no sign-up form entry for Noah.
 - Sophie Kim: listed first in Project advisors (org "The Counterfactual", wording not confirmed by Jason), shown with the silhouette until her photo arrives. Her photo is attached to her Notion sign-up; the download failed on Dec 10. Save it as public/people/sophie-kim.jpg (415x480, face framed like the others) and set "photo" to "/people/sophie-kim.jpg".
+
+## Location (Dec 10)
+- Public location is "Berkeley, California" for now, per Jason Dec 10 (was Bodega Bay). Do not name Bodega Bay on the site until he says.
