@@ -41,5 +41,3 @@ On Dec 10, 2026 the home page switched to a temporary People setup (Jason): the 
 Roman's full wording, kept for reference (too long for the back of a hexagon, so the site uses a shorter version):
 "Students will use their knowledge to execute short-timelines projects at their universities. They will also have the opportunity to apply for funding from programs like BlueDot Rapid Grants."
 
-## FAQ layout with seven
-Seven hexagons leave an odd one at the end of the rows at 768 to 1599 (2+2+2+1, 3+3+1, 5+2). Preview /faq-flower shows them as a flower (one in the middle, six around) from 720px up. Jason to choose.

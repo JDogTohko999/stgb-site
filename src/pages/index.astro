@@ -122,7 +122,7 @@ const applyOut = site.applyUrl && site.applyUrl !== '#' ? { target: '_blank', re
 
     <section id="faq" class="faq">
       <h2>FAQ</h2>
-      <ul class={`faq-hexes${Astro.props.faqLayout === 'flower' ? ' faq-flower' : ''}`}>
+      <ul class="faq-hexes">
         {faq.map((f) => (
           <li>
             <button class="faq-hex" type="button" aria-pressed="false">
