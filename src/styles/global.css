@@ -753,11 +753,27 @@ a.pr-pair { outline: none; }
 .faq-hex.flipped .faq-front { visibility: hidden; }
 .faq-hex.flipped .faq-back { visibility: visible; }
 @media (prefers-reduced-motion: reduce) { .faq-hex, .faq-front::after { transition: none; } }
-/* Wide screens: the six nest in one honeycomb row, every second one half a step down. */
-@media (min-width: 1320px) {
+/* Wide screens: the hexagons nest in one honeycomb row, every second one half a step down.
+   With seven that row is 94.5rem wide, so it starts at 1600px; below that they wrap. */
+@media (min-width: 1600px) {
   .faq-hexes { flex-wrap: nowrap; gap: 0; align-items: flex-start; }
   .faq-hexes li + li { margin-left: calc(15rem * -0.25 + 2rem); }
   .faq-hexes li:nth-child(even) { margin-top: calc(15rem * 0.433 + 1.15rem); }
+}
+
+/* Preview (/faq-flower): seven hexagons as a flower, one in the middle and six
+   around it, three columns that nest like the honeycomb row. Same gaps as the row. */
+@media (min-width: 720px) {
+  .faq-hexes.faq-flower { --w: 15rem; --x: calc(var(--w) * 0.75 + 2rem); --y: calc(var(--w) * 0.433 + 1.15rem);
+    display: block; position: relative; width: calc(var(--w) + var(--x) * 2); height: calc(var(--w) / 1.1547 + var(--y) * 4); }
+  .faq-flower li { position: absolute; margin: 0 !important; }
+  .faq-flower li:nth-child(1) { left: var(--x); top: 0; }
+  .faq-flower li:nth-child(2) { left: 0; top: var(--y); }
+  .faq-flower li:nth-child(3) { left: calc(var(--x) * 2); top: var(--y); }
+  .faq-flower li:nth-child(4) { left: var(--x); top: calc(var(--y) * 2); }
+  .faq-flower li:nth-child(5) { left: 0; top: calc(var(--y) * 3); }
+  .faq-flower li:nth-child(6) { left: calc(var(--x) * 2); top: calc(var(--y) * 3); }
+  .faq-flower li:nth-child(7) { left: var(--x); top: calc(var(--y) * 4); }
 }
 
 /* Footer, on the dark foot of the page. */

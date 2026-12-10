@@ -36,3 +36,10 @@ On Dec 10, 2026 the home page switched to a temporary People setup (Jason): the 
 - `src/content/site.json`, `hostName: "Kairos"` (with `hostLabel` "Fiscally sponsored by" and `hostUrl`). Shows in the footer. Roman flagged it to confirm before launch.
 - `src/content/people.json`, every person's `url` is empty (Roman, Alice, Jason, Nikola, Spencer, Parv, Sebastian). Their hexagons don't link anywhere. Needs: a website or LinkedIn for each, if wanted.
 - `src/content/timeline.json`, first entry date `TODO: Dec 8, 2026`. Not on the page (the timeline isn't shown).
+
+## FAQ: "What happens afterwards?"
+Roman's full wording, kept for reference (too long for the back of a hexagon, so the site uses a shorter version):
+"Students will use their knowledge to execute short-timelines projects at their universities. They will also have the opportunity to apply for funding from programs like BlueDot Rapid Grants."
+
+## FAQ layout with seven
+Seven hexagons leave an odd one at the end of the rows at 768 to 1599 (2+2+2+1, 3+3+1, 5+2). Preview /faq-flower shows them as a flower (one in the middle, six around) from 720px up. Jason to choose.
