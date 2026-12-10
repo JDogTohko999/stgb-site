@@ -290,7 +290,7 @@ a:hover { text-decoration-thickness: 2px; }
 .step-name { display: block; color: var(--plum); }
 /* Names that wrap to two lines would push their dates lower than the rest; each
    name gets two lines of room, set to the bottom, so all five dates share a row. */
-@media (min-width: 760px) { .step-name { min-height: 2.4em; display: flex; align-items: flex-start; justify-content: center; } .cell.c4 .apply-steps { margin-top: 0.9em; } }
+@media (min-width: 760px) { .step-name { display: flex; justify-content: center; } .cell.c4 .apply-steps { margin-top: 0.9em; } }
 .step-date { display: block; font-size: 0.85em; color: var(--gray); white-space: nowrap; margin-top: 0.25em; }
 .panel::before { content: ''; position: absolute; inset: 1.5px; background: var(--fill); clip-path: var(--shape); }
 /* On wider screens the fill is cut to the shape moved in by exactly --t, measured
