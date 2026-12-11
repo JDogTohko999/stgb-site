@@ -46,6 +46,7 @@ Roman's full wording, kept for reference (too long for the back of a hexagon, so
 - Noah Birnbaum: no sign-up form entry for Noah.
 - Sophie Kim: listed first in Project advisors (MATS and The Counterfactual), photo from Jason Dec 10.
 - Jacob Cohen: added third in Project advisors (Ban RSI, prev @ MIRI), name, background and photo from Roman Dec 11. No sign-up form entry for Jacob.
+- Roman's PR #3 (Jacob Cohen) was merged Dec 11; its Vercel deploy was blocked because the repo is private and Roman is not on the Vercel team. Deployed by a push from Jason's account.
 
 ## Location (Dec 10)
 - Public location is "Berkeley, California" for now, per Jason Dec 10 (was Bodega Bay). Do not name Bodega Bay on the site until he says.
