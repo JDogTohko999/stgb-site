@@ -45,6 +45,7 @@ Roman's full wording, kept for reference (too long for the back of a hexagon, so
 ## People: Project advisors (Dec 10)
 - Noah Birnbaum: no sign-up form entry for Noah.
 - Sophie Kim: listed first in Project advisors (MATS and The Counterfactual), photo from Jason Dec 10.
+- Jacob Cohen: added third in Project advisors (Ban RSI, prev @ MIRI), name, background and photo from Roman Dec 11. No sign-up form entry for Jacob.
 
 ## Location (Dec 10)
 - Public location is "Berkeley, California" for now, per Jason Dec 10 (was Bodega Bay). Do not name Bodega Bay on the site until he says.

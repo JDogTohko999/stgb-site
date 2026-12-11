@@ -88,5 +88,14 @@
     "org": "Forethought, prev @ Nightingale Collective",
     "url": "",
     "confirmed": true
+  },
+  {
+    "name": "Jacob Cohen",
+    "role": "",
+    "group": "advisors",
+    "photo": "/people/jacob-cohen.jpg",
+    "org": "Ban RSI, prev @ MIRI",
+    "url": "",
+    "confirmed": true
   }
 ]
