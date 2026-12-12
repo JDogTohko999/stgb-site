@@ -36,6 +36,24 @@
     "confirmed": true
   },
   {
+    "name": "Thomas Larsen",
+    "role": "",
+    "group": "speakers",
+    "photo": "/people/thomas-larsen.jpg",
+    "org": "AI Futures Project",
+    "url": "",
+    "confirmed": true
+  },
+  {
+    "name": "Aryan Bhatt",
+    "role": "",
+    "group": "speakers",
+    "photo": "/people/aryan-bhatt.jpg",
+    "org": "Redwood Research",
+    "url": "",
+    "confirmed": true
+  },
+  {
     "name": "Nikola Jurkovic",
     "role": "",
     "group": "speakers",
@@ -68,24 +86,6 @@
     "group": "speakers",
     "photo": "/people/sebastian-prasanna.jpg",
     "org": "Redwood Research",
-    "url": "",
-    "confirmed": true
-  },
-  {
-    "name": "Aryan Bhatt",
-    "role": "",
-    "group": "speakers",
-    "photo": "/people/aryan-bhatt.jpg",
-    "org": "Redwood Research",
-    "url": "",
-    "confirmed": true
-  },
-  {
-    "name": "Thomas Larsen",
-    "role": "",
-    "group": "speakers",
-    "photo": "/people/thomas-larsen.jpg",
-    "org": "AI Futures Project",
     "url": "",
     "confirmed": true
   },
