@@ -5,7 +5,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "design:compare": "node scripts/design-compare.mjs"
   },
   "dependencies": {
     "@fontsource-variable/eb-garamond": "^5.3.1",
