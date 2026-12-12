@@ -13,7 +13,7 @@ Facts the site still needs. None of these show on the page: each spot is left ou
 - `src/content/site.json`, `applySteps[4].date` (Cohort finalized). Shows under "Cohort finalized" in Application process. Old text: `TODO: date`. Needs: when the cohort is final.
 - `src/content/people-groups.json`, `teachers.todo`. Showed in the Teachers and advisors title (rosette) or under the group (other layouts). Old text: `TODO: confirm teachers and advisors`. Needs: who the teachers and advisors are (none listed yet; the group shows empty places).
 - `src/content/people-groups.json`, `organizers.todo`. Same spots for Organizers. Old text: `TODO: confirm organizers`. Needs: the full organizer list (Roman, Alice and Jason are listed; the group shows empty places for more).
-- `src/content/people-groups.json`, `speakers.todo`. Same spots for Speakers. Old text: `TODO: confirm speakers`. Needs: the full speaker list (Nikola, Spencer, Parv and Sebastian are listed). Spencer has not filled in the speaker form, so there is no recorded yes from him to being on the site.
+- `src/content/people-groups.json`, `speakers.todo`. Same spots for Speakers. Old text: `TODO: confirm speakers`. Needs: the full speaker list (Nikola, Spencer, Parv and Sebastian are listed).
 - People components (`PeopleRosette`, `PeopleComb`, `PeopleSlant`, `PersonText`): a person with an empty `org` used to show `TODO: organization or background`. Now nothing shows. Nobody listed has an empty `org` today.
 - `astro.config.mjs`: comment `TODO: set site to the real domain once one is chosen.` Resolved: `site` is now `https://tminusbootcamp.org`.
 
@@ -43,10 +43,9 @@ Roman's full wording, kept for reference (too long for the back of a hexagon, so
 
 
 ## People: Project advisors (Dec 10)
-- Noah Birnbaum: no sign-up form entry for Noah.
 - Sophie Kim: listed first in Project advisors (MATS and The Counterfactual), photo from Jason Dec 10.
-- Jacob Cohen: added third in Project advisors (Ban RSI, prev @ MIRI), name, background and photo from Roman Dec 11. No sign-up form entry for Jacob.
+- Jacob Cohen: added third in Project advisors (Ban RSI, prev @ MIRI), name, background and photo from Roman Dec 11.
 - Roman's PR #3 (Jacob Cohen) was merged Dec 11; its Vercel deploy was blocked because the repo is private and Roman is not on the Vercel team. Deployed by a push from Jason's account.
 
 ## Location (Dec 10)
-- Public location is "Berkeley, California" for now, per Jason Dec 10 (was Bodega Bay). Do not name Bodega Bay on the site until he says.
+- Public location is "Berkeley, California" (Jason, Dec 10).
