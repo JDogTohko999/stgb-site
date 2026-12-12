@@ -49,3 +49,7 @@ Roman's full wording, kept for reference (too long for the back of a hexagon, so
 
 ## Location (Dec 10)
 - Public location is "Berkeley, California" (Jason, Dec 10).
+
+## Speakers (Dec 12)
+- Aryan Bhatt: added Dec 12 per Jason. Org line "Redwood Research" confirmed by Jason on Dec 12.
+- Thomas Larsen: added Dec 12 per Jason. Org line "AI Futures Project" confirmed by Jason on Dec 12.
