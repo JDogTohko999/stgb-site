@@ -44,7 +44,7 @@ Roman's full wording, kept for reference (too long for the back of a hexagon, so
 
 ## People: Project advisors (Dec 10)
 - Sophie Kim: listed first in Project advisors (MATS and The Counterfactual), photo from Jason Dec 10.
-- Jacob Cohen: added third in Project advisors (Ban RSI, prev @ MIRI), name, background and photo from Roman Dec 11.
+- Jacob Cohen: added third in Project advisors (Ban RSI, prev @ MIRI), name, background and photo from Roman Dec 11. Ban RSI changed to Kairos Jan 1, 2027, at his request.
 - Roman's PR #3 (Jacob Cohen) was merged Dec 11; its Vercel deploy was blocked because the repo is private and Roman is not on the Vercel team. Deployed by a push from Jason's account.
 
 ## Location (Dec 10)
